@@ -1,0 +1,7 @@
+volumes:
+  postgres-data:
+    name: kukkuz-foundation_postgres-data
+    external: true
+  redis-data:
+    name: kukkuz-foundation_redis-data
+    external: true

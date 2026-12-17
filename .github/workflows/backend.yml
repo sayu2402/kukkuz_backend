@@ -1,0 +1,39 @@
+name: Backend checks
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      COMPOSE_PARALLEL_LIMIT: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare local-only test settings
+        shell: pwsh
+        run: ./infrastructure/New-DevelopmentEnv.ps1
+      - name: Validate Compose and build the backend image
+        run: |
+          docker compose config --quiet
+          docker compose build api
+      - name: Start and validate the backend
+        run: |
+          docker compose up --wait --wait-timeout 120 postgres redis api worker
+          docker compose exec -T api python manage.py check
+          docker compose exec -T api python manage.py makemigrations --check --dry-run
+          docker compose exec -T api python manage.py migrate --check
+          docker compose exec -T api python manage.py test
+          docker compose exec -T api python manage.py foundation_smoke
+          docker compose exec -T api python manage.py spectacular --validate --fail-on-warn --file /tmp/kukkuz-openapi.yaml
+          docker compose exec -T api cmp /app/openapi.yaml /tmp/kukkuz-openapi.yaml
+          for endpoint in health/live health/ready schema; do
+            curl --fail --silent "http://127.0.0.1:8000/api/v1/$endpoint/" > /dev/null
+          done

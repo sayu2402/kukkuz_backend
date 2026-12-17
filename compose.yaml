@@ -1,0 +1,79 @@
+name: kukkuz-foundation
+
+x-backend: &backend
+  image: kukkuz-foundation-backend:local
+  environment:
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Run the local environment setup first}
+    POSTGRES_DB: ${POSTGRES_DB:-kukkuz}
+    POSTGRES_USER: ${POSTGRES_USER:-kukkuz}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run the local environment setup first}
+  networks: [data]
+
+services:
+  postgres:
+    image: postgres:18.7-bookworm@sha256:d61945156bb80d74caf2b77220d826eca2c1bc4e28fc8d9a4b3b7addd490ad3d
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-kukkuz}
+      POSTGRES_USER: ${POSTGRES_USER:-kukkuz}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run the local environment setup first}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  redis:
+    image: redis:8.2.13-bookworm@sha256:6958cfe3442d4b115602fcba225504639ce0044f8839dd7f0923220ce9acfc15
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "128mb", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis-data:/data
+    networks: [data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "PING"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  api:
+    <<: *backend
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    command: ["sh", "-ec", "python manage.py migrate --noinput && exec python manage.py runserver 0.0.0.0:8000 --noreload"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    networks: [edge, data]
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/health/ready/', timeout=5).close()"]
+      interval: 5s
+      timeout: 6s
+      retries: 12
+      start_period: 10s
+
+  worker:
+    <<: *backend
+    command: ["celery", "-A", "kukkuz.celery_app:app", "worker", "--loglevel=INFO", "--concurrency=1"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A kukkuz.celery_app:app inspect --timeout=5 --destination=celery@$$HOSTNAME ping"]
+      interval: 15s
+      timeout: 20s
+      retries: 5
+      start_period: 10s
+
+networks:
+  edge:
+  data:
+    internal: true
+
+volumes:
+  postgres-data:
+  redis-data:

@@ -1,0 +1,15 @@
+# Security and operational controls
+
+## Identity and authorization
+
+- Stage 1 defines a project-owned `accounts.User` based on `AbstractUser` in the accounts initial migration. Stage 2 chooses the customer-facing identifier and implements independent customer and staff access flows. Require staff MFA and document session lifetime, revocation, recovery and CSRF handling. [Django custom user guidance](https://docs.djangoproject.com/en/5.2/topics/auth/customizing/#substituting-a-custom-user-model)
+- Authorize every request and object in Django. Use least-privilege roles for catalog, warehouse, support, finance and security administration. Separate permission to approve refunds, dispatch shipments, manage roles and access customer exports. Test direct API access, object ownership and expired credentials.
+- Prefer same-origin API routing for each frontend and explicit allowed origins for any cross-origin integration. Use TLS, secure cookie settings, CSRF protection for browser sessions and deny-by-default production settings. Keep private cart and order responses out of shared caches. [Django deployment checklist](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/)
+
+## Payment, data and infrastructure
+
+- Use a provider-hosted payment flow where possible. Keep card details outside Kukkuz systems. Verify provider signatures over the required payload, enforce replay protections and reconcile provider and COD settlements. Treat browser redirects as untrusted status signals.
+- Keep secrets in an approved secret manager and use scoped credentials per environment and process. Track placeholder names only. Apply least-privilege CI permissions and prefer short-lived deployment credentials. Redact secrets and customer data from output and rotate credentials through a documented procedure. [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use)
+- Put PostgreSQL and Redis on private networks. Use distinct development volumes and service identities, scoped production access, and separate broker and cache resources where eviction or resource contention can affect delivery. Store durable commerce state in PostgreSQL. Define backup and restore objectives and rehearse restoration.
+- Record privileged changes to roles, lot disposition, recall, stock adjustments, refunds, pricing approvals and exports. Include actor, action, resource, timestamp, reason and correlation ID. Restrict and monitor access to audit records. Set retention and access rules with the privacy owner.
+- Rate-limit sensitive endpoints, scope upload privileges, validate approved media types and redact structured logs. CI checks dependency locks, image provenance, secrets, test coverage for permissions and concurrent business rules. Production readiness includes incident drills for account compromise, payment disputes and batch recall.

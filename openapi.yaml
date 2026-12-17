@@ -1,0 +1,77 @@
+openapi: 3.0.3
+info:
+  title: Kukkuz Food Product API
+  version: 1.0.0
+paths:
+  /api/v1/health/live/:
+    get:
+      operationId: getLiveness
+      tags:
+      - health
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Liveness'
+          description: ''
+  /api/v1/health/ready/:
+    get:
+      operationId: getReadiness
+      tags:
+      - health
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Readiness'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unavailable'
+          description: ''
+components:
+  schemas:
+    Liveness:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/LivenessStatusEnum'
+      required:
+      - status
+    LivenessStatusEnum:
+      enum:
+      - live
+      type: string
+      description: '* `live` - live'
+    Readiness:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/ReadinessStatusEnum'
+      required:
+      - status
+    ReadinessStatusEnum:
+      enum:
+      - ready
+      type: string
+      description: '* `ready` - ready'
+    Unavailable:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/UnavailableStatusEnum'
+      required:
+      - status
+    UnavailableStatusEnum:
+      enum:
+      - unavailable
+      type: string
+      description: '* `unavailable` - unavailable'

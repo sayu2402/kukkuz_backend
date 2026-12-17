@@ -1,0 +1,7 @@
+services:
+  storefront:
+    build:
+      context: ../frontend
+  admin:
+    build:
+      context: ../frontend

@@ -1,0 +1,23 @@
+# Database design
+
+This is a logical design for one PostgreSQL database. Each Django domain owns its tables and writes. Cross-domain operations use domain services and explicit database transactions.
+
+| Domain | Records and boundaries |
+| --- | --- |
+| Identity | Stage 1 establishes `accounts.User` with the default `AbstractUser` fields. Stage 2 defines customer login identifiers, normalization and staff authentication. Role assignments and customer addresses belong to this domain. Preserve historical addresses as order snapshots. |
+| Catalog | Product, SKU/weight variant, collection, media and versioned food profile. Keep publication state and approved source references for ingredients, allergens, storage and shelf-life. Unique SKU code. |
+| Markets and pricing | Market, listing eligibility, currency, amount, price validity and promotion rules. Unique market/SKU listing and nonoverlapping active price periods per market/SKU/currency. Product eligibility binds to a specific market and destination policy. |
+| Inventory | Location, lot, balance, reservation/allocation and immutable movement ledger. Lot links to SKU, receipt and provenance. Balance tracks on-hand and held units. Unique balance per lot/location and idempotent movement reference. |
+| Orders | Cart, checkout attempt, order, lines and price/address/tax/discount snapshots. Keep SKU, weight, price, currency and rule inputs needed to explain historical totals. |
+| Payments and refunds | Payment attempt, provider event inbox, refund request and reconciliation entry. Provider event IDs and transaction references are unique within provider/account scope. Constrain cumulative refunds through a locked payment balance. |
+| Fulfilment | Shipment, packages, carrier events, shipment items and actual lot allocations. Preserve traceability through `shipment item → order line → lot` and support several shipments per order. |
+| Operations | Append-only audit records and transactional outbox. Include actor, action, subject, timestamp and correlation ID. Keep sensitive payloads out of audit details and store delivery checkpoints separately. |
+
+## Integrity and concurrency
+
+- Use integer minor units with a currency identifier and a documented exponent and rounding rule. Persist resolved line and order totals. Enforce nonnegative amounts and `held ≤ on_hand` in PostgreSQL. Treat catalog weight as an exact quantity with a declared unit. Keep independently changing payment, refund and shipment statuses on their own records.
+- Inside one transaction, lock the relevant SKU/location inventory row and affected lot balances in a stable order. Recheck eligibility and available stock under lock, allocate FEFO, and write reservations and ledger entries together. Serialize reservations, releases, stock adjustments and expiry sweeps against the same balances. Give externally retried operations a unique reference.
+- Fulfilment converts a valid reservation into a stock issue and records shipped lots in the same transaction. A cancellation or reservation timeout releases only active holds. Quarantine or recall blocks allocation and dispatch, flags affected holds and identifies previously shipped units. Reallocation must preserve the movement history.
+- Store expiry and timestamps using explicit semantics. Store event timestamps in UTC and define date-only expiry cutoffs using the stock location’s business time zone and approved policy. Index by SKU/location, disposition and expiry for allocation, and index lot links for recalls.
+- Commit domain changes and their outbox records together. Dispatch after commit. Consumers deduplicate replays and reconcile cases where external delivery succeeded before its acknowledgement was recorded.
+- Test unique, check and foreign-key constraints, race conditions, release versus dispatch, refund caps, outbox recovery and restore on PostgreSQL. Size retention and deletion policies with the business and legal owners.
