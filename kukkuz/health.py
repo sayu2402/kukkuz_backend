@@ -10,9 +10,12 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
-
-live_response = inline_serializer("Liveness", fields={"status": serializers.ChoiceField(["live"])})
-ready_response = inline_serializer("Readiness", fields={"status": serializers.ChoiceField(["ready"])})
+live_response = inline_serializer(
+    "Liveness", fields={"status": serializers.ChoiceField(["live"])}
+)
+ready_response = inline_serializer(
+    "Readiness", fields={"status": serializers.ChoiceField(["ready"])}
+)
 unavailable_response = inline_serializer(
     "Unavailable", fields={"status": serializers.ChoiceField(["unavailable"])}
 )
@@ -25,7 +28,10 @@ def live(request):
     return Response({"status": "live"}, headers={"Cache-Control": "no-store"})
 
 
-@extend_schema(operation_id="getReadiness", responses={200: ready_response, 503: unavailable_response})
+@extend_schema(
+    operation_id="getReadiness",
+    responses={200: ready_response, 503: unavailable_response},
+)
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def ready(request):
@@ -45,7 +51,11 @@ def ready(request):
         ) as redis:
             if not redis.ping():
                 raise RedisError("Redis probe returned an unexpected result")
-    except (DatabaseError, RedisError):
-        return Response({"status": "unavailable"}, status=status.HTTP_503_SERVICE_UNAVAILABLE, headers=headers)
+    except DatabaseError, RedisError:
+        return Response(
+            {"status": "unavailable"},
+            status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            headers=headers,
+        )
 
     return Response({"status": "ready"}, headers=headers)

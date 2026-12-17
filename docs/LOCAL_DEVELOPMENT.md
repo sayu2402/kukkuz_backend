@@ -52,6 +52,8 @@ The backend defaults use the internal service names `postgres` and `redis`. The 
 
 Use your backend Compose arguments, including the existing-data overlay for this installation.
 
+See [customer authentication](CUSTOMER_AUTH.md) for the Stage 2A isolated test suite, manual CSRF and email flow, and production configuration requirements.
+
 ```powershell
 docker compose @backendCompose ps
 docker compose @backendCompose exec -T postgres psql -U kukkuz -d kukkuz -Atc 'SELECT 1'
@@ -67,6 +69,32 @@ docker compose @backendCompose exec -T api cmp /app/openapi.yaml /tmp/kukkuz-ope
 ```
 
 Use the configured database name and role if they differ. Confirm HTTP 200 on the liveness, readiness, and schema endpoints. Django tests create their own test database. Tests for `accounts` sit under `apps/accounts/tests/` and verify the original label, table and initial migration on that disposable database.
+
+## Python quality gates
+
+Install uv 0.13.16 and make it available on your shell's PATH. From the
+backend root, `uv sync --locked` uses Python 3.14.11 from `.python-version`
+and installs the pinned development group. The runtime image uses
+`uv sync --locked --no-dev`.
+
+```powershell
+uv sync --locked
+uv run --locked pre-commit install
+uv run --locked isort .
+uv run --locked black .
+uv run --locked ruff check .
+uv run --locked isort --check-only .
+uv run --locked black --check .
+uv run --locked pre-commit run --all-files
+```
+
+The hooks run import sorting, formatting, linting, whitespace and EOF checks,
+merge marker detection, and guards for local secret files and private keys.
+Review all hook edits and rerun the checks. Include intended new files when
+testing the hook set before they are staged by passing them to
+`pre-commit run --files`. Keep generated OpenAPI and applied migrations out of
+automatic formatting. CI uses check-only commands. The Django checks, tests,
+OpenAPI byte comparison, and dependency probes remain required.
 
 ## Schema handoff
 

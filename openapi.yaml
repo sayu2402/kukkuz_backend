@@ -3,6 +3,1419 @@ info:
   title: Kukkuz Food Product API
   version: 1.0.0
 paths:
+  /api/v1/auth/change-password/:
+    post:
+      operationId: auth_change_password_create
+      description: Base view for JSON business APIs.
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        required: true
+      tags:
+      - customer-auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+        required: true
+      security:
+      - customerSession: []
+      responses:
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+            Retry-After:
+              schema:
+                type: integer
+              description: Seconds before retrying.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '204':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+            Set-Cookie:
+              schema:
+                type: string
+              description: Sets, rotates, or clears cookies as applicable to the operation.
+          description: No response body
+  /api/v1/auth/csrf/:
+    get:
+      operationId: auth_csrf_retrieve
+      description: Base view for JSON business APIs.
+      tags:
+      - customer-auth
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+            Set-Cookie:
+              schema:
+                type: string
+              description: Sets, rotates, or clears cookies as applicable to the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerCsrfResponse'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/auth/forgot-password/:
+    post:
+      operationId: auth_forgot_password_create
+      description: Base view for JSON business APIs.
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        required: true
+      tags:
+      - customer-auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Email'
+        required: true
+      responses:
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+            Retry-After:
+              schema:
+                type: integer
+              description: Seconds before retrying.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '202':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerRequestAccepted'
+          description: ''
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      description: Base view for JSON business APIs.
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        required: true
+      tags:
+      - customer-auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      responses:
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+            Retry-After:
+              schema:
+                type: integer
+              description: Seconds before retrying.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '204':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+            Set-Cookie:
+              schema:
+                type: string
+              description: Sets, rotates, or clears cookies as applicable to the operation.
+          description: No response body
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      description: Base view for JSON business APIs.
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        required: true
+      tags:
+      - customer-auth
+      security:
+      - customerSession: []
+      responses:
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '204':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+            Set-Cookie:
+              schema:
+                type: string
+              description: Sets, rotates, or clears cookies as applicable to the operation.
+          description: No response body
+  /api/v1/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      description: Base view for JSON business APIs.
+      tags:
+      - customer-auth
+      security:
+      - customerSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerProfileResponse'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    patch:
+      operationId: auth_me_partial_update
+      description: Base view for JSON business APIs.
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        required: true
+      tags:
+      - customer-auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProfileFields'
+      security:
+      - customerSession: []
+      responses:
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+            Retry-After:
+              schema:
+                type: integer
+              description: Seconds before retrying.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerProfileResponse'
+          description: ''
+  /api/v1/auth/register/:
+    post:
+      operationId: auth_register_create
+      description: Base view for JSON business APIs.
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        required: true
+      tags:
+      - customer-auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Registration'
+        required: true
+      responses:
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+            Retry-After:
+              schema:
+                type: integer
+              description: Seconds before retrying.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '202':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerRequestAccepted'
+          description: ''
+  /api/v1/auth/resend-verification/:
+    post:
+      operationId: auth_resend_verification_create
+      description: Base view for JSON business APIs.
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        required: true
+      tags:
+      - customer-auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Email'
+        required: true
+      responses:
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+            Retry-After:
+              schema:
+                type: integer
+              description: Seconds before retrying.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '202':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerRequestAccepted'
+          description: ''
+  /api/v1/auth/reset-password/:
+    post:
+      operationId: auth_reset_password_create
+      description: Base view for JSON business APIs.
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        required: true
+      tags:
+      - customer-auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reset'
+        required: true
+      responses:
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+            Retry-After:
+              schema:
+                type: integer
+              description: Seconds before retrying.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '204':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          description: No response body
+  /api/v1/auth/sessions/revoke/:
+    post:
+      operationId: auth_sessions_revoke_create
+      description: Base view for JSON business APIs.
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        required: true
+      tags:
+      - customer-auth
+      security:
+      - customerSession: []
+      responses:
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '204':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+            Set-Cookie:
+              schema:
+                type: string
+              description: Sets, rotates, or clears cookies as applicable to the operation.
+          description: No response body
+  /api/v1/auth/verify-email/:
+    post:
+      operationId: auth_verify_email_create
+      description: Base view for JSON business APIs.
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        required: true
+      tags:
+      - customer-auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Verification'
+        required: true
+      responses:
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+            Retry-After:
+              schema:
+                type: integer
+              description: Seconds before retrying.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '204':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Customer authentication responses use no-store.
+            Allow:
+              schema:
+                type: string
+              description: Methods allowed on this route.
+          description: No response body
   /api/v1/health/live/:
     get:
       operationId: getLiveness
@@ -39,6 +1452,155 @@ paths:
           description: ''
 components:
   schemas:
+    ChangePassword:
+      type: object
+      properties:
+        current_password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+        new_password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+      required:
+      - current_password
+      - new_password
+    Csrf:
+      type: object
+      properties:
+        csrf_token:
+          type: string
+      required:
+      - csrf_token
+    CustomerCsrfResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/Csrf'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    CustomerProfile:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          readOnly: true
+        first_name:
+          type: string
+          readOnly: true
+        last_name:
+          type: string
+          readOnly: true
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+        email_verified_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        profile_updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - date_joined
+      - email
+      - email_verified_at
+      - first_name
+      - last_name
+      - profile_updated_at
+    CustomerProfileResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/CustomerProfile'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    CustomerRequestAccepted:
+      type: object
+      properties:
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        data:
+          type: object
+          additionalProperties: false
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    Email:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+      required:
+      - email
+    ErrorEnvelope:
+      type: object
+      properties:
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        data:
+          type: object
+          additionalProperties: false
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     Liveness:
       type: object
       properties:
@@ -51,6 +1613,29 @@ components:
       - live
       type: string
       description: '* `live` - live'
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+      required:
+      - email
+      - password
+    PatchedProfileFields:
+      type: object
+      properties:
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
     Readiness:
       type: object
       properties:
@@ -63,6 +1648,40 @@ components:
       - ready
       type: string
       description: '* `ready` - ready'
+    Registration:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+      required:
+      - email
+      - password
+    Reset:
+      type: object
+      properties:
+        token:
+          type: string
+          writeOnly: true
+          pattern: ^[a-zA-Z0-9_-]{43}$
+        new_password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+      required:
+      - new_password
+      - token
     Unavailable:
       type: object
       properties:
@@ -75,3 +1694,22 @@ components:
       - unavailable
       type: string
       description: '* `unavailable` - unavailable'
+    Verification:
+      type: object
+      properties:
+        token:
+          type: string
+          writeOnly: true
+          pattern: ^[a-zA-Z0-9_-]{43}$
+        password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+      required:
+      - password
+      - token
+  securitySchemes:
+    customerSession:
+      type: apiKey
+      in: cookie
+      name: sessionid

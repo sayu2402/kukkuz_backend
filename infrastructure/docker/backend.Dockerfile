@@ -3,13 +3,15 @@ FROM python:3.14.11-slim-bookworm@sha256:b295aff0442bf828c71e01c8e6f4eab2076635f
 COPY --from=uv /uv /usr/local/bin/uv
 ENV UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 RUN groupadd --system kukkuz && useradd --system --gid kukkuz --create-home kukkuz \
-    && install -d -o kukkuz -g kukkuz /app
+    && install -d -o kukkuz -g kukkuz /app \
+    && install -d -m 0700 -o kukkuz -g kukkuz /home/kukkuz/customer-mail
 WORKDIR /app
 COPY --chown=kukkuz:kukkuz pyproject.toml uv.lock .python-version ./
 USER kukkuz
 RUN uv sync --locked --no-dev
 COPY --chown=kukkuz:kukkuz manage.py openapi.yaml ./
 COPY --chown=kukkuz:kukkuz apps/ ./apps/
+COPY --chown=kukkuz:kukkuz common/ ./common/
 COPY --chown=kukkuz:kukkuz kukkuz/ ./kukkuz/
 COPY --chown=kukkuz:kukkuz tests/ ./tests/
 ENV PATH=/app/.venv/bin:$PATH

@@ -19,7 +19,9 @@ class HealthTests(TestCase):
 
     @patch("kukkuz.health.Redis.from_url")
     def test_redis_failure_is_safe(self, factory):
-        factory.return_value.__enter__.return_value.ping.side_effect = ConnectionError("private endpoint")
+        factory.return_value.__enter__.return_value.ping.side_effect = ConnectionError(
+            "private endpoint"
+        )
         response = self.client.get("/api/v1/health/ready/")
         self.assertEqual(response.status_code, 503)
         self.assertEqual(response.json(), {"status": "unavailable"})
@@ -27,9 +29,11 @@ class HealthTests(TestCase):
 
 
 class DatabaseFailureTests(SimpleTestCase):
-    @patch("kukkuz.health.transaction.atomic", side_effect=OperationalError("private endpoint"))
+    @patch(
+        "kukkuz.health.transaction.atomic",
+        side_effect=OperationalError("private endpoint"),
+    )
     def test_database_failure_is_safe(self, atomic):
         response = self.client.get("/api/v1/health/ready/")
         self.assertEqual(response.status_code, 503)
         self.assertEqual(response.json(), {"status": "unavailable"})
-

@@ -11,3 +11,21 @@
 - Preserve the `accounts` app label, `AUTH_USER_MODEL = "accounts.User"`, and migration history. For the existing installation use the verified external data volumes and original local database settings.
 - Keep credentials and real customer data out of source, logs, fixtures and examples. Use verified commercial product information and approved brand assets.
 - The storefront prototype is a private design reference. Publication, external repository creation, commits and pushes require separate approval.
+
+## Mandatory backend Python checks
+
+Run these steps in order before every commit that changes Python code.
+
+1. Sort imports with `uv run --locked isort .`.
+2. Format with `uv run --locked black .`.
+3. Run `uv run --locked ruff check .` and resolve applicable findings.
+4. Verify with `uv run --locked isort --check-only .` and `uv run --locked black --check .`.
+5. Run Django's system check, `makemigrations --check --dry-run`, and `migrate --check`.
+6. Run the complete backend test suite and validate OpenAPI against `openapi.yaml`.
+7. Review the staged diff for credentials, unintended changes, and unwanted files.
+8. Run pre-commit. Never bypass a hook or a failing mandatory check.
+
+Use four-space indentation, an 88-character line limit for formatting, isort's
+Black profile, and type hints for new service interfaces. Keep historical
+migrations and generated contracts out of automatic rewrites. Follow the
+[local verification commands](docs/LOCAL_DEVELOPMENT.md) for the active Compose stack.
