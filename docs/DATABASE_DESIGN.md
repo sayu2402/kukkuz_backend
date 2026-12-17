@@ -4,7 +4,7 @@ This is a logical design for one PostgreSQL database. Each Django domain owns it
 
 | Domain | Records and boundaries |
 | --- | --- |
-| Identity | Stage 1 establishes `accounts.User` with the default `AbstractUser` fields. Stage 2 defines customer login identifiers, normalization and staff authentication. Role assignments and customer addresses belong to this domain. Preserve historical addresses as order snapshots. |
+| Identity | Stage 2A keeps `accounts_user` and adds required canonical email, a case-insensitive unique index, email verification and profile timestamps, and a customer session generation counter. Purpose-scoped token rows store keyed digests and expiry, and authentication events store minimal audit metadata. Staff authorization and customer addresses are later work. Preserve historical addresses as order snapshots. |
 | Catalog | Product, SKU/weight variant, collection, media and versioned food profile. Keep publication state and approved source references for ingredients, allergens, storage and shelf-life. Unique SKU code. |
 | Markets and pricing | Market, listing eligibility, currency, amount, price validity and promotion rules. Unique market/SKU listing and nonoverlapping active price periods per market/SKU/currency. Product eligibility binds to a specific market and destination policy. |
 | Inventory | Location, lot, balance, reservation/allocation and immutable movement ledger. Lot links to SKU, receipt and provenance. Balance tracks on-hand and held units. Unique balance per lot/location and idempotent movement reference. |

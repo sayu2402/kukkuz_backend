@@ -1,0 +1,39 @@
+minimum_pre_commit_version: "4.7.0"
+repos:
+  - repo: local
+    hooks:
+      - id: isort
+        name: isort
+        entry: uv run --locked isort
+        language: system
+        types: [python]
+        exclude: ^apps/accounts/migrations/000[12]_
+      - id: black
+        name: Black
+        entry: uv run --locked black
+        language: system
+        types: [python]
+        exclude: ^apps/accounts/migrations/000[12]_
+      - id: ruff
+        name: Ruff
+        entry: uv run --locked ruff check
+        language: system
+        types: [python]
+        exclude: ^apps/accounts/migrations/000[12]_
+      - id: local-secret-files
+        name: Reject local configuration, mail and private-key files
+        language: fail
+        entry: This path can contain local secrets. Remove the file from the commit.
+        files: '(?i)(^|/)(?:\.env(?:\.(?!example$)[^/]+)?$|\.local-mail/|id_(?:rsa|ecdsa|ed25519|dsa)$|[^/]+\.(?:key|p12|pfx)$)'
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        exclude: ^(?:openapi\.yaml$|apps/accounts/migrations/000[12]_)
+      - id: end-of-file-fixer
+        exclude: ^(?:openapi\.yaml$|apps/accounts/migrations/000[12]_)
+      - id: check-merge-conflict
+        args: [--assume-in-merge]
+      - id: detect-private-key

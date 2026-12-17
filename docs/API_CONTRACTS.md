@@ -12,8 +12,53 @@ Django REST Framework owns `/api/v1/`, the published OpenAPI schema and authoriz
 
 ## Contract conventions
 
+Stage 2A adds customer-only registration, verification, login, profile, password, and session APIs under `/api/v1/auth/`. Stage 2A.1 standardizes their JSON responses. The schema includes the session cookie scheme, the CSRF header on writes, and the generic verification and recovery responses. [Endpoint details and frontend contract synchronization](CUSTOMER_AUTH.md)
+
 - JSON UTF-8, opaque identifiers, RFC 3339 timestamps in UTC and documented pagination, filters and stable ordering. Use ISO 4217 currency codes. Represent minor units as base-10 strings across the JSON boundary to preserve integer precision in JavaScript. Document all currency and range constraints in the schema.
 - Accept an `Idempotency-Key` for checkout, payment initiation, refund requests and other retriable writes. Scope by principal, operation and target as appropriate. Persist a canonical payload hash and result. Replay the original response for the same payload, return `409` for a mismatch and document in-flight behavior and retention.
-- Use a consistent error object with stable `code`, `message`, optional field errors and a correlation ID. Use `400` for invalid input, `401` for missing authentication, `403` for forbidden operations, `404` for unavailable resources, `409` for invalid current state or checkout changes and `429` for rate limits where applicable. Protect private object existence consistently.
+- Use `400` for invalid input, the authenticator's `401` or `403` when authentication fails, `403` for forbidden operations, `404` for unavailable resources, `409` for invalid current state or checkout changes and `429` for rate limits where applicable. Protect private object existence consistently.
 - Keep versioned schemas for requests, responses, eligibility failures and independent commerce statuses. Mark public and staff operations in the schema. Restrict any internal schemas or diagnostics that expose operational details.
 - Test client generation, schema compatibility, anonymous versus staff permissions, order ownership, stale quotes, repeated idempotency keys and real PostgreSQL concurrency. Validate provider events with official sandbox fixtures once a provider is selected.
+
+## Business API responses
+
+`status` is true for a 2xx response. `status_code` always echoes the HTTP
+status. Clients should use the HTTP status and use `message` as human-readable
+text. Absent `data` and `errors` are empty objects.
+
+```json
+{"status":true,"status_code":202,"message":"If this request is eligible, check your email.","data":{},"errors":{}}
+```
+
+```json
+{"status":false,"status_code":400,"message":"Validation error.","data":{},"errors":{"email":["Enter a valid email address."],"non_field_errors":["Review your input."]}}
+```
+
+Every validation error key maps to an array of strings. Root-level errors use
+`non_field_errors`. Join nested names with dots and use zero-based list
+positions, as in `items[1].name` and `items[1].non_field_errors`. Backslash
+escapes literal backslashes, dots and brackets in field names. Page-number
+pagination uses `data.results`, `data.count`, `data.next` and `data.previous`.
+The navigation URLs are nullable. No current auth operation is paginated.
+
+Use `BusinessAPIView` or `BusinessResponseMixin` for new business endpoints.
+Use `success_response` for a successful payload. Use `error_response` for an
+explicit failure with reviewed public messages and normalized field arrays.
+Serializer `ValidationError` details are public. Keep credentials, raw exception
+messages and request data out of validator messages. Generic errors use safe
+messages for the HTTP status. The Django fallback handles routing, middleware and
+server errors under `/api/v1/`. Required protocol headers such as `Allow`,
+`WWW-Authenticate`, and `Retry-After` and response cookies survive wrapping.
+
+Health and OpenAPI endpoints retain their native formats. HEAD, 1xx, 204, 205,
+304, redirects, successful OPTIONS metadata, and successful streaming and
+download responses use native HTTP behavior. A failing OPTIONS request can
+still produce an error envelope. Reverse proxy and other upstream errors remain
+the responsibility of those components.
+
+OpenAPI maps each operation's HTTP codes to a specific success payload or to
+`ErrorEnvelope`. The latter has an empty `data` object and a string-to-string
+array map for `errors`. A 204 has no response content. TypeScript generated from
+the approved schema can select the response by HTTP code and read `data` or
+`errors` from its concrete type. Check the HTTP status before parsing a body.
+Synchronize the frontend contract after the backend handoff is approved.

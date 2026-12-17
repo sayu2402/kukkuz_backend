@@ -17,6 +17,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Install pinned uv
+        run: |
+          python3 -m venv "$RUNNER_TEMP/kukkuz-uv"
+          "$RUNNER_TEMP/kukkuz-uv/bin/pip" install --no-deps uv==0.13.16
+          echo "$RUNNER_TEMP/kukkuz-uv/bin" >> "$GITHUB_PATH"
+      - name: Install locked development dependencies
+        run: uv sync --locked
+      - name: Check Python imports, formatting and lint
+        run: |
+          uv run --locked isort --check-only .
+          uv run --locked black --check .
+          uv run --locked ruff check .
       - name: Prepare local-only test settings
         shell: pwsh
         run: ./infrastructure/New-DevelopmentEnv.ps1
@@ -27,6 +39,8 @@ jobs:
       - name: Start and validate the backend
         run: |
           docker compose up --wait --wait-timeout 120 postgres redis api worker
+          docker compose exec -T postgres sh -ec 'test "$(psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT 1")" = 1'
+          docker compose exec -T redis sh -ec 'test "$(redis-cli PING)" = PONG'
           docker compose exec -T api python manage.py check
           docker compose exec -T api python manage.py makemigrations --check --dry-run
           docker compose exec -T api python manage.py migrate --check

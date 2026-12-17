@@ -12,6 +12,7 @@ Run the API and Celery worker as distinct Linux processes from the same backend 
 
 ```text
 apps/accounts/                 identity models, migrations, and domain tests
+common/api/                    business response helpers, error handling and schemas
 kukkuz/                        Django project settings, health, URLs, and Celery
 tests/                         system-wide and cross-application tests
 infrastructure/                backend Dockerfile and local setup
@@ -21,6 +22,13 @@ docs/                          product, architecture, operations, and decisions
 ```
 
 Create domain apps under `apps/` in their approved stages. Keep views thin. Put business logic and transaction boundaries in domain `services/` packages when needed. Introduce selectors, tasks, permissions, or `common/` only for concrete responsibilities. Domain tests live in their apps. System tests live at the root. Use one-way dependencies and explicit service interfaces.
+
+`common/api/` owns HTTP response formatting and imports no business domains.
+Domain views opt in through the business API base class or mixin. DRF still
+owns exception handling and rollback flags. The outer Django middleware
+normalizes eligible errors that never reach a business view or fail during
+rendering. Test new endpoints for their success and error shapes, actual HTTP
+codes, headers, and schema declarations. [API conventions](API_CONTRACTS.md#business-api-responses)
 
 `apps.accounts.apps.AccountsConfig` uses Python package name `apps.accounts` and Django label `accounts`. `AUTH_USER_MODEL` stays `accounts.User`. The initial migration and physical PostgreSQL tables keep their existing identities. The existing local stack keeps project `kukkuz-foundation` and requires the original physical data volumes via the existing-data overlay.
 
@@ -45,19 +53,20 @@ Stage 1A retains the Stage 1 pins. `uv.lock` here and `pnpm-lock.yaml` in `kukku
 | --- | --- |
 | uv | **0.13.16** locks and installs the Python dependency graph. [Release metadata](https://pypi.org/project/uv/0.13.16/) |
 | drf-spectacular | **0.30.0** generates and validates OpenAPI from Django REST Framework views. [Release metadata](https://pypi.org/project/drf-spectacular/0.30.0/) |
+| Backend development | Black **26.12.0**, isort **9.0.2**, Ruff **0.17.7**, pre-commit **4.7.0**. The uv development group pins these independently of the runtime image. |
 | openapi-typescript | **7.13.0** generates `packages/types/src/generated.ts` from the frontend's verified schema copy. Its workspace pins **TypeScript 5.9.3** for the generator peer dependency. Both apps use **6.0.3**. [Package metadata](https://registry.npmjs.org/openapi-typescript/7.13.0) |
 | Frontend lint and compile tooling | ESLint **9.39.4**, `eslint-config-next` **16.5.2**, PostCSS **8.5.35**, and declaration packages `@types/node` **24.19.5**, `@types/react` **19.3.4**, `@types/react-dom` **19.3.0**. These provide lint rules, the Tailwind build pipeline and ambient types. |
 
 The Python lock resolves Kombu **5.7.0** and the Redis Python client **8.2.1** for Celery. Several plugins in the official Next.js lint preset still declare ESLint 9 as their highest supported peer. The registry marks ESLint 9 unsupported, so track the lint-only upgrade when that preset's peer ranges include a supported release. [ESLint version support](https://eslint.org/version-support)
 
-The API client package exposes shared response types from the generated contract. Stage 1 has only liveness, readiness and schema routes. Django uses the default `AbstractUser` fields with a project-owned `accounts.User`. The initial migration records that model. Login, registration, role policies, guest access and MFA belong to Stage 2.
+The API client package exposes shared response types from the generated contract. Stage 2A retains the Stage 1 health and schema routes and extends the project-owned `accounts.User` with canonical email and verification status. The customer API uses database-backed Django sessions with CSRF and customer-only authorization. Staff access, MFA, and guest checkout remain separate implementation stages. [Customer identity architecture](CUSTOMER_AUTH.md)
 
 ## Decisions to close
 
 | By | Pending decision |
 | --- | --- |
 | Repository and CI | Business GitHub owner and branch protection. Hosted CI remains pending until a business-owned remote is connected. |
-| Stage 2 | Customer login identifier and any changes to the default user fields, guest access, staff MFA, role matrix and session or token flow. Review identity changes against the existing initial migration. |
+| Stage 2B and later | Independent staff access, role matrix, MFA, guest access, and approved frontend integration. |
 | Stages 3–5 | Verified catalog and media sources, product classification and shelf-life, expiry cutoffs, tax rounding, promotion stacking, launch destination rules. |
 | Stages 8–10 | Reservation duration, gateway, carrier, fraud and COD limits, settlement reconciliation, refund and returns operations. |
 | Stages 13–14 | Hosting and data region, operational SLOs, privacy and retention, restore objectives, regulatory signoffs and launch cutover. Each international market requires separate approval. |

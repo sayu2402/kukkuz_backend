@@ -2,7 +2,7 @@
 
 ## Identity and authorization
 
-- Stage 1 defines a project-owned `accounts.User` based on `AbstractUser` in the accounts initial migration. Stage 2 chooses the customer-facing identifier and implements independent customer and staff access flows. Require staff MFA and document session lifetime, revocation, recovery and CSRF handling. [Django custom user guidance](https://docs.djangoproject.com/en/5.2/topics/auth/customizing/#substituting-a-custom-user-model)
+- Stage 2A keeps `accounts.User` and enables customer-only email authentication. Server-side sessions, CSRF on login and other writes, Redis limits, single-use digested codes, and explicit session revocation apply to the customer endpoints. Staff authorization and MFA belong to Stage 2B. [Customer authentication controls](CUSTOMER_AUTH.md)
 - Authorize every request and object in Django. Use least-privilege roles for catalog, warehouse, support, finance and security administration. Separate permission to approve refunds, dispatch shipments, manage roles and access customer exports. Test direct API access, object ownership and expired credentials.
 - Prefer same-origin API routing for each frontend and explicit allowed origins for any cross-origin integration. Use TLS, secure cookie settings, CSRF protection for browser sessions and deny-by-default production settings. Keep private cart and order responses out of shared caches. [Django deployment checklist](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/)
 

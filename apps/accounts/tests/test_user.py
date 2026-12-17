@@ -12,11 +12,16 @@ class UserModelTests(TestCase):
         model = get_user_model()
         self.assertIs(model, User)
         self.assertEqual(model._meta.label, "accounts.User")
-        user = model.objects.create_user(username="synthetic-user")
+        user = model.objects.create_user(
+            username="synthetic-user", email="synthetic@example.invalid"
+        )
         self.assertFalse(user.has_usable_password())
 
     def test_relocated_app_preserves_database_identity(self):
         self.assertEqual(apps.get_app_config("accounts").name, "apps.accounts")
         self.assertEqual(User._meta.db_table, "accounts_user")
         self.assertIn("accounts_user", connection.introspection.table_names())
-        self.assertIn(("accounts", "0001_initial"), MigrationRecorder(connection).applied_migrations())
+        self.assertIn(
+            ("accounts", "0001_initial"),
+            MigrationRecorder(connection).applied_migrations(),
+        )

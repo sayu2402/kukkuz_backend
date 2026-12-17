@@ -29,6 +29,7 @@ For an existing Stage 1 installation, preserve the original `.env` and use the [
 | [Database design](docs/DATABASE_DESIGN.md) | Domain data ownership, constraints and concurrency |
 | [Business rules](docs/BUSINESS_RULES.md) | Eligibility, stock, checkout and status transitions |
 | [API contracts](docs/API_CONTRACTS.md) | REST conventions and proposed operations |
+| [Customer authentication](docs/CUSTOMER_AUTH.md) | Stage 2A endpoints, sessions, recovery and local email |
 | [Security](docs/SECURITY.md) | Trust boundaries, permissions and operating controls |
 | [Development roadmap](docs/DEVELOPMENT_ROADMAP.md) | Stage scope and acceptance criteria |
 | [Local development](docs/LOCAL_DEVELOPMENT.md) | Startup, data protection, verification and schema handoff |

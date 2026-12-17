@@ -19,7 +19,13 @@ class Command(BaseCommand):
         finally:
             task.forget()
 
-        if not isinstance(result, dict) or result.get("nonce") != nonce or not result.get("worker"):
+        if (
+            not isinstance(result, dict)
+            or result.get("nonce") != nonce
+            or not result.get("worker")
+        ):
             raise CommandError("The worker returned an invalid result")
 
-        self.stdout.write(self.style.SUCCESS(f"Worker {result['worker']} executed task {task.id}"))
+        self.stdout.write(
+            self.style.SUCCESS(f"Worker {result['worker']} executed task {task.id}")
+        )
