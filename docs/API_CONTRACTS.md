@@ -14,6 +14,12 @@ Django REST Framework owns `/api/v1/`, the published OpenAPI schema and authoriz
 
 Stage 2A adds customer-only registration, verification, login, profile, password, and session APIs under `/api/v1/auth/`. Stage 2A.1 standardizes their JSON responses. The schema includes the session cookie scheme, the CSRF header on writes, and the generic verification and recovery responses. [Endpoint details and frontend contract synchronization](CUSTOMER_AUTH.md)
 
+Stage 2B adds separate staff authentication and authorization under
+`/api/v1/staff/`. The contract declares the separate staff session cookie,
+MFA enrollment and recovery, role-scoped staff management and paginated audit
+access. Compose staff access through the staff permission classes. Future
+guest shopping and checkout use their own authorization policies. [Staff API](STAFF_AUTH.md)
+
 - JSON UTF-8, opaque identifiers, RFC 3339 timestamps in UTC and documented pagination, filters and stable ordering. Use ISO 4217 currency codes. Represent minor units as base-10 strings across the JSON boundary to preserve integer precision in JavaScript. Document all currency and range constraints in the schema.
 - Accept an `Idempotency-Key` for checkout, payment initiation, refund requests and other retriable writes. Scope by principal, operation and target as appropriate. Persist a canonical payload hash and result. Replay the original response for the same payload, return `409` for a mismatch and document in-flight behavior and retention.
 - Use `400` for invalid input, the authenticator's `401` or `403` when authentication fails, `403` for forbidden operations, `404` for unavailable resources, `409` for invalid current state or checkout changes and `429` for rate limits where applicable. Protect private object existence consistently.

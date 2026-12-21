@@ -36,6 +36,33 @@ Close the private window to clear the in-page request and response history.
 Never share screenshots, copied curl commands, response bodies or mailbox
 contents containing authentication material.
 
+## Exercise staff authentication and authorization
+
+Use a fresh private window and a disposable development database. Configure the
+staff MFA key and issue a first-owner invitation to a synthetic address using
+the [staff setup guide](STAFF_AUTH.md#provisioning-and-authentication).
+
+1. In the **staff-access** section, execute **GET /api/v1/staff/csrf/**.
+   Copy `data.csrf_token` into the header field on each staff write.
+2. Submit the invitation code to **POST /api/v1/staff/enrollment/**. Add the
+   returned setup secret to a test authenticator. Use the next confirmation
+   operation with the invitation, chosen password, and fresh six-digit TOTP.
+   Keep the returned recovery codes private.
+3. Sign in on **POST /api/v1/staff/login/** using the password and a fresh TOTP
+   from a different time step. The browser receives the staff session cookie.
+   Fetch a fresh staff CSRF token after login. **GET /api/v1/staff/me/** should
+   return the staff profile. With only that cookie, the customer profile returns
+   403.
+4. As an owner, confirm the directory and audit feed return paginated data.
+   Invite a synthetic operator and use a separate private browser session to
+   enroll and sign in as that operator. The operator can read their own profile,
+   and the directory and audit feed return 403.
+5. Revoke the operator's sessions from the owner session. Confirm the operator
+   profile now returns 403. Use staff logout and confirm the owner session ends.
+
+Keep invitations, MFA seeds, recovery codes, passwords and cookies out of
+screenshots, browser exports, shared logs and bug reports.
+
 ## Access policy
 
 Development settings enable the UI, schema and allowlisted Swagger assets.

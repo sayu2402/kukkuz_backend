@@ -2,11 +2,11 @@ openapi: 3.0.3
 info:
   title: Kukkuz Food Product API
   version: v1
-  description: Customer account and service health endpoints for Kukkuz Food Product.
-    Customer writes require the CSRF cookie and X-CSRFToken header. Protected endpoints
-    use the browser session established by login. Business JSON responses use the
-    shared envelope. Paginated endpoints, when introduced, will put results, count,
-    next, and previous inside data.
+  description: Customer accounts, staff access, and service health for Kukkuz Food
+    Product. Customer and staff writes require the CSRF cookie and X-CSRFToken header.
+    Protected endpoints use their separate browser sessions. Staff login requires
+    TOTP. Business JSON responses use the shared envelope. Paginated endpoints, when
+    introduced, will put results, count, next, and previous inside data.
 paths:
   /api/v1/auth/change-password/:
     post:
@@ -1617,8 +1617,1633 @@ paths:
               schema:
                 $ref: '#/components/schemas/Unavailable'
           description: ''
+  /api/v1/staff/audit/:
+    get:
+      operationId: staff_audit_list
+      description: Owners and security auditors can read paginated security events.
+        The feed excludes authentication secrets.
+      summary: List staff security audit events
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - staff-access
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStaffAuditList'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/csrf/:
+    get:
+      operationId: staff_csrf_retrieve
+      description: Returns the masked token in data.csrf_token and sets the HttpOnly
+        CSRF cookie. Use both on staff writes.
+      summary: Get a staff CSRF token
+      tags:
+      - staff-access
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+            Set-Cookie:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffCsrfResponse'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/enrollment/:
+    post:
+      operationId: staff_enrollment_create
+      description: Exchanges an unexpired invitation token for an authenticator setup
+        secret. Keep the secret private.
+      summary: Load staff enrollment details
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from GET /api/v1/staff/csrf/ on the same
+          origin. Refresh after login.
+        required: true
+      tags:
+      - staff-access
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnrollmentToken'
+        required: true
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffEnrollmentResponse'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                ValidationError:
+                  value:
+                    status: false
+                    status_code: 400
+                    message: Validation error.
+                    data: {}
+                    errors:
+                      non_field_errors:
+                      - Unexpected request fields.
+                  summary: Validation error
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/enrollment/confirm/:
+    post:
+      operationId: staff_enrollment_confirm_create
+      description: Consumes the invitation or recovery challenge after a valid TOTP
+        and password. Save the newly issued recovery codes offline.
+      summary: Confirm staff MFA enrollment
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from GET /api/v1/staff/csrf/ on the same
+          origin. Refresh after login.
+        required: true
+      tags:
+      - staff-access
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfirmEnrollment'
+        required: true
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffEnrollmentConfirmed'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                ValidationError:
+                  value:
+                    status: false
+                    status_code: 400
+                    message: Validation error.
+                    data: {}
+                    errors:
+                      non_field_errors:
+                      - Unexpected request fields.
+                  summary: Validation error
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/identities/:
+    get:
+      operationId: staff_identities_list
+      description: Owners see all staff identities. Staff managers see only operators.
+        Results use the shared page-number envelope.
+      summary: List staff identities
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - staff-access
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStaffProfileList'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    post:
+      operationId: staff_identities_create
+      description: Owners can invite any role. Staff managers can invite operators.
+        The enrollment token is delivered by mail.
+      summary: Invite a staff identity
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from GET /api/v1/staff/csrf/ on the same
+          origin. Refresh after login.
+        required: true
+      tags:
+      - staff-access
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Provision'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '201':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProfileResponse'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                ValidationError:
+                  value:
+                    status: false
+                    status_code: 400
+                    message: Validation error.
+                    data: {}
+                    errors:
+                      non_field_errors:
+                      - Unexpected request fields.
+                  summary: Validation error
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/identities/{staff_id}/:
+    patch:
+      operationId: staff_identities_partial_update
+      description: Updates role or enabled status within the caller’s authority and
+        revokes target sessions. The last active owner is protected.
+      summary: Change a staff identity’s access
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from GET /api/v1/staff/csrf/ on the same
+          origin. Refresh after login.
+        required: true
+      - in: path
+        name: staff_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-access
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAccess'
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProfileResponse'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                ValidationError:
+                  value:
+                    status: false
+                    status_code: 400
+                    message: Validation error.
+                    data: {}
+                    errors:
+                      non_field_errors:
+                      - Unexpected request fields.
+                  summary: Validation error
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/identities/{staff_id}/invite/:
+    post:
+      operationId: staff_identities_invite_create
+      description: Replaces the invitation for an enabled staff identity that has
+        not enrolled.
+      summary: Reissue a staff invitation
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from GET /api/v1/staff/csrf/ on the same
+          origin. Refresh after login.
+        required: true
+      - in: path
+        name: staff_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-access
+      security:
+      - staffSession: []
+      responses:
+        '204':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          description: No response body
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/identities/{staff_id}/sessions/revoke/:
+    post:
+      operationId: staff_identities_sessions_revoke_create
+      description: Revokes the target’s sessions within the caller’s role authority.
+        The target’s role and enrollment are retained.
+      summary: Revoke sessions for a staff identity
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from GET /api/v1/staff/csrf/ on the same
+          origin. Refresh after login.
+        required: true
+      - in: path
+        name: staff_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-access
+      security:
+      - staffSession: []
+      responses:
+        '204':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          description: No response body
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/login/:
+    post:
+      operationId: staff_login_create
+      description: Requires both a password and a fresh TOTP. Sets the staff session
+        cookie. Fetch a new CSRF token after login.
+      summary: Sign in as staff
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from GET /api/v1/staff/csrf/ on the same
+          origin. Refresh after login.
+        required: true
+      tags:
+      - staff-access
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StaffLogin'
+        required: true
+      responses:
+        '204':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+            Set-Cookie:
+              schema:
+                type: string
+          description: No response body
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                ValidationError:
+                  value:
+                    status: false
+                    status_code: 400
+                    message: Validation error.
+                    data: {}
+                    errors:
+                      non_field_errors:
+                      - Unexpected request fields.
+                  summary: Validation error
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/logout/:
+    post:
+      operationId: staff_logout_create
+      description: Revokes the current staff session and clears its cookie.
+      summary: End the current staff session
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from GET /api/v1/staff/csrf/ on the same
+          origin. Refresh after login.
+        required: true
+      tags:
+      - staff-access
+      security:
+      - staffSession: []
+      responses:
+        '204':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+            Set-Cookie:
+              schema:
+                type: string
+          description: No response body
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/me/:
+    get:
+      operationId: staff_me_retrieve
+      description: Returns the identity, role and enrollment status associated with
+        the staff session cookie.
+      summary: Get the signed-in staff profile
+      tags:
+      - staff-access
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProfileResponse'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/mfa/recover/:
+    post:
+      operationId: staff_mfa_recover_create
+      description: Requires the current password and an unused recovery code. Revokes
+        existing staff sessions and issues a short-lived enrollment challenge.
+      summary: Start staff MFA recovery
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from GET /api/v1/staff/csrf/ on the same
+          origin. Refresh after login.
+        required: true
+      tags:
+      - staff-access
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Recovery'
+        required: true
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffRecoveryResponse'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                ValidationError:
+                  value:
+                    status: false
+                    status_code: 400
+                    message: Validation error.
+                    data: {}
+                    errors:
+                      non_field_errors:
+                      - Unexpected request fields.
+                  summary: Validation error
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/sessions/revoke/:
+    post:
+      operationId: staff_sessions_revoke_create
+      description: Revokes all sessions for the signed-in staff identity and clears
+        the browser cookie.
+      summary: Revoke all of your staff sessions
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from GET /api/v1/staff/csrf/ on the same
+          origin. Refresh after login.
+        required: true
+      tags:
+      - staff-access
+      security:
+      - staffSession: []
+      responses:
+        '204':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+            Set-Cookie:
+              schema:
+                type: string
+          description: No response body
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: no-store
+            Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
 components:
   schemas:
+    AuditDetails:
+      type: object
+      properties:
+        role:
+          $ref: '#/components/schemas/StaffRole'
+        previous_role:
+          $ref: '#/components/schemas/StaffRole'
+        enabled:
+          type: boolean
+        previous_enabled:
+          type: boolean
     ChangePassword:
       type: object
       properties:
@@ -1633,6 +3258,25 @@ components:
       required:
       - current_password
       - new_password
+    ConfirmEnrollment:
+      type: object
+      properties:
+        token:
+          type: string
+          writeOnly: true
+          pattern: ^[a-zA-Z0-9_-]{43}$
+        password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+        code:
+          type: string
+          writeOnly: true
+          pattern: ^[0-9]{6}$
+      required:
+      - code
+      - password
+      - token
     Csrf:
       type: object
       properties:
@@ -1744,6 +3388,15 @@ components:
           maxLength: 254
       required:
       - email
+    EnrollmentToken:
+      type: object
+      properties:
+        token:
+          type: string
+          writeOnly: true
+          pattern: ^[a-zA-Z0-9_-]{43}$
+      required:
+      - token
     ErrorEnvelope:
       type: object
       properties:
@@ -1768,6 +3421,32 @@ components:
       - message
       - status
       - status_code
+    EventEnum:
+      enum:
+      - invited
+      - enrolled
+      - recovery_started
+      - recovered
+      - login
+      - login_denied
+      - recovery_denied
+      - logout
+      - revoked
+      - access_changed
+      - invite_reissued
+      type: string
+      description: |-
+        * `invited` - Staff invited
+        * `enrolled` - MFA enrolled
+        * `recovery_started` - MFA recovery started
+        * `recovered` - MFA recovered
+        * `login` - Staff login
+        * `login_denied` - Staff login rejected
+        * `recovery_denied` - Staff recovery rejected
+        * `logout` - Staff logout
+        * `revoked` - Staff sessions revoked
+        * `access_changed` - Staff role or access changed
+        * `invite_reissued` - Staff invitation reissued
     Liveness:
       type: object
       properties:
@@ -1794,6 +3473,95 @@ components:
       required:
       - email
       - password
+    PaginatedStaffAuditList:
+      type: object
+      required:
+      - status
+      - status_code
+      - message
+      - data
+      - errors
+      properties:
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        data:
+          type: object
+          required:
+          - results
+          - count
+          - next
+          - previous
+          properties:
+            results:
+              type: array
+              items:
+                $ref: '#/components/schemas/StaffAudit'
+            count:
+              type: integer
+              minimum: 0
+            next:
+              type: string
+              format: uri
+              nullable: true
+            previous:
+              type: string
+              format: uri
+              nullable: true
+        errors:
+          type: object
+          additionalProperties: false
+    PaginatedStaffProfileList:
+      type: object
+      required:
+      - status
+      - status_code
+      - message
+      - data
+      - errors
+      properties:
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        data:
+          type: object
+          required:
+          - results
+          - count
+          - next
+          - previous
+          properties:
+            results:
+              type: array
+              items:
+                $ref: '#/components/schemas/StaffProfile'
+            count:
+              type: integer
+              minimum: 0
+            next:
+              type: string
+              format: uri
+              nullable: true
+            previous:
+              type: string
+              format: uri
+              nullable: true
+        errors:
+          type: object
+          additionalProperties: false
+    PatchedAccess:
+      type: object
+      properties:
+        role:
+          $ref: '#/components/schemas/StaffRole'
+        enabled:
+          type: boolean
     PatchedProfileFields:
       type: object
       properties:
@@ -1803,6 +3571,18 @@ components:
         last_name:
           type: string
           maxLength: 150
+    Provision:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        role:
+          $ref: '#/components/schemas/StaffRole'
+      required:
+      - email
+      - role
     Readiness:
       type: object
       properties:
@@ -1815,6 +3595,25 @@ components:
       - ready
       type: string
       description: '* `ready` - ready'
+    Recovery:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+        recovery_code:
+          type: string
+          writeOnly: true
+          pattern: ^[a-zA-Z0-9_-]{27}$
+      required:
+      - email
+      - password
+      - recovery_code
     Registration:
       type: object
       properties:
@@ -1849,6 +3648,232 @@ components:
       required:
       - new_password
       - token
+    StaffAudit:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        actor:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        subject:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        event:
+          allOf:
+          - $ref: '#/components/schemas/EventEnum'
+          readOnly: true
+        occurred_at:
+          type: string
+          format: date-time
+          readOnly: true
+        details:
+          allOf:
+          - $ref: '#/components/schemas/AuditDetails'
+          readOnly: true
+      required:
+      - actor
+      - details
+      - event
+      - id
+      - occurred_at
+      - subject
+    StaffCsrfPayload:
+      type: object
+      properties:
+        csrf_token:
+          type: string
+      required:
+      - csrf_token
+    StaffCsrfResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/StaffCsrfPayload'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    StaffEnrollmentConfirmed:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/StaffRecoveryCodes'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    StaffEnrollmentPayload:
+      type: object
+      properties:
+        secret:
+          type: string
+      required:
+      - secret
+    StaffEnrollmentResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/StaffEnrollmentPayload'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    StaffLogin:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+        code:
+          type: string
+          writeOnly: true
+          pattern: ^[0-9]{6}$
+      required:
+      - code
+      - email
+      - password
+    StaffProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        role:
+          allOf:
+          - $ref: '#/components/schemas/StaffRole'
+          readOnly: true
+        enabled:
+          type: boolean
+          readOnly: true
+        enrolled:
+          type: boolean
+          readOnly: true
+      required:
+      - email
+      - enabled
+      - enrolled
+      - id
+      - role
+    StaffProfileResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/StaffProfile'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    StaffRecoveryCodes:
+      type: object
+      properties:
+        recovery_codes:
+          type: array
+          items:
+            type: string
+      required:
+      - recovery_codes
+    StaffRecoveryPayload:
+      type: object
+      properties:
+        token:
+          type: string
+        secret:
+          type: string
+      required:
+      - secret
+      - token
+    StaffRecoveryResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/StaffRecoveryPayload'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    StaffRole:
+      enum:
+      - owner
+      - manager
+      - operator
+      - auditor
+      type: string
+      description: |-
+        * `owner` - Owner
+        * `manager` - Staff manager
+        * `operator` - Operator
+        * `auditor` - Security auditor
     Unavailable:
       type: object
       properties:
@@ -1880,8 +3905,14 @@ components:
       type: apiKey
       in: cookie
       name: sessionid
+    staffSession:
+      type: apiKey
+      in: cookie
+      name: kukkuz_staff_session
 tags:
 - name: customer-auth
   description: Customer identity and sessions.
+- name: staff-access
+  description: Staff identity, mandatory MFA, roles, and audit.
 - name: health
   description: Service liveness and readiness probes.

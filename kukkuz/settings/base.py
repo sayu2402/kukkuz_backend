@@ -18,6 +18,7 @@ INSTALLED_APPS = [
     "drf_spectacular",
     "drf_spectacular_sidecar",
     "apps.accounts.apps.AccountsConfig",
+    "apps.staff.apps.StaffConfig",
     "kukkuz",
 ]
 MIDDLEWARE = [
@@ -48,6 +49,8 @@ SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_HTTPONLY = True
 CSRF_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SECURE = True
+STAFF_SESSION_COOKIE_SECURE = True
+STAFF_MFA_KEY = os.environ.get("STAFF_MFA_KEY", "")
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"
@@ -79,6 +82,7 @@ CUSTOMER_RATE_REDIS_URL = os.environ.get(
     "CUSTOMER_RATE_REDIS_URL", "redis://redis:6379/2"
 )
 CUSTOMER_RATE_PREFIX = "kukkuz:customer-auth"
+STAFF_RATE_PREFIX = "kukkuz:staff-auth"
 CELERY_BROKER_URL = REDIS_URL
 CELERY_RESULT_BACKEND = os.environ.get("CELERY_RESULT_BACKEND", "redis://redis:6379/1")
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
@@ -96,14 +100,18 @@ SPECTACULAR_SETTINGS = {
     "TITLE": "Kukkuz Food Product API",
     "VERSION": "v1",
     "DESCRIPTION": (
-        "Customer account and service health endpoints for Kukkuz Food Product. "
-        "Customer writes require the CSRF cookie and X-CSRFToken header. "
-        "Protected endpoints use the browser session established by login. "
+        "Customer accounts, staff access, and service health for Kukkuz Food Product. "
+        "Customer and staff writes require the CSRF cookie and X-CSRFToken header. "
+        "Protected endpoints use their separate browser sessions. Staff login requires TOTP. "
         "Business JSON responses use the shared envelope. Paginated endpoints, "
         "when introduced, will put results, count, next, and previous inside data."
     ),
     "TAGS": [
         {"name": "customer-auth", "description": "Customer identity and sessions."},
+        {
+            "name": "staff-access",
+            "description": "Staff identity, mandatory MFA, roles, and audit.",
+        },
         {"name": "health", "description": "Service liveness and readiness probes."},
     ],
     "SWAGGER_UI_DIST": "SIDECAR",
@@ -112,4 +120,5 @@ SPECTACULAR_SETTINGS = {
     "SERVE_INCLUDE_SCHEMA": False,
     "SERVE_AUTHENTICATION": [],
     "SERVE_PERMISSIONS": ["rest_framework.permissions.AllowAny"],
+    "ENUM_NAME_OVERRIDES": {"StaffRole": "apps.staff.models.STAFF_ROLE_CHOICES"},
 }

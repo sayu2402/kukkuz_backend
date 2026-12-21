@@ -5,6 +5,7 @@ from .health import live, ready
 
 urlpatterns = [
     path("api/v1/auth/", include("apps.accounts.urls")),
+    path("api/v1/staff/", include("apps.staff.urls")),
     path("api/v1/health/live/", live, name="health-live"),
     path("api/v1/health/ready/", ready, name="health-ready"),
     path("api/v1/schema/", api_docs_only(schema), name="schema"),

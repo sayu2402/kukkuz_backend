@@ -11,6 +11,7 @@ ERROR_MESSAGES = {
     404: "Resource not found.",
     405: "Method not allowed.",
     406: "No acceptable response format.",
+    409: "Request conflicts with the current resource state.",
     415: "Unsupported media type.",
     429: "Too many requests.",
     503: "Service temporarily unavailable.",

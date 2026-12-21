@@ -12,6 +12,7 @@ Run the API and Celery worker as distinct Linux processes from the same backend 
 
 ```text
 apps/accounts/                 identity models, migrations, and domain tests
+apps/staff/                    staff identity, MFA, sessions, roles, audit
 common/api/                    business response helpers, error handling and schemas
 kukkuz/                        Django project settings, health, URLs, and Celery
 tests/                         system-wide and cross-application tests
@@ -59,14 +60,14 @@ Stage 1A retains the Stage 1 pins. `uv.lock` here and `pnpm-lock.yaml` in `kukku
 
 The Python lock resolves Kombu **5.7.0** and the Redis Python client **8.2.1** for Celery. Several plugins in the official Next.js lint preset still declare ESLint 9 as their highest supported peer. The registry marks ESLint 9 unsupported, so track the lint-only upgrade when that preset's peer ranges include a supported release. [ESLint version support](https://eslint.org/version-support)
 
-The API client package exposes shared response types from the generated contract. Stage 2A retains the Stage 1 health and schema routes and extends the project-owned `accounts.User` with canonical email and verification status. The customer API uses database-backed Django sessions with CSRF and customer-only authorization. Staff access, MFA, and guest checkout remain separate implementation stages. [Customer identity architecture](CUSTOMER_AUTH.md)
+The API client package exposes shared response types from the generated contract. Stage 2A retains the Stage 1 health and schema routes and extends the project-owned `accounts.User` with canonical email and verification status. The customer API uses database-backed Django sessions with CSRF and customer-only authorization. Stage 2B uses an independent identity model, cookie and permissions for staff and requires TOTP. Guest checkout and eligible guest payments remain in their planned implementation stages. [Customer identity architecture](CUSTOMER_AUTH.md) · [Staff identity architecture](STAFF_AUTH.md)
 
 ## Decisions to close
 
 | By | Pending decision |
 | --- | --- |
 | Repository and CI | Business GitHub owner and branch protection. Hosted CI remains pending until a business-owned remote is connected. |
-| Stage 2B and later | Independent staff access, role matrix, MFA, guest access, and approved frontend integration. |
+| Later stages | Guest access and approved frontend integration. Define commerce permissions as their domains are implemented. |
 | Stages 3–5 | Verified catalog and media sources, product classification and shelf-life, expiry cutoffs, tax rounding, promotion stacking, launch destination rules. |
 | Stages 8–10 | Reservation duration, gateway, carrier, fraud and COD limits, settlement reconciliation, refund and returns operations. |
 | Stages 13–14 | Hosting and data region, operational SLOs, privacy and retention, restore objectives, regulatory signoffs and launch cutover. Each international market requires separate approval. |
