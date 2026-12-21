@@ -61,6 +61,14 @@ class Product(CatalogRecord):
     status = models.CharField(max_length=10, choices=State.choices, default=State.DRAFT)
     revision = models.PositiveBigIntegerField(default=1, editable=False)
     source_reference = models.CharField(max_length=250, blank=True)
+    food_scope_revision = models.PositiveBigIntegerField(default=1, editable=False)
+    food_profile_version = models.ForeignKey(
+        "food_profiles.FoodProfileVersion",
+        null=True,
+        on_delete=models.PROTECT,
+        related_name="+",
+        editable=False,
+    )
     categories = models.ManyToManyField(
         Category, through="ProductCategory", related_name="products"
     )

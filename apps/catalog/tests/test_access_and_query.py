@@ -6,6 +6,7 @@ from rest_framework.test import APIClient
 
 from apps.accounts.models import User
 from apps.accounts.services.identity import SESSION_GENERATION_KEY
+from apps.food_profiles.tests.helpers import approve_fixture
 from apps.staff.models import StaffIdentity
 from apps.staff.tests.helpers import create_staff, session_for
 
@@ -154,6 +155,9 @@ class BrowseTests(CatalogTestCase):
                 for index, product in enumerate(products)
             ]
         )
+        for product in products:
+            version = approve_fixture(product, self.session)
+            Product.objects.filter(pk=product.pk).update(food_profile_version=version)
         public = APIClient()
         first = self.envelope(public.get(PUBLIC + "products/?ordering=name"), 200)[
             "data"

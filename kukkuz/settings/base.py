@@ -20,6 +20,7 @@ INSTALLED_APPS = [
     "apps.accounts.apps.AccountsConfig",
     "apps.staff.apps.StaffConfig",
     "apps.catalog.apps.CatalogConfig",
+    "apps.food_profiles.apps.FoodProfilesConfig",
     "kukkuz",
 ]
 MIDDLEWARE = [
@@ -32,6 +33,7 @@ MIDDLEWARE = [
 ]
 API_DOCS_ENABLED = False
 CATALOG_SYNTHETIC_PUBLICATION = False
+CATALOG_COMMERCIAL_PUBLICATION = False
 CATALOG_MEDIA_ROOT = os.environ.get("CATALOG_MEDIA_ROOT", "/home/kukkuz/catalog-media")
 STATIC_URL = "/api-docs-assets/"
 TEMPLATES = [
@@ -118,6 +120,14 @@ SPECTACULAR_SETTINGS = {
         {"name": "health", "description": "Service liveness and readiness probes."},
         {"name": "catalog", "description": "Anonymous catalog browsing and media."},
         {"name": "staff-catalog", "description": "MFA-protected catalog management."},
+        {
+            "name": "food-information",
+            "description": "Approved public food declarations.",
+        },
+        {
+            "name": "staff-food-profiles",
+            "description": "MFA-protected food-profile review.",
+        },
     ],
     "SWAGGER_UI_DIST": "SIDECAR",
     "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
@@ -125,6 +135,7 @@ SPECTACULAR_SETTINGS = {
     "ENUM_NAME_OVERRIDES": {
         "StaffRole": "apps.staff.models.STAFF_ROLE_CHOICES",
         "CatalogProductState": "apps.catalog.models.CATALOG_PRODUCT_STATES",
+        "FoodCompleteness": "apps.food_profiles.models.FOOD_COMPLETENESS_CHOICES",
     },
     "SERVE_INCLUDE_SCHEMA": False,
     "SERVE_AUTHENTICATION": [],

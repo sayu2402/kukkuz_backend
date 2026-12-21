@@ -169,10 +169,11 @@ class PublicationTests(CatalogTestCase):
     def test_default_production_policy_denies_publish_and_hides_published_rows(self):
         product, _, _ = self.draft_ready()
         path = f"products/{product['id']}/"
-        self.write(path + "submit/", self.revision(product), 200)
+        binding = self.approve_food(product)
+        self.write(path + "submit/", {**self.revision(product), **binding}, 200)
         with override_settings(CATALOG_SYNTHETIC_PUBLICATION=False):
-            self.write(path + "publish/", self.revision(product), 409)
-        self.write(path + "publish/", self.revision(product), 200)
+            self.write(path + "publish/", {**self.revision(product), **binding}, 409)
+        self.write(path + "publish/", {**self.revision(product), **binding}, 200)
         with override_settings(CATALOG_SYNTHETIC_PUBLICATION=False):
             self.envelope(APIClient().get(PUBLIC + f"products/{product['slug']}/"), 404)
             self.assertEqual(

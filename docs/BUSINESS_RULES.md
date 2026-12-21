@@ -2,6 +2,10 @@
 
 ## Listing, pricing and checkout
 
+Catalog visibility requires an explicit current food-profile approval for the
+reviewed catalog content and every active SKU label. This includes public food
+details and protected delivery of catalog images. [Stage 3B workflow](FOOD_PROFILES.md)
+
 1. A SKU can sell when its product and food profile are approved and published, its market and price are active, the destination is serviceable, and eligible stock can meet the requested quantity. Any missing international approval denies the listing and checkout. Recheck destination eligibility before dispatch.
 2. The backend resolves prices, discounts, tax and shipping using the market and address. Store money in integer minor units and require one currency per order. Use deterministic rounding and remainder allocation so line totals sum to the displayed total. Snapshot the applied rules and amounts when creating the order. Tax and promotion precedence require business approval.
 3. Requote before placement. A change in price, fees or eligibility requires explicit confirmation of the new quote. A successful placement atomically creates the order and reserves stock. Reusing the same checkout key and payload returns the original order. A changed payload with the same key returns a conflict.

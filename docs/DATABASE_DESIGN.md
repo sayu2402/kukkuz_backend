@@ -5,7 +5,8 @@ This is a logical design for one PostgreSQL database. Each Django domain owns it
 | Domain | Records and boundaries |
 | --- | --- |
 | Identity | Stage 2A keeps `accounts_user` and adds required canonical email, a case-insensitive unique index, email verification and profile timestamps, and a customer session generation counter. Purpose-scoped token rows store keyed digests and expiry, and authentication events store minimal audit metadata. Stage 2B adds separate staff identity, enrollment, recovery code, session and audit tables. Customer addresses are later work. Preserve historical addresses as order snapshots. |
-| Catalog | Product, SKU/weight variant, collection, media and versioned food profile. Keep publication state and approved source references for ingredients, allergens, storage and shelf-life. Unique SKU code. |
+| Catalog | Product, SKU/weight variant, collection, media and publication binding. The binding identifies a food-profile version of the same product. Unique SKU code. |
+| Food profiles | Versioned declarations, variant labels, private evidence references and append-only review decisions. Seal submitted content and require a new version for corrections. Batch dates belong to inventory. [Food profile workflow](FOOD_PROFILES.md) |
 | Markets and pricing | Market, listing eligibility, currency, amount, price validity and promotion rules. Unique market/SKU listing and nonoverlapping active price periods per market/SKU/currency. Product eligibility binds to a specific market and destination policy. |
 | Inventory | Location, lot, balance, reservation/allocation and immutable movement ledger. Lot links to SKU, receipt and provenance. Balance tracks on-hand and held units. Unique balance per lot/location and idempotent movement reference. |
 | Orders | Cart, checkout attempt, order, lines and price/address/tax/discount snapshots. Keep SKU, weight, price, currency and rule inputs needed to explain historical totals. |

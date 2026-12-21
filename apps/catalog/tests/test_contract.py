@@ -13,10 +13,20 @@ class CatalogContractTests(SimpleTestCase):
         public = "/api/v1/catalog/"
         staff = "/api/v1/staff/catalog/"
         self.assertEqual(
-            sum(len(ops) for path, ops in paths.items() if path.startswith(public)), 7
+            sum(
+                len(ops)
+                for path, ops in paths.items()
+                if path.startswith(public) and not path.endswith("/food-information/")
+            ),
+            7,
         )
         self.assertEqual(
-            sum(len(ops) for path, ops in paths.items() if path.startswith(staff)), 27
+            sum(
+                len(ops)
+                for path, ops in paths.items()
+                if path.startswith(staff) and "/food-profiles/" not in path
+            ),
+            27,
         )
         upload = paths[staff + "products/{product_id}/media/"]["post"]
         self.assertEqual(upload["security"], [{"staffSession": []}])

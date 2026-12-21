@@ -28,6 +28,8 @@ guest shopping and checkout use their own authorization policies. [Staff API](ST
 
 Stage 3A serves public catalog reads under `/api/v1/catalog/` and MFA-protected catalog management under `/api/v1/staff/catalog/`. Catalog entries can include general and variant-specific images. [Catalog operations and workflow](CATALOG.md)
 
+Stage 3B adds product and variant food-information reads and MFA-protected food-profile authoring and approvals. Successful catalog submission and publication require the same explicit approved `food_profile_version_id`. [Food profile operations and release gates](FOOD_PROFILES.md)
+
 ## Business API responses
 
 `status` is true for a 2xx response. `status_code` always echoes the HTTP

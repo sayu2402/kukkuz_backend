@@ -55,16 +55,26 @@ def lock_catalog_writes() -> None:
         cursor.execute("SELECT pg_advisory_xact_lock(%s)", [CATALOG_WRITE_LOCK])
 
 
-def audit(actor: StaffIdentity, action: str, subject: Any, **details: Any) -> None:
+def audit(
+    actor: StaffIdentity,
+    action: str,
+    subject: Any,
+    *,
+    correlation_id: UUID | None = None,
+    **details: Any,
+) -> None:
+    correlation = {"correlation_id": correlation_id} if correlation_id else {}
     CatalogAuditEvent.objects.create(
         actor=actor,
         action=action,
         subject_type={
             "productvariant": "variant",
             "productmedia": "media",
+            "foodprofileversion": "food_version",
         }.get(subject._meta.model_name, subject._meta.model_name),
         subject_id=subject.pk,
         details=details,
+        **correlation,
     )
 
 

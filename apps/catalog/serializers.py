@@ -5,6 +5,8 @@ from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
+from apps.food_profiles.serializers import PublicFood
+
 from .models import (
     SKU_PATTERN,
     SLUG_PATTERN,
@@ -28,6 +30,13 @@ class StrictInput(serializers.Serializer):
 
 class Revision(StrictInput):
     expected_revision = serializers.IntegerField(min_value=1, max_value=2**63 - 1)
+
+
+class PublicationRevision(Revision):
+    food_profile_version_id = serializers.UUIDField(
+        required=False,
+        help_text="Required for a successful catalog submission or publication. Supply the same approved version on both requests.",
+    )
 
 
 class Decision(Revision):
@@ -301,9 +310,15 @@ class PublicProduct(serializers.ModelSerializer):
 
 class PublicProductDetail(PublicProduct):
     images = serializers.SerializerMethodField()
+    food_information = PublicFood(source="food_profile_version", read_only=True)
 
     class Meta(PublicProduct.Meta):
-        fields = (*PublicProduct.Meta.fields, "description", "images")
+        fields = (
+            *PublicProduct.Meta.fields,
+            "description",
+            "images",
+            "food_information",
+        )
 
     @extend_schema_field(PublicMedia(many=True))
     def get_images(self, product: Product):
@@ -315,6 +330,7 @@ class StaffProduct(serializers.ModelSerializer):
     published_by = serializers.UUIDField(
         source="published_by_id", read_only=True, allow_null=True
     )
+    food_profile_version_id = serializers.UUIDField(read_only=True, allow_null=True)
 
     class Meta:
         model = Product
@@ -325,6 +341,8 @@ class StaffProduct(serializers.ModelSerializer):
             "description",
             "status",
             "revision",
+            "food_scope_revision",
+            "food_profile_version_id",
             "categories",
             "source_reference",
             "first_published_at",
@@ -391,6 +409,8 @@ class CatalogAuditDetails(serializers.Serializer):
     status = serializers.ChoiceField(choices=Product.State.choices, required=False)
     reason = serializers.CharField(required=False, allow_blank=True)
     self_approved = serializers.BooleanField(required=False)
+    food_version_id = serializers.UUIDField(required=False)
+    food_state = serializers.CharField(required=False)
 
 
 class AuditEvent(serializers.ModelSerializer):

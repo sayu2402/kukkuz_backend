@@ -68,13 +68,15 @@ def documented(
     paginated=False,
     binary=False,
     errors=(),
+    tag=None,
+    csrf=False,
 ):
     headers = [
         OpenApiParameter("Cache-Control", str, OpenApiParameter.HEADER, response=True)
     ]
     if query:
         headers.append(query)
-    if staff and request:
+    if staff and (request or csrf):
         headers.append(CSRF)
     codes = {406, 500, *errors}
     if staff:
@@ -83,7 +85,9 @@ def documented(
         codes.update({400, 415})
     if query:
         codes.add(400)
-    if binary:
+    if code == 204:
+        success = {204: None}
+    elif binary:
         success = {
             (200, value): OpenApiTypes.BINARY
             for value in ProductMedia.ContentType.values
@@ -97,7 +101,7 @@ def documented(
         operation_id=f"catalog_{output.__name__}_list" if paginated else None,
         responses={**success, **{status: ErrorEnvelope for status in sorted(codes)}},
         parameters=headers,
-        tags=[STAFF_TAG if staff else CATALOG_TAG],
+        tags=[tag or (STAFF_TAG if staff else CATALOG_TAG)],
         auth=None if staff else [],
     )
 
@@ -147,7 +151,7 @@ def deliver(image: ProductMedia) -> FileResponse:
 def prefetch_general():
     return Prefetch(
         "media",
-        queryset=selectors.public_media().filter(variant__isnull=True),
+        queryset=selectors.eligible_media().filter(variant__isnull=True),
         to_attr="general_images",
     )
 
@@ -226,9 +230,9 @@ class PublicProductView(PublicView):
     )
     def get(self, request: Request, slug: str) -> Response:
         product = get_object_or_404(
-            selectors.public_products().prefetch_related(
-                "categories", prefetch_general()
-            ),
+            selectors.public_products()
+            .select_related("food_profile_version")
+            .prefetch_related("categories", prefetch_general()),
             slug=slug,
         )
         return payload(fields.PublicProductDetail, product)
@@ -239,11 +243,16 @@ def public_variants(slug: str):
         selectors.public_products().prefetch_related(prefetch_general()), slug=slug
     )
     return (
-        product.variants.filter(archived_at__isnull=True)
+        product.variants.filter(
+            archived_at__isnull=True,
+            product__in=selectors.public_products().filter(
+                food_profile_version_id=product.food_profile_version_id
+            ),
+        )
         .order_by("id")
         .prefetch_related(
             Prefetch(
-                "media", queryset=selectors.public_media(), to_attr="variant_images"
+                "media", queryset=selectors.eligible_media(), to_attr="variant_images"
             )
         )
     )
@@ -484,15 +493,15 @@ class ProductTransitionView(StaffView):
 class SubmitProductView(ProductTransitionView):
     @documented(
         "Submit a draft for review",
-        "Validates the current draft and freezes the reviewed revision.",
+        "Validates the current draft and freezes the explicit approved food-profile version.",
         fields.StaffProduct,
         staff=True,
-        request=fields.Revision,
+        request=fields.PublicationRevision,
         errors=(404, 409),
     )
     def post(self, request: Request, product_id: UUID) -> Response:
         return self.change(
-            request, product_id, publication.Action.SUBMIT, fields.Revision
+            request, product_id, publication.Action.SUBMIT, fields.PublicationRevision
         )
 
 
@@ -501,15 +510,15 @@ class PublishProductView(ProductTransitionView):
 
     @documented(
         "Approve and publish a catalog product",
-        "Records owner approval. Synthetic publication requires explicitly enabled development settings.",
+        "Publishes the reviewed food-profile binding. Commercial release remains disabled pending explicit release approval.",
         fields.StaffProduct,
         staff=True,
-        request=fields.Revision,
+        request=fields.PublicationRevision,
         errors=(404, 409),
     )
     def post(self, request: Request, product_id: UUID) -> Response:
         return self.change(
-            request, product_id, publication.Action.PUBLISH, fields.Revision
+            request, product_id, publication.Action.PUBLISH, fields.PublicationRevision
         )
 
 
