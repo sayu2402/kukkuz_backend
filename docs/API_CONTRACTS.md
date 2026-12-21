@@ -1,6 +1,6 @@
 # API contracts
 
-Django REST Framework owns `/api/v1/`, the published OpenAPI schema and authorization decisions. Stage 1 serves `GET /api/v1/health/live/`, `GET /api/v1/health/ready/` and `GET /api/v1/schema/`. The readiness response is `200` when PostgreSQL and Redis respond and `503` with a generic status when a dependency fails. The checked-in schema and generated TypeScript contract are verified in CI. Review breaking schema changes as a new version with a documented migration plan. The commercial operations below are proposals.
+Django REST Framework owns `/api/v1/`, the published OpenAPI schema and authorization decisions. Stage 1 serves `GET /api/v1/health/live/`, `GET /api/v1/health/ready/` and `GET /api/v1/schema/`. The readiness response is `200` when PostgreSQL and Redis respond and `503` with a generic status when a dependency fails. The checked-in schema and generated TypeScript contract are verified in CI. Review breaking schema changes as a new version with a documented migration plan. Swagger UI and the live schema are enabled for local development. The commercial operations below are proposals. [Interactive API documentation](SWAGGER.md)
 
 | Audience | Representative operations |
 | --- | --- |

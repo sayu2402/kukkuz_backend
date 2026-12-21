@@ -1,7 +1,7 @@
 from django.contrib.auth import logout
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.middleware.csrf import get_token
-from drf_spectacular.utils import OpenApiParameter, extend_schema
+from drf_spectacular.utils import OpenApiExample, OpenApiParameter, extend_schema
 from rest_framework import status
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.parsers import JSONParser
@@ -30,7 +30,11 @@ from .services import identity
 from .services.limits import enforce_limit
 
 CSRF_HEADER = OpenApiParameter(
-    "X-CSRFToken", str, OpenApiParameter.HEADER, required=True
+    "X-CSRFToken",
+    str,
+    OpenApiParameter.HEADER,
+    required=True,
+    description="Copy data.csrf_token from GET /api/v1/auth/csrf/ in this browser. Refresh after login.",
 )
 ACCEPTED_MESSAGE = "If this request is eligible, check your email."
 ACCEPTED = success_schema("CustomerRequestAccepted")
@@ -71,7 +75,9 @@ def cookie_header(code: int) -> OpenApiParameter:
     )
 
 
-def protected_write(*, request=None, responses=None, auth=None, sets_cookie=False):
+def protected_write(
+    summary, description, *, request=None, responses=None, auth=None, sets_cookie=False
+):
     errors = {
         403: ErrorEnvelope,
         **COMMON_ERRORS,
@@ -82,7 +88,41 @@ def protected_write(*, request=None, responses=None, auth=None, sets_cookie=Fals
         headers.append(RETRY_AFTER)
     if sets_cookie:
         headers.append(cookie_header(204))
+    examples = []
+    if request is not None:
+        examples.append(
+            OpenApiExample(
+                "Validation error",
+                response_only=True,
+                status_codes=[400],
+                value={
+                    "status": False,
+                    "status_code": 400,
+                    "message": "Validation error.",
+                    "data": {},
+                    "errors": {"non_field_errors": ["Unexpected request fields."]},
+                },
+            )
+        )
+    if responses and 202 in responses:
+        examples.append(
+            OpenApiExample(
+                "Generic acceptance",
+                response_only=True,
+                status_codes=[202],
+                value={
+                    "status": True,
+                    "status_code": 202,
+                    "message": ACCEPTED_MESSAGE,
+                    "data": {},
+                    "errors": {},
+                },
+            )
+        )
     return extend_schema(
+        summary=summary,
+        description=description,
+        examples=examples,
         request=request,
         responses={**errors, **(responses or {204: None})},
         parameters=headers,
@@ -133,6 +173,8 @@ class PublicCustomerView(CustomerView):
 
 class CsrfView(PublicCustomerView):
     @extend_schema(
+        summary="Get a CSRF token",
+        description="Sets the HttpOnly CSRF cookie and returns the masked token in data.csrf_token. Use both on writes.",
         responses={200: CSRF, **COMMON_ERRORS},
         parameters=[CACHE_CONTROL, ALLOW, cookie_header(200)],
         auth=[],
@@ -145,7 +187,13 @@ class CsrfView(PublicCustomerView):
 class RegistrationView(PublicCustomerView):
     operation = "register"
 
-    @protected_write(request=RegistrationSerializer, responses={202: ACCEPTED}, auth=[])
+    @protected_write(
+        "Register a customer",
+        "Submits a signup request. Eligible addresses receive a verification email.",
+        request=RegistrationSerializer,
+        responses={202: ACCEPTED},
+        auth=[],
+    )
     def post(self, request):
         identity.register(**self.validated(request, RegistrationSerializer))
         return success_response(
@@ -156,7 +204,12 @@ class RegistrationView(PublicCustomerView):
 class VerificationView(PublicCustomerView):
     operation = "verify"
 
-    @protected_write(request=VerificationSerializer, auth=[])
+    @protected_write(
+        "Verify a customer email",
+        "Confirms the emailed code and the signup password. The code expires and can be used once.",
+        request=VerificationSerializer,
+        auth=[],
+    )
     def post(self, request):
         identity.verify_email(**self.validated(request, VerificationSerializer))
         return Response(status=status.HTTP_204_NO_CONTENT)
@@ -165,7 +218,13 @@ class VerificationView(PublicCustomerView):
 class SendVerificationView(PublicCustomerView):
     operation = "resend"
 
-    @protected_write(request=EmailSerializer, responses={202: ACCEPTED}, auth=[])
+    @protected_write(
+        "Resend email verification",
+        "Requests a new verification email for an eligible customer, subject to a cooldown.",
+        request=EmailSerializer,
+        responses={202: ACCEPTED},
+        auth=[],
+    )
     def post(self, request):
         data = self.validated(request, EmailSerializer)
         identity.send_token(data["email"], CustomerToken.Purpose.VERIFY)
@@ -177,7 +236,13 @@ class SendVerificationView(PublicCustomerView):
 class LoginView(PublicCustomerView):
     operation = "login"
 
-    @protected_write(request=LoginSerializer, auth=[], sets_cookie=True)
+    @protected_write(
+        "Sign in as a customer",
+        "Starts a browser session for an eligible verified customer. Fetch a fresh CSRF token after login.",
+        request=LoginSerializer,
+        auth=[],
+        sets_cookie=True,
+    )
     def post(self, request):
         identity.start_session(
             request._request, **self.validated(request, LoginSerializer)
@@ -186,7 +251,11 @@ class LoginView(PublicCustomerView):
 
 
 class LogoutView(CustomerView):
-    @protected_write(sets_cookie=True)
+    @protected_write(
+        "Sign out of the current session",
+        "Ends the current customer session and clears the browser session cookie.",
+        sets_cookie=True,
+    )
     def post(self, request):
         identity.end_session(request._request, request.user)
         return Response(status=status.HTTP_204_NO_CONTENT)
@@ -196,6 +265,8 @@ class ProfileView(CustomerView):
     operation = "profile-update"
 
     @extend_schema(
+        summary="Get the customer profile",
+        description="Returns the profile associated with the current authenticated browser session.",
         responses={200: PROFILE, 403: ErrorEnvelope, **COMMON_ERRORS},
         parameters=[CACHE_CONTROL, ALLOW],
         tags=["customer-auth"],
@@ -203,7 +274,12 @@ class ProfileView(CustomerView):
     def get(self, request):
         return success_response(CustomerProfileSerializer(request.user).data)
 
-    @protected_write(request=ProfileFields, responses={200: PROFILE})
+    @protected_write(
+        "Update the customer profile",
+        "Updates the signed-in customerâ€™s first or last name.",
+        request=ProfileFields,
+        responses={200: PROFILE},
+    )
     def patch(self, request):
         user = identity.update_profile(
             request.user, self.validated(request, ProfileFields)
@@ -214,7 +290,12 @@ class ProfileView(CustomerView):
 class ChangePasswordView(CustomerView):
     operation = "change-password"
 
-    @protected_write(request=ChangePasswordSerializer, sets_cookie=True)
+    @protected_write(
+        "Change the customer password",
+        "Requires the current password and revokes existing customer sessions after the change.",
+        request=ChangePasswordSerializer,
+        sets_cookie=True,
+    )
     def post(self, request):
         data = self.validated(request, ChangePasswordSerializer)
         identity.change_password(
@@ -227,7 +308,13 @@ class ChangePasswordView(CustomerView):
 class ForgotPasswordView(PublicCustomerView):
     operation = "forgot-password"
 
-    @protected_write(request=EmailSerializer, responses={202: ACCEPTED}, auth=[])
+    @protected_write(
+        "Request password recovery",
+        "Sends a recovery email where eligible and returns a generic response.",
+        request=EmailSerializer,
+        responses={202: ACCEPTED},
+        auth=[],
+    )
     def post(self, request):
         data = self.validated(request, EmailSerializer)
         identity.send_token(data["email"], CustomerToken.Purpose.RESET)
@@ -239,14 +326,23 @@ class ForgotPasswordView(PublicCustomerView):
 class ResetPasswordView(PublicCustomerView):
     operation = "reset-password"
 
-    @protected_write(request=ResetSerializer, auth=[])
+    @protected_write(
+        "Reset the customer password",
+        "Consumes an unexpired recovery code and revokes existing customer sessions.",
+        request=ResetSerializer,
+        auth=[],
+    )
     def post(self, request):
         identity.reset_password(**self.validated(request, ResetSerializer))
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class RevokeSessionsView(CustomerView):
-    @protected_write(sets_cookie=True)
+    @protected_write(
+        "Revoke all customer sessions",
+        "Invalidates all sessions for the signed-in customer and signs out the browser.",
+        sets_cookie=True,
+    )
     def post(self, request):
         identity.revoke_sessions(request.user)
         logout(request._request)

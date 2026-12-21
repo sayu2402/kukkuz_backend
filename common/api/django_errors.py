@@ -9,6 +9,7 @@ TECHNICAL_PATHS = {
     "/api/v1/health/live/",
     "/api/v1/health/ready/",
     "/api/v1/schema/",
+    "/api/v1/docs/",
 }
 BODY_HEADERS = {
     "content-digest",

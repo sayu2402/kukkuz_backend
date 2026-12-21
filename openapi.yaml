@@ -1,17 +1,26 @@
 openapi: 3.0.3
 info:
   title: Kukkuz Food Product API
-  version: 1.0.0
+  version: v1
+  description: Customer account and service health endpoints for Kukkuz Food Product.
+    Customer writes require the CSRF cookie and X-CSRFToken header. Protected endpoints
+    use the browser session established by login. Business JSON responses use the
+    shared envelope. Paginated endpoints, when introduced, will put results, count,
+    next, and previous inside data.
 paths:
   /api/v1/auth/change-password/:
     post:
       operationId: auth_change_password_create
-      description: Base view for JSON business APIs.
+      description: Requires the current password and revokes existing customer sessions
+        after the change.
+      summary: Change the customer password
       parameters:
       - in: header
         name: X-CSRFToken
         schema:
           type: string
+        description: Copy data.csrf_token from GET /api/v1/auth/csrf/ in this browser.
+          Refresh after login.
         required: true
       tags:
       - customer-auth
@@ -83,6 +92,17 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                ValidationError:
+                  value:
+                    status: false
+                    status_code: 400
+                    message: Validation error.
+                    data: {}
+                    errors:
+                      non_field_errors:
+                      - Unexpected request fields.
+                  summary: Validation error
           description: ''
         '415':
           headers:
@@ -151,7 +171,9 @@ paths:
   /api/v1/auth/csrf/:
     get:
       operationId: auth_csrf_retrieve
-      description: Base view for JSON business APIs.
+      description: Sets the HttpOnly CSRF cookie and returns the masked token in data.csrf_token.
+        Use both on writes.
+      summary: Get a CSRF token
       tags:
       - customer-auth
       responses:
@@ -207,12 +229,15 @@ paths:
   /api/v1/auth/forgot-password/:
     post:
       operationId: auth_forgot_password_create
-      description: Base view for JSON business APIs.
+      description: Sends a recovery email where eligible and returns a generic response.
+      summary: Request password recovery
       parameters:
       - in: header
         name: X-CSRFToken
         schema:
           type: string
+        description: Copy data.csrf_token from GET /api/v1/auth/csrf/ in this browser.
+          Refresh after login.
         required: true
       tags:
       - customer-auth
@@ -282,6 +307,17 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                ValidationError:
+                  value:
+                    status: false
+                    status_code: 400
+                    message: Validation error.
+                    data: {}
+                    errors:
+                      non_field_errors:
+                      - Unexpected request fields.
+                  summary: Validation error
           description: ''
         '415':
           headers:
@@ -346,16 +382,29 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomerRequestAccepted'
+              examples:
+                GenericAcceptance:
+                  value:
+                    status: true
+                    status_code: 202
+                    message: If this request is eligible, check your email.
+                    data: {}
+                    errors: {}
+                  summary: Generic acceptance
           description: ''
   /api/v1/auth/login/:
     post:
       operationId: auth_login_create
-      description: Base view for JSON business APIs.
+      description: Starts a browser session for an eligible verified customer. Fetch
+        a fresh CSRF token after login.
+      summary: Sign in as a customer
       parameters:
       - in: header
         name: X-CSRFToken
         schema:
           type: string
+        description: Copy data.csrf_token from GET /api/v1/auth/csrf/ in this browser.
+          Refresh after login.
         required: true
       tags:
       - customer-auth
@@ -425,6 +474,17 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                ValidationError:
+                  value:
+                    status: false
+                    status_code: 400
+                    message: Validation error.
+                    data: {}
+                    errors:
+                      non_field_errors:
+                      - Unexpected request fields.
+                  summary: Validation error
           description: ''
         '415':
           headers:
@@ -493,12 +553,16 @@ paths:
   /api/v1/auth/logout/:
     post:
       operationId: auth_logout_create
-      description: Base view for JSON business APIs.
+      description: Ends the current customer session and clears the browser session
+        cookie.
+      summary: Sign out of the current session
       parameters:
       - in: header
         name: X-CSRFToken
         schema:
           type: string
+        description: Copy data.csrf_token from GET /api/v1/auth/csrf/ in this browser.
+          Refresh after login.
         required: true
       tags:
       - customer-auth
@@ -568,7 +632,9 @@ paths:
   /api/v1/auth/me/:
     get:
       operationId: auth_me_retrieve
-      description: Base view for JSON business APIs.
+      description: Returns the profile associated with the current authenticated browser
+        session.
+      summary: Get the customer profile
       tags:
       - customer-auth
       security:
@@ -636,12 +702,15 @@ paths:
           description: ''
     patch:
       operationId: auth_me_partial_update
-      description: Base view for JSON business APIs.
+      description: Updates the signed-in customerâ€™s first or last name.
+      summary: Update the customer profile
       parameters:
       - in: header
         name: X-CSRFToken
         schema:
           type: string
+        description: Copy data.csrf_token from GET /api/v1/auth/csrf/ in this browser.
+          Refresh after login.
         required: true
       tags:
       - customer-auth
@@ -712,6 +781,17 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                ValidationError:
+                  value:
+                    status: false
+                    status_code: 400
+                    message: Validation error.
+                    data: {}
+                    errors:
+                      non_field_errors:
+                      - Unexpected request fields.
+                  summary: Validation error
           description: ''
         '415':
           headers:
@@ -780,12 +860,16 @@ paths:
   /api/v1/auth/register/:
     post:
       operationId: auth_register_create
-      description: Base view for JSON business APIs.
+      description: Submits a signup request. Eligible addresses receive a verification
+        email.
+      summary: Register a customer
       parameters:
       - in: header
         name: X-CSRFToken
         schema:
           type: string
+        description: Copy data.csrf_token from GET /api/v1/auth/csrf/ in this browser.
+          Refresh after login.
         required: true
       tags:
       - customer-auth
@@ -855,6 +939,17 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                ValidationError:
+                  value:
+                    status: false
+                    status_code: 400
+                    message: Validation error.
+                    data: {}
+                    errors:
+                      non_field_errors:
+                      - Unexpected request fields.
+                  summary: Validation error
           description: ''
         '415':
           headers:
@@ -919,16 +1014,29 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomerRequestAccepted'
+              examples:
+                GenericAcceptance:
+                  value:
+                    status: true
+                    status_code: 202
+                    message: If this request is eligible, check your email.
+                    data: {}
+                    errors: {}
+                  summary: Generic acceptance
           description: ''
   /api/v1/auth/resend-verification/:
     post:
       operationId: auth_resend_verification_create
-      description: Base view for JSON business APIs.
+      description: Requests a new verification email for an eligible customer, subject
+        to a cooldown.
+      summary: Resend email verification
       parameters:
       - in: header
         name: X-CSRFToken
         schema:
           type: string
+        description: Copy data.csrf_token from GET /api/v1/auth/csrf/ in this browser.
+          Refresh after login.
         required: true
       tags:
       - customer-auth
@@ -998,6 +1106,17 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                ValidationError:
+                  value:
+                    status: false
+                    status_code: 400
+                    message: Validation error.
+                    data: {}
+                    errors:
+                      non_field_errors:
+                      - Unexpected request fields.
+                  summary: Validation error
           description: ''
         '415':
           headers:
@@ -1062,16 +1181,29 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomerRequestAccepted'
+              examples:
+                GenericAcceptance:
+                  value:
+                    status: true
+                    status_code: 202
+                    message: If this request is eligible, check your email.
+                    data: {}
+                    errors: {}
+                  summary: Generic acceptance
           description: ''
   /api/v1/auth/reset-password/:
     post:
       operationId: auth_reset_password_create
-      description: Base view for JSON business APIs.
+      description: Consumes an unexpired recovery code and revokes existing customer
+        sessions.
+      summary: Reset the customer password
       parameters:
       - in: header
         name: X-CSRFToken
         schema:
           type: string
+        description: Copy data.csrf_token from GET /api/v1/auth/csrf/ in this browser.
+          Refresh after login.
         required: true
       tags:
       - customer-auth
@@ -1141,6 +1273,17 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                ValidationError:
+                  value:
+                    status: false
+                    status_code: 400
+                    message: Validation error.
+                    data: {}
+                    errors:
+                      non_field_errors:
+                      - Unexpected request fields.
+                  summary: Validation error
           description: ''
         '415':
           headers:
@@ -1205,12 +1348,16 @@ paths:
   /api/v1/auth/sessions/revoke/:
     post:
       operationId: auth_sessions_revoke_create
-      description: Base view for JSON business APIs.
+      description: Invalidates all sessions for the signed-in customer and signs out
+        the browser.
+      summary: Revoke all customer sessions
       parameters:
       - in: header
         name: X-CSRFToken
         schema:
           type: string
+        description: Copy data.csrf_token from GET /api/v1/auth/csrf/ in this browser.
+          Refresh after login.
         required: true
       tags:
       - customer-auth
@@ -1280,12 +1427,16 @@ paths:
   /api/v1/auth/verify-email/:
     post:
       operationId: auth_verify_email_create
-      description: Base view for JSON business APIs.
+      description: Confirms the emailed code and the signup password. The code expires
+        and can be used once.
+      summary: Verify a customer email
       parameters:
       - in: header
         name: X-CSRFToken
         schema:
           type: string
+        description: Copy data.csrf_token from GET /api/v1/auth/csrf/ in this browser.
+          Refresh after login.
         required: true
       tags:
       - customer-auth
@@ -1355,6 +1506,17 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                ValidationError:
+                  value:
+                    status: false
+                    status_code: 400
+                    message: Validation error.
+                    data: {}
+                    errors:
+                      non_field_errors:
+                      - Unexpected request fields.
+                  summary: Validation error
           description: ''
         '415':
           headers:
@@ -1419,6 +1581,8 @@ paths:
   /api/v1/health/live/:
     get:
       operationId: getLiveness
+      description: Reports whether the Django API can respond without probing dependencies.
+      summary: Check API liveness
       tags:
       - health
       security:
@@ -1433,6 +1597,9 @@ paths:
   /api/v1/health/ready/:
     get:
       operationId: getReadiness
+      description: Returns ready when PostgreSQL and Redis respond, or unavailable
+        with HTTP 503.
+      summary: Check API readiness
       tags:
       - health
       security:
@@ -1713,3 +1880,8 @@ components:
       type: apiKey
       in: cookie
       name: sessionid
+tags:
+- name: customer-auth
+  description: Customer identity and sessions.
+- name: health
+  description: Service liveness and readiness probes.
