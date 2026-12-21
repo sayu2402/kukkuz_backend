@@ -21,7 +21,13 @@ unavailable_response = inline_serializer(
 )
 
 
-@extend_schema(operation_id="getLiveness", responses={200: live_response})
+@extend_schema(
+    operation_id="getLiveness",
+    summary="Check API liveness",
+    description="Reports whether the Django API can respond without probing dependencies.",
+    tags=["health"],
+    responses={200: live_response},
+)
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def live(request):
@@ -30,6 +36,9 @@ def live(request):
 
 @extend_schema(
     operation_id="getReadiness",
+    summary="Check API readiness",
+    description="Returns ready when PostgreSQL and Redis respond, or unavailable with HTTP 503.",
+    tags=["health"],
     responses={200: ready_response, 503: unavailable_response},
 )
 @api_view(["GET"])

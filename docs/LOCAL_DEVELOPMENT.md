@@ -96,6 +96,10 @@ testing the hook set before they are staged by passing them to
 automatic formatting. CI uses check-only commands. The Django checks, tests,
 OpenAPI byte comparison, and dependency probes remain required.
 
+## Interactive API documentation
+
+Open [Swagger UI](http://127.0.0.1:8000/api/v1/docs/) in local development. Follow the [customer session and CSRF walkthrough](SWAGGER.md). Keep Swagger and OpenAPI accurate when adding or changing an endpoint, and regenerate the authoritative schema before handoff.
+
 ## Schema handoff
 
 Regenerate a candidate using the `spectacular` command above. When an approved API change alters the schema, review and copy the candidate into `openapi.yaml`, regenerate in CI to verify no drift, and record its SHA-256 with `Get-FileHash -Algorithm SHA256 openapi.yaml`. Hand the exact file and digest to the frontend maintainer. The frontend verifies that input and generates types with its pinned toolchain.

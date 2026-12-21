@@ -5,6 +5,7 @@
 - Keep views focused on HTTP, serializers on validation, and permissions on authorization. Introduce a domain's `services/` package for business operations and transaction boundaries as they arise. Add selectors, tasks and permissions modules when their use is concrete.
 - Put domain-specific tests in the app's `tests/` package. Reserve root `tests/` for system and cross-application tests. Use `common/` only for genuinely shared technical utilities.
 - Use explicit service interfaces and one-way dependencies between domains. Avoid circular imports and keep transaction ownership in the coordinating service.
+- Keep Swagger and OpenAPI accurate for every endpoint. Document its domain tag, summary, behavior, request and response shapes, status codes, authorization, CSRF, and pagination where applicable. Use safe synthetic examples. Verify strict regeneration and keep documentation routes local or access-controlled.
 - The backend owns `openapi.yaml`. Regenerate and validate it before handing a schema and SHA-256 to the frontend. Backend build and test commands use this checkout alone.
 - Read the architecture, database, business rules, API and security documents before changing commerce behavior. Update the corresponding contracts and tests with any approved behavioral change.
 - Use currency-tagged minor units, PostgreSQL transactions and constraints for stock and financial invariants, and idempotency for externally retried operations. Exercise concurrency on PostgreSQL in tests.

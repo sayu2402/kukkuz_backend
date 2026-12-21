@@ -13,8 +13,10 @@ INSTALLED_APPS = [
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
+    "django.contrib.staticfiles",
     "rest_framework",
     "drf_spectacular",
+    "drf_spectacular_sidecar",
     "apps.accounts.apps.AccountsConfig",
     "kukkuz",
 ]
@@ -25,6 +27,11 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+]
+API_DOCS_ENABLED = False
+STATIC_URL = "/api-docs-assets/"
+TEMPLATES = [
+    {"BACKEND": "django.template.backends.django.DjangoTemplates", "APP_DIRS": True}
 ]
 ROOT_URLCONF = "kukkuz.urls"
 WSGI_APPLICATION = "kukkuz.wsgi.application"
@@ -87,7 +94,21 @@ REST_FRAMEWORK = {
 }
 SPECTACULAR_SETTINGS = {
     "TITLE": "Kukkuz Food Product API",
-    "VERSION": "1.0.0",
+    "VERSION": "v1",
+    "DESCRIPTION": (
+        "Customer account and service health endpoints for Kukkuz Food Product. "
+        "Customer writes require the CSRF cookie and X-CSRFToken header. "
+        "Protected endpoints use the browser session established by login. "
+        "Business JSON responses use the shared envelope. Paginated endpoints, "
+        "when introduced, will put results, count, next, and previous inside data."
+    ),
+    "TAGS": [
+        {"name": "customer-auth", "description": "Customer identity and sessions."},
+        {"name": "health", "description": "Service liveness and readiness probes."},
+    ],
+    "SWAGGER_UI_DIST": "SIDECAR",
+    "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
+    "SWAGGER_UI_SETTINGS": {"persistAuthorization": False, "validatorUrl": None},
     "SERVE_INCLUDE_SCHEMA": False,
     "SERVE_AUTHENTICATION": [],
     "SERVE_PERMISSIONS": ["rest_framework.permissions.AllowAny"],

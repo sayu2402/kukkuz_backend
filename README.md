@@ -17,6 +17,7 @@ For an existing Stage 1 installation, preserve the original `.env` and use the [
 
 - [Liveness](http://127.0.0.1:8000/api/v1/health/live/)
 - [Readiness](http://127.0.0.1:8000/api/v1/health/ready/)
+- [Swagger UI and customer authentication walkthrough](docs/SWAGGER.md)
 - [OpenAPI schema](http://127.0.0.1:8000/api/v1/schema/)
 
 ## Documentation

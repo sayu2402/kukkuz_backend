@@ -48,6 +48,6 @@ jobs:
           docker compose exec -T api python manage.py foundation_smoke
           docker compose exec -T api python manage.py spectacular --validate --fail-on-warn --file /tmp/kukkuz-openapi.yaml
           docker compose exec -T api cmp /app/openapi.yaml /tmp/kukkuz-openapi.yaml
-          for endpoint in health/live health/ready schema; do
+          for endpoint in health/live health/ready schema docs; do
             curl --fail --silent "http://127.0.0.1:8000/api/v1/$endpoint/" > /dev/null
           done
