@@ -10,7 +10,7 @@
 | Merchandising | Manage approved product content, imagery, weight variants, market listings, prices and promotions. Require publication approval and evidence of product data provenance. |
 | Support and finance | Review authorized order details, reconcile online and COD payments, process eligible refunds and consult an audit trail. |
 
-Single-vendor ownership, English copy and INR are launch scope. Market-specific listings, currency and shipping policies provide the path for approved expansion. Market activation requires an explicit approval and destination and product eligibility rules. Guest checkout, account requirements and support workflows remain decisions.
+Single-vendor ownership, English copy and INR are launch scope. Market-specific listings, currency and shipping policies provide the path for approved expansion. Market activation requires an explicit approval and destination and product eligibility rules. Customer sign-in is optional for shopping and checkout. Anonymous browsing, guest carts, guest checkout and eligible guest payments are implemented in their respective stages. Administrative staff must sign in and complete MFA.
 
 ## Design direction
 

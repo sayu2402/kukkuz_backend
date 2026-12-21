@@ -9,6 +9,7 @@ x-backend: &backend
     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run the local environment setup first}
     DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-}
     CUSTOMER_RATE_REDIS_URL: ${CUSTOMER_RATE_REDIS_URL:-redis://redis:6379/2}
+    STAFF_MFA_KEY: ${STAFF_MFA_KEY:-}
   networks: [data]
 
 services:
