@@ -77,7 +77,8 @@ def _active_owners():
     )
 
 
-def _authorized_actor(session: StaffSession) -> StaffIdentity:
+def lock_active_staff_session(session: StaffSession) -> StaffIdentity:
+    """Recheck the MFA session while holding the staff identity lock in a transaction."""
     actor = _locked_identity(session.identity_id)
     if (
         not actor
@@ -146,7 +147,7 @@ def can_manage(actor: StaffIdentity, role: str) -> bool:
 def provision(session: StaffSession, email: str, role: str) -> StaffIdentity:
     totp.enrollment_key()
     _lock_staff_access()
-    actor = _authorized_actor(session)
+    actor = lock_active_staff_session(session)
     if not can_manage(actor, role):
         raise PermissionDenied
     if StaffIdentity.objects.filter(email=email).exists():
@@ -161,7 +162,7 @@ def provision(session: StaffSession, email: str, role: str) -> StaffIdentity:
 def reissue_invite(session: StaffSession, identity_id: UUID) -> None:
     totp.enrollment_key()
     _lock_staff_access()
-    actor = _authorized_actor(session)
+    actor = lock_active_staff_session(session)
     target = _locked_identity(identity_id)
     if target is None:
         raise NotFound
@@ -182,7 +183,7 @@ def change_access(
     enabled: bool | None = None,
 ) -> StaffIdentity:
     _lock_staff_access()
-    actor = _authorized_actor(session)
+    actor = lock_active_staff_session(session)
     target = _locked_identity(identity_id)
     if target is None:
         raise NotFound
@@ -352,7 +353,7 @@ def begin_recovery(email: str, password: str, recovery_code: str) -> tuple[str, 
 
 @transaction.atomic
 def close_sessions(session: StaffSession, *, all_sessions: bool) -> None:
-    actor = _authorized_actor(session)
+    actor = lock_active_staff_session(session)
     sessions = StaffSession.objects.filter(identity=actor)
     if not all_sessions:
         sessions = sessions.filter(pk=session.pk)
@@ -363,7 +364,7 @@ def close_sessions(session: StaffSession, *, all_sessions: bool) -> None:
 @transaction.atomic
 def revoke_staff_sessions(session: StaffSession, identity_id: UUID) -> None:
     _lock_staff_access()
-    actor = _authorized_actor(session)
+    actor = lock_active_staff_session(session)
     target = _locked_identity(identity_id)
     if target is None:
         raise NotFound

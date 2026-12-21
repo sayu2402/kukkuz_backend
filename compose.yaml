@@ -10,6 +10,7 @@ x-backend: &backend
     DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-}
     CUSTOMER_RATE_REDIS_URL: ${CUSTOMER_RATE_REDIS_URL:-redis://redis:6379/2}
     STAFF_MFA_KEY: ${STAFF_MFA_KEY:-}
+    CATALOG_SYNTHETIC_PUBLICATION: ${CATALOG_SYNTHETIC_PUBLICATION:-0}
   networks: [data]
 
 services:
@@ -51,6 +52,8 @@ services:
       redis: { condition: service_healthy }
     networks: [edge, data]
     ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    volumes:
+      - catalog-media:/home/kukkuz/catalog-media
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/health/ready/', timeout=5).close()"]
       interval: 5s
@@ -80,3 +83,4 @@ networks:
 volumes:
   postgres-data:
   redis-data:
+  catalog-media:

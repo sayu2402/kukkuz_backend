@@ -1,10 +1,14 @@
 from django.urls import include, path
 
+from apps.catalog.urls import public_patterns, staff_patterns
+
 from .api_docs import api_docs_only, schema, swagger, swagger_asset
 from .health import live, ready
 
 urlpatterns = [
     path("api/v1/auth/", include("apps.accounts.urls")),
+    path("api/v1/catalog/", include((public_patterns, "catalog-public"))),
+    path("api/v1/staff/catalog/", include((staff_patterns, "catalog-staff"))),
     path("api/v1/staff/", include("apps.staff.urls")),
     path("api/v1/health/live/", live, name="health-live"),
     path("api/v1/health/ready/", ready, name="health-ready"),
