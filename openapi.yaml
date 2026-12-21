@@ -1578,6 +1578,491 @@ paths:
                 type: string
               description: Methods allowed on this route.
           description: No response body
+  /api/v1/catalog/categories/:
+    get:
+      operationId: catalog_PublicCategory_list
+      description: Lists active categories with eligible published products.
+      summary: Browse catalog categories
+      parameters:
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      tags:
+      - catalog
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicCategoryPageEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/catalog/categories/{slug}/:
+    get:
+      operationId: catalog_categories_retrieve
+      description: Returns a category with eligible published products.
+      summary: Get a public category
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - catalog
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicCategoryEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/catalog/products/:
+    get:
+      operationId: catalog_PublicProduct_list
+      description: Searches public text and supports category, SKU and exact normalized
+        weight filters. Lists use stable ordering.
+      summary: Browse and search catalog products
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+          maxLength: 96
+          pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+          minLength: 1
+      - in: query
+        name: max_weight_g
+        schema:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,3})?$
+      - in: query
+        name: min_weight_g
+        schema:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,3})?$
+      - in: query
+        name: ordering
+        schema:
+          enum:
+          - newest
+          - name
+          - -name
+          - relevance
+          type: string
+          minLength: 1
+        description: |-
+          * `newest` - newest
+          * `name` - name
+          * `-name` - -name
+          * `relevance` - relevance
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: q
+        schema:
+          type: string
+          maxLength: 120
+          minLength: 1
+      - in: query
+        name: sku
+        schema:
+          type: string
+          maxLength: 64
+          pattern: ^[A-Z0-9]+([_-][A-Z0-9]+)*$
+          minLength: 1
+      tags:
+      - catalog
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicProductPageEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/catalog/products/{slug}/:
+    get:
+      operationId: catalog_products_retrieve
+      description: Returns public copy, categories and the ordered general gallery.
+      summary: Get a published product
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - catalog
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicProductDetailEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/catalog/products/{slug}/media/{media_id}/content/:
+    get:
+      operationId: catalog_products_media_content_retrieve
+      description: Serves verified image bytes only while the product and associated
+        variant remain publicly eligible.
+      summary: Load a public catalog image
+      parameters:
+      - in: path
+        name: media_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - catalog
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+            image/png:
+              schema:
+                type: string
+                format: binary
+            image/webp:
+              schema:
+                type: string
+                format: binary
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/catalog/products/{slug}/variants/:
+    get:
+      operationId: catalog_PublicVariant_list
+      description: Returns active variants with their own gallery followed by general
+        fallback images.
+      summary: List published product variants
+      parameters:
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - catalog
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicVariantPageEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/catalog/products/{slug}/variants/{variant_id}/:
+    get:
+      operationId: catalog_products_variants_retrieve
+      description: Returns an active variant. Its primary image takes precedence over
+        the general primary.
+      summary: Get a published product variant
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: variant_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - catalog
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicVariantEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
   /api/v1/health/live/:
     get:
       operationId: getLiveness
@@ -1698,6 +2183,2699 @@ paths:
                 type: string
               description: no-store
             Allow:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/audit/:
+    get:
+      operationId: catalog_AuditEvent_list
+      description: Lists catalog changes with optional subject, action and bounded
+        time filters.
+      summary: List catalog audit events
+      parameters:
+      - in: query
+        name: action
+        schema:
+          type: string
+          maxLength: 40
+          minLength: 1
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: since
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: subject_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: until
+        schema:
+          type: string
+          format: date-time
+      tags:
+      - staff-catalog
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditEventPageEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/categories/:
+    get:
+      operationId: catalog_StaffCategory_list
+      description: Lists catalog category records with an optional archived filter.
+      summary: List staff categories
+      parameters:
+      - in: query
+        name: include_archived
+        schema:
+          type: boolean
+          default: false
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      tags:
+      - staff-catalog
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffCategoryPageEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    post:
+      operationId: staff_catalog_categories_create
+      description: Reserves the canonical slug and creates a category.
+      summary: Create a category
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryCreate'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '201':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffCategoryEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/categories/{category_id}/:
+    get:
+      operationId: staff_catalog_categories_retrieve
+      description: Returns category metadata and its current revision.
+      summary: Get a staff category
+      parameters:
+      - in: path
+        name: category_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffCategoryEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    patch:
+      operationId: staff_catalog_categories_partial_update
+      description: Updates category metadata under the expected revision.
+      summary: Update a category
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: category_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryEdit'
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffCategoryEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/categories/{category_id}/archive/:
+    post:
+      operationId: staff_catalog_categories_archive_create
+      description: Archives a category when no non-archived product references it.
+      summary: Archive a category
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: category_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Decision'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffCategoryEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/:
+    get:
+      operationId: catalog_StaffProduct_list
+      description: Lists internal catalog records by category or publication status.
+      summary: List staff products
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+          maxLength: 96
+          pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+          minLength: 1
+      - in: query
+        name: include_archived
+        schema:
+          type: boolean
+          default: false
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: status
+        schema:
+          enum:
+          - draft
+          - in_review
+          - published
+          - archived
+          type: string
+          minLength: 1
+        description: |-
+          * `draft` - Draft
+          * `in_review` - In review
+          * `published` - Published
+          * `archived` - Archived
+      tags:
+      - staff-catalog
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProductPageEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    post:
+      operationId: staff_catalog_products_create
+      description: Creates a product with a reserved slug and optional category links.
+      summary: Create a draft product
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductCreate'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '201':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProductEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/:
+    get:
+      operationId: staff_catalog_products_retrieve
+      description: Returns internal catalog metadata and the revision used for writes.
+      summary: Get a staff product
+      parameters:
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProductEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    patch:
+      operationId: staff_catalog_products_partial_update
+      description: Updates editable fields and category assignments for the expected
+        revision.
+      summary: Update a draft product
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProductEdit'
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProductEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/archive/:
+    post:
+      operationId: staff_catalog_products_archive_create
+      description: Retains identifiers, variants, media records, and audit history.
+      summary: Archive a product
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Decision'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProductEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/media/:
+    get:
+      operationId: catalog_StaffMedia_list
+      description: Lists general and variant-specific images, optionally including
+        archived records.
+      summary: List staff product images
+      parameters:
+      - in: query
+        name: include_archived
+        schema:
+          type: boolean
+          default: false
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffMediaPageEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    post:
+      operationId: staff_catalog_products_media_create
+      description: Uploads a validated single-frame image with alt text. Optional
+        variant_id must belong to the product.
+      summary: Upload a catalog image
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ImageUpload'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '201':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffMediaEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '413':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/media/{media_id}/:
+    get:
+      operationId: staff_catalog_products_media_retrieve
+      description: Returns image metadata and its protected preview URL.
+      summary: Get staff image metadata
+      parameters:
+      - in: path
+        name: media_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffMediaEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    patch:
+      operationId: staff_catalog_products_media_partial_update
+      description: Updates alt text, order, or association. Null variant_id makes
+        the image general.
+      summary: Update a draft product image
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: media_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedImageEdit'
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffMediaEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/media/{media_id}/archive/:
+    post:
+      operationId: staff_catalog_products_media_archive_create
+      description: Keeps the image record for audit and removes it from public delivery.
+      summary: Archive a catalog image
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: media_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Decision'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffMediaEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/media/{media_id}/content/:
+    get:
+      operationId: staff_catalog_products_media_content_retrieve
+      description: Serves private image bytes to authorized staff under their existing
+        MFA session.
+      summary: Preview a staff catalog image
+      parameters:
+      - in: path
+        name: media_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+            image/png:
+              schema:
+                type: string
+                format: binary
+            image/webp:
+              schema:
+                type: string
+                format: binary
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/media/{media_id}/make-primary/:
+    post:
+      operationId: staff_catalog_products_media_make_primary_create
+      description: Sets the primary in the general gallery or the associated variant
+        gallery.
+      summary: Select the primary image
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: media_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Revision'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffMediaEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/publish/:
+    post:
+      operationId: staff_catalog_products_publish_create
+      description: Records owner approval. Synthetic publication requires explicitly
+        enabled development settings.
+      summary: Approve and publish a catalog product
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Revision'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProductEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/return/:
+    post:
+      operationId: staff_catalog_products_return_create
+      description: Ends review and records the reason.
+      summary: Return a product to draft
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Decision'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProductEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/submit/:
+    post:
+      operationId: staff_catalog_products_submit_create
+      description: Validates the current draft and freezes the reviewed revision.
+      summary: Submit a draft for review
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Revision'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProductEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/variants/:
+    get:
+      operationId: catalog_StaffVariant_list
+      description: Lists variants for a product with optional archived records.
+      summary: List staff variants
+      parameters:
+      - in: query
+        name: include_archived
+        schema:
+          type: boolean
+          default: false
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffVariantPageEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    post:
+      operationId: staff_catalog_products_variants_create
+      description: Reserves a global SKU for an exact weight and a packaging type.
+      summary: Create a product variant
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VariantCreate'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '201':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffVariantEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/variants/{variant_id}/:
+    get:
+      operationId: staff_catalog_products_variants_retrieve
+      description: Returns variant metadata and the current product revision.
+      summary: Get a staff variant
+      parameters:
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: variant_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffVariantEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    patch:
+      operationId: staff_catalog_products_variants_partial_update
+      description: Updates mutable fields. Weight and packaging freeze after first
+        publication.
+      summary: Update a draft product variant
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: variant_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedVariantEdit'
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffVariantEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/variants/{variant_id}/archive/:
+    post:
+      operationId: staff_catalog_products_variants_archive_create
+      description: Retains the SKU and archives its variant-specific images. General
+        images remain attached to the product.
+      summary: Archive a product variant
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: variant_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Decision'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffVariantEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/withdraw/:
+    post:
+      operationId: staff_catalog_products_withdraw_create
+      description: Returns the product to draft and removes its public media immediately.
+      summary: Withdraw a product from public browsing
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Decision'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProductEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
               schema:
                 type: string
           content:
@@ -3244,6 +6422,142 @@ components:
           type: boolean
         previous_enabled:
           type: boolean
+    AuditEvent:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        actor_id:
+          type: string
+          format: uuid
+          readOnly: true
+        action:
+          type: string
+          maxLength: 40
+        subject_type:
+          type: string
+          maxLength: 16
+        subject_id:
+          type: string
+          format: uuid
+        occurred_at:
+          type: string
+          format: date-time
+          readOnly: true
+        correlation_id:
+          type: string
+          format: uuid
+          readOnly: true
+        details:
+          allOf:
+          - $ref: '#/components/schemas/CatalogAuditDetails'
+          readOnly: true
+      required:
+      - action
+      - actor_id
+      - correlation_id
+      - details
+      - id
+      - occurred_at
+      - subject_id
+      - subject_type
+    AuditEventPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditEvent'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    AuditEventPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/AuditEventPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    CatalogAuditDetails:
+      type: object
+      properties:
+        fields:
+          type: array
+          items:
+            type: string
+        product_id:
+          type: string
+          format: uuid
+        archived_images:
+          type: integer
+          minimum: 0
+        previous:
+          $ref: '#/components/schemas/CatalogProductState'
+        status:
+          $ref: '#/components/schemas/CatalogProductState'
+        reason:
+          type: string
+        self_approved:
+          type: boolean
+    CatalogProductState:
+      enum:
+      - draft
+      - in_review
+      - published
+      - archived
+      type: string
+      description: |-
+        * `draft` - Draft
+        * `in_review` - In review
+        * `published` - Published
+        * `archived` - Archived
+    CategoryCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        slug:
+          type: string
+          maxLength: 96
+          pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+        description:
+          type: string
+          maxLength: 2000
+        display_order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+      required:
+      - name
+      - slug
     ChangePassword:
       type: object
       properties:
@@ -3277,6 +6591,16 @@ components:
       - code
       - password
       - token
+    ContentTypeEnum:
+      enum:
+      - image/jpeg
+      - image/png
+      - image/webp
+      type: string
+      description: |-
+        * `image/jpeg` - JPEG
+        * `image/png` - PNG
+        * `image/webp` - WebP
     Csrf:
       type: object
       properties:
@@ -3379,6 +6703,20 @@ components:
       - message
       - status
       - status_code
+    Decision:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        reason:
+          type: string
+          maxLength: 250
+      required:
+      - expected_revision
+      - reason
     Email:
       type: object
       properties:
@@ -3447,6 +6785,31 @@ components:
         * `revoked` - Staff sessions revoked
         * `access_changed` - Staff role or access changed
         * `invite_reissued` - Staff invitation reissued
+    ImageUpload:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        file:
+          type: string
+          format: binary
+        alt_text:
+          type: string
+          maxLength: 250
+        display_order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        variant_id:
+          type: string
+          format: uuid
+      required:
+      - alt_text
+      - expected_revision
+      - file
     Liveness:
       type: object
       properties:
@@ -3473,6 +6836,25 @@ components:
       required:
       - email
       - password
+    NetWeight:
+      type: object
+      properties:
+        value:
+          type: string
+          pattern: ^(?:0|[1-9][0-9]{0,4})(?:\.[0-9]{1,3})?$
+        unit:
+          $ref: '#/components/schemas/UnitEnum'
+      required:
+      - unit
+      - value
+    PackagingTypeEnum:
+      enum:
+      - jar
+      - pouch
+      type: string
+      description: |-
+        * `jar` - Jar
+        * `pouch` - Pouch
     PaginatedStaffAuditList:
       type: object
       required:
@@ -3562,6 +6944,66 @@ components:
           $ref: '#/components/schemas/StaffRole'
         enabled:
           type: boolean
+    PatchedCategoryEdit:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        name:
+          type: string
+          maxLength: 120
+        description:
+          type: string
+          maxLength: 2000
+        display_order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+    PatchedImageEdit:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        alt_text:
+          type: string
+          maxLength: 250
+        display_order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        variant_id:
+          type: string
+          format: uuid
+          nullable: true
+    PatchedProductEdit:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        name:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+          maxLength: 5000
+        source_reference:
+          type: string
+          maxLength: 250
+        category_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 50
     PatchedProfileFields:
       type: object
       properties:
@@ -3571,6 +7013,46 @@ components:
         last_name:
           type: string
           maxLength: 150
+    PatchedVariantEdit:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        label:
+          type: string
+          maxLength: 120
+        net_weight:
+          $ref: '#/components/schemas/NetWeight'
+        packaging_type:
+          $ref: '#/components/schemas/PackagingTypeEnum'
+    ProductCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 160
+        slug:
+          type: string
+          maxLength: 96
+          pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+        description:
+          type: string
+          maxLength: 5000
+        source_reference:
+          type: string
+          maxLength: 250
+        category_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 50
+      required:
+      - name
+      - slug
     Provision:
       type: object
       properties:
@@ -3583,6 +7065,362 @@ components:
       required:
       - email
       - role
+    PublicCategory:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+        slug:
+          type: string
+          maxLength: 96
+        description:
+          type: string
+        display_order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+      required:
+      - id
+      - name
+      - slug
+    PublicCategoryEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PublicCategory'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    PublicCategoryPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicCategory'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    PublicCategoryPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PublicCategoryPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    PublicMedia:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        variant_id:
+          type: string
+          format: uuid
+          nullable: true
+        alt_text:
+          type: string
+          maxLength: 250
+        display_order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_primary:
+          type: boolean
+        width:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        height:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        content_type:
+          $ref: '#/components/schemas/ContentTypeEnum'
+        url:
+          type: string
+          readOnly: true
+      required:
+      - alt_text
+      - content_type
+      - height
+      - id
+      - url
+      - variant_id
+      - width
+    PublicProduct:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          maxLength: 96
+        name:
+          type: string
+          maxLength: 160
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicCategory'
+          readOnly: true
+        primary_image:
+          allOf:
+          - $ref: '#/components/schemas/PublicMedia'
+          nullable: true
+          readOnly: true
+      required:
+      - categories
+      - id
+      - name
+      - primary_image
+      - slug
+    PublicProductDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          maxLength: 96
+        name:
+          type: string
+          maxLength: 160
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicCategory'
+          readOnly: true
+        primary_image:
+          allOf:
+          - $ref: '#/components/schemas/PublicMedia'
+          nullable: true
+          readOnly: true
+        description:
+          type: string
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicMedia'
+          readOnly: true
+      required:
+      - categories
+      - id
+      - images
+      - name
+      - primary_image
+      - slug
+    PublicProductDetailEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PublicProductDetail'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    PublicProductPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicProduct'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    PublicProductPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PublicProductPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    PublicVariant:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        sku:
+          type: string
+          maxLength: 64
+        label:
+          type: string
+          maxLength: 120
+        net_weight:
+          allOf:
+          - $ref: '#/components/schemas/NetWeight'
+          readOnly: true
+        packaging_type:
+          $ref: '#/components/schemas/PackagingTypeEnum'
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicMedia'
+          readOnly: true
+        primary_image:
+          allOf:
+          - $ref: '#/components/schemas/PublicMedia'
+          nullable: true
+          readOnly: true
+      required:
+      - id
+      - images
+      - label
+      - net_weight
+      - packaging_type
+      - primary_image
+      - sku
+    PublicVariantEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PublicVariant'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    PublicVariantPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicVariant'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    PublicVariantPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PublicVariantPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     Readiness:
       type: object
       properties:
@@ -3648,6 +7486,16 @@ components:
       required:
       - new_password
       - token
+    Revision:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+      required:
+      - expected_revision
     StaffAudit:
       type: object
       properties:
@@ -3683,6 +7531,112 @@ components:
       - id
       - occurred_at
       - subject
+    StaffCategory:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+        slug:
+          type: string
+          maxLength: 96
+        description:
+          type: string
+        display_order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        revision:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        archived_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - archived_at
+      - created_at
+      - id
+      - name
+      - revision
+      - slug
+      - updated_at
+    StaffCategoryEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/StaffCategory'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    StaffCategoryPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffCategory'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    StaffCategoryPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/StaffCategoryPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     StaffCsrfPayload:
       type: object
       properties:
@@ -3776,6 +7730,260 @@ components:
       - code
       - email
       - password
+    StaffMedia:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        variant_id:
+          type: string
+          format: uuid
+          nullable: true
+        alt_text:
+          type: string
+          maxLength: 250
+        display_order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_primary:
+          type: boolean
+        width:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        height:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        content_type:
+          $ref: '#/components/schemas/ContentTypeEnum'
+        url:
+          type: string
+          readOnly: true
+        product_id:
+          type: string
+          format: uuid
+          readOnly: true
+        revision:
+          type: integer
+        byte_size:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        archived_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - alt_text
+      - archived_at
+      - byte_size
+      - content_type
+      - height
+      - id
+      - product_id
+      - revision
+      - url
+      - variant_id
+      - width
+    StaffMediaEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/StaffMedia'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    StaffMediaPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffMedia'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    StaffMediaPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/StaffMediaPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    StaffProduct:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          maxLength: 96
+        name:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+        status:
+          $ref: '#/components/schemas/CatalogProductState'
+        revision:
+          type: integer
+          readOnly: true
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffCategory'
+          readOnly: true
+        source_reference:
+          type: string
+          maxLength: 250
+        first_published_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        published_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        published_by:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        archived_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - archived_at
+      - categories
+      - created_at
+      - first_published_at
+      - id
+      - name
+      - published_at
+      - published_by
+      - revision
+      - slug
+      - updated_at
+    StaffProductEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/StaffProduct'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    StaffProductPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffProduct'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    StaffProductPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/StaffProductPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     StaffProfile:
       type: object
       properties:
@@ -3874,6 +8082,114 @@ components:
         * `manager` - Staff manager
         * `operator` - Operator
         * `auditor` - Security auditor
+    StaffVariant:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        sku:
+          type: string
+          maxLength: 64
+        label:
+          type: string
+          maxLength: 120
+        net_weight:
+          allOf:
+          - $ref: '#/components/schemas/NetWeight'
+          readOnly: true
+        packaging_type:
+          $ref: '#/components/schemas/PackagingTypeEnum'
+        product_id:
+          type: string
+          format: uuid
+          readOnly: true
+        revision:
+          type: integer
+        first_published_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        archived_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - archived_at
+      - first_published_at
+      - id
+      - label
+      - net_weight
+      - packaging_type
+      - product_id
+      - revision
+      - sku
+    StaffVariantEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/StaffVariant'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    StaffVariantPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffVariant'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    StaffVariantPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/StaffVariantPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     Unavailable:
       type: object
       properties:
@@ -3886,6 +8202,39 @@ components:
       - unavailable
       type: string
       description: '* `unavailable` - unavailable'
+    UnitEnum:
+      enum:
+      - g
+      - kg
+      type: string
+      description: |-
+        * `g` - Grams
+        * `kg` - Kilograms
+    VariantCreate:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        sku:
+          type: string
+          maxLength: 64
+          pattern: ^[A-Z0-9]+([_-][A-Z0-9]+)*$
+        label:
+          type: string
+          maxLength: 120
+        net_weight:
+          $ref: '#/components/schemas/NetWeight'
+        packaging_type:
+          $ref: '#/components/schemas/PackagingTypeEnum'
+      required:
+      - expected_revision
+      - label
+      - net_weight
+      - packaging_type
+      - sku
     Verification:
       type: object
       properties:
@@ -3916,3 +8265,7 @@ tags:
   description: Staff identity, mandatory MFA, roles, and audit.
 - name: health
   description: Service liveness and readiness probes.
+- name: catalog
+  description: Anonymous catalog browsing and media.
+- name: staff-catalog
+  description: MFA-protected catalog management.

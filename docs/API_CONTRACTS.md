@@ -26,6 +26,8 @@ guest shopping and checkout use their own authorization policies. [Staff API](ST
 - Keep versioned schemas for requests, responses, eligibility failures and independent commerce statuses. Mark public and staff operations in the schema. Restrict any internal schemas or diagnostics that expose operational details.
 - Test client generation, schema compatibility, anonymous versus staff permissions, order ownership, stale quotes, repeated idempotency keys and real PostgreSQL concurrency. Validate provider events with official sandbox fixtures once a provider is selected.
 
+Stage 3A serves public catalog reads under `/api/v1/catalog/` and MFA-protected catalog management under `/api/v1/staff/catalog/`. Catalog entries can include general and variant-specific images. [Catalog operations and workflow](CATALOG.md)
+
 ## Business API responses
 
 `status` is true for a 2xx response. `status_code` always echoes the HTTP

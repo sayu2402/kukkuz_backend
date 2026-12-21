@@ -19,6 +19,7 @@ INSTALLED_APPS = [
     "drf_spectacular_sidecar",
     "apps.accounts.apps.AccountsConfig",
     "apps.staff.apps.StaffConfig",
+    "apps.catalog.apps.CatalogConfig",
     "kukkuz",
 ]
 MIDDLEWARE = [
@@ -30,6 +31,8 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
 ]
 API_DOCS_ENABLED = False
+CATALOG_SYNTHETIC_PUBLICATION = False
+CATALOG_MEDIA_ROOT = os.environ.get("CATALOG_MEDIA_ROOT", "/home/kukkuz/catalog-media")
 STATIC_URL = "/api-docs-assets/"
 TEMPLATES = [
     {"BACKEND": "django.template.backends.django.DjangoTemplates", "APP_DIRS": True}
@@ -113,12 +116,17 @@ SPECTACULAR_SETTINGS = {
             "description": "Staff identity, mandatory MFA, roles, and audit.",
         },
         {"name": "health", "description": "Service liveness and readiness probes."},
+        {"name": "catalog", "description": "Anonymous catalog browsing and media."},
+        {"name": "staff-catalog", "description": "MFA-protected catalog management."},
     ],
     "SWAGGER_UI_DIST": "SIDECAR",
     "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
     "SWAGGER_UI_SETTINGS": {"persistAuthorization": False, "validatorUrl": None},
+    "ENUM_NAME_OVERRIDES": {
+        "StaffRole": "apps.staff.models.STAFF_ROLE_CHOICES",
+        "CatalogProductState": "apps.catalog.models.CATALOG_PRODUCT_STATES",
+    },
     "SERVE_INCLUDE_SCHEMA": False,
     "SERVE_AUTHENTICATION": [],
     "SERVE_PERMISSIONS": ["rest_framework.permissions.AllowAny"],
-    "ENUM_NAME_OVERRIDES": {"StaffRole": "apps.staff.models.STAFF_ROLE_CHOICES"},
 }

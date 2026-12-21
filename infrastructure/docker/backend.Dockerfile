@@ -4,7 +4,7 @@ COPY --from=uv /uv /usr/local/bin/uv
 ENV UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 RUN groupadd --system kukkuz && useradd --system --gid kukkuz --create-home kukkuz \
     && install -d -o kukkuz -g kukkuz /app \
-    && install -d -m 0700 -o kukkuz -g kukkuz /home/kukkuz/customer-mail
+    && install -d -m 0700 -o kukkuz -g kukkuz /home/kukkuz/customer-mail /home/kukkuz/catalog-media
 WORKDIR /app
 COPY --chown=kukkuz:kukkuz pyproject.toml uv.lock .python-version ./
 USER kukkuz
