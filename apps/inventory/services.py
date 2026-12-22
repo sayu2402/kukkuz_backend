@@ -4,7 +4,7 @@ from uuid import UUID
 
 from django.conf import settings
 from django.core.serializers.json import DjangoJSONEncoder
-from django.db import IntegrityError, connection, transaction
+from django.db import DatabaseError, connection, transaction
 from django.db.models import Exists, OuterRef, Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404
@@ -297,9 +297,19 @@ def execute(
 ) -> tuple[m.Operation, bool]:
     try:
         with transaction.atomic():
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "SELECT set_config('lock_timeout', %s, true)",
+                    [f"{settings.INVENTORY_LOCK_WAIT_MS}ms"],
+                )
             return execute_locked(session, kind, key, values)
-    except IntegrityError as error:
-        if getattr(error.__cause__, "sqlstate", None) in {"23514", "23505", "23503"}:
+    except DatabaseError as error:
+        if getattr(error.__cause__, "sqlstate", None) in {
+            "23514",
+            "23505",
+            "23503",
+            "55P03",
+        }:
             raise InventoryConflict from None
         raise
 
@@ -366,25 +376,38 @@ def reconciliation(location_id: UUID):
             WITH replay AS (
                 SELECT m.*, row_number() OVER journal AS expected_sequence,
                     sum(physical_delta) OVER journal AS replay_physical,
-                    sum(held_delta) OVER journal AS replay_held
+                    sum(held_delta) OVER journal AS replay_held,
+                    sum(reserved_delta) OVER journal AS replay_reserved
                 FROM inventory_movement m JOIN inventory_balance b ON b.id = m.balance_id
                 WHERE b.location_id = %s
                 WINDOW journal AS (PARTITION BY m.balance_id ORDER BY m.sequence)
+            ), outstanding AS (
+                SELECT a.balance_id, sum(a.quantity) AS units FROM inventory_allocation a
+                JOIN inventory_reservationline rl ON rl.id = a.line_id
+                JOIN inventory_reservation res ON res.id = rl.reservation_id
+                JOIN inventory_balance b ON b.id = a.balance_id
+                WHERE res.state = 'active' AND b.location_id = %s GROUP BY a.balance_id
             )
             SELECT b.id, b.receipt_id, b.physical, b.held,
                    COALESCE(sum(m.physical_delta), 0), COALESCE(sum(m.held_delta), 0),
+                   b.reserved, COALESCE(sum(m.reserved_delta), 0), COALESCE(o.units, 0),
                    b.revision, count(m.id),
                    COALESCE(bool_and(m.sequence = m.expected_sequence
-                       AND m.physical_after = m.replay_physical AND m.held_after = m.replay_held), true)
+                       AND m.physical_after = m.replay_physical AND m.held_after = m.replay_held
+                       AND m.reserved_after = m.replay_reserved), true)
             FROM inventory_balance b LEFT JOIN replay m ON m.balance_id = b.id
-            WHERE b.location_id = %s GROUP BY b.id
+            LEFT JOIN outstanding o ON o.balance_id = b.id
+            WHERE b.location_id = %s GROUP BY b.id, o.units
             HAVING b.physical <> COALESCE(sum(m.physical_delta), 0)
                 OR b.held <> COALESCE(sum(m.held_delta), 0) OR b.revision <> count(m.id)
+                OR b.reserved <> COALESCE(sum(m.reserved_delta), 0)
+                OR b.reserved <> COALESCE(o.units, 0)
                 OR NOT COALESCE(bool_and(m.sequence = m.expected_sequence
-                    AND m.physical_after = m.replay_physical AND m.held_after = m.replay_held), true)
+                    AND m.physical_after = m.replay_physical AND m.held_after = m.replay_held
+                    AND m.reserved_after = m.replay_reserved), true)
             ORDER BY b.id
         """,
-            [location_id, location_id],
+            [location_id, location_id, location_id],
         )
         return [
             dict(
@@ -396,6 +419,9 @@ def reconciliation(location_id: UUID):
                         "held",
                         "ledger_physical",
                         "ledger_held",
+                        "reserved",
+                        "ledger_reserved",
+                        "allocated_reserved",
                         "revision",
                         "entries",
                         "ledger_consistent",

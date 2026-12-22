@@ -36,6 +36,14 @@ API_DOCS_ENABLED = False
 CATALOG_SYNTHETIC_PUBLICATION = False
 CATALOG_COMMERCIAL_PUBLICATION = False
 INVENTORY_COMMERCIAL_RELEASE = False
+INVENTORY_RESERVATIONS_ENABLED = False
+INVENTORY_CONSUMPTION_ENABLED = False
+INVENTORY_LOCK_WAIT_MS = max(
+    1, min(5000, int(os.environ.get("INVENTORY_LOCK_WAIT_MS", "1500")))
+)
+INVENTORY_CLEANUP_BATCH_SIZE = max(
+    1, min(100, int(os.environ.get("INVENTORY_CLEANUP_BATCH_SIZE", "25")))
+)
 CATALOG_MEDIA_ROOT = os.environ.get("CATALOG_MEDIA_ROOT", "/home/kukkuz/catalog-media")
 STATIC_URL = "/api-docs-assets/"
 TEMPLATES = [
@@ -84,6 +92,13 @@ DATABASES = {
     }
 }
 
+if os.environ.get("INVENTORY_CLEANUP_DATABASE_USER"):
+    DATABASES["inventory_cleanup"] = {
+        **DATABASES["default"],
+        "USER": os.environ["INVENTORY_CLEANUP_DATABASE_USER"],
+        "PASSWORD": os.environ["INVENTORY_CLEANUP_DATABASE_PASSWORD"],
+    }
+
 REDIS_URL = os.environ.get("REDIS_URL", "redis://redis:6379/0")
 CUSTOMER_RATE_REDIS_URL = os.environ.get(
     "CUSTOMER_RATE_REDIS_URL", "redis://redis:6379/2"
@@ -95,6 +110,14 @@ CELERY_RESULT_BACKEND = os.environ.get("CELERY_RESULT_BACKEND", "redis://redis:6
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
 CELERY_TASK_IGNORE_RESULT = True
 CELERY_RESULT_EXPIRES = 300
+if "inventory_cleanup" in DATABASES:
+    CELERY_BEAT_SCHEDULE = {
+        "inventory-reservation-cleanup": {
+            "task": "inventory.cleanup_reservations",
+            "schedule": 30.0,
+            "options": {"expires": 30},
+        },
+    }
 
 REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "common.api.exceptions.exception_handler",
@@ -138,6 +161,8 @@ SPECTACULAR_SETTINGS = {
         "StaffRole": "apps.staff.models.STAFF_ROLE_CHOICES",
         "CatalogProductState": "apps.catalog.models.CATALOG_PRODUCT_STATES",
         "FoodCompleteness": "apps.food_profiles.models.FOOD_COMPLETENESS_CHOICES",
+        "StateEnum": "apps.food_profiles.models.FOOD_VERSION_STATES",
+        "ReservationState": "apps.inventory.models.RESERVATION_STATES",
     },
     "SERVE_INCLUDE_SCHEMA": False,
     "SERVE_AUTHENTICATION": [],

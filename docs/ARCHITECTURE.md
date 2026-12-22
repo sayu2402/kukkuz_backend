@@ -13,7 +13,7 @@ Run the API and Celery worker as distinct Linux processes from the same backend 
 ```text
 apps/accounts/                 identity models, migrations, and domain tests
 apps/staff/                    staff identity, MFA, sessions, roles, audit
-apps/inventory/                location grants, SKU lots, stock posting and quality history
+apps/inventory/                location grants, SKU lots, stock posting, quality and reservations
 common/api/                    business response helpers, error handling and schemas
 kukkuz/                        Django project settings, health, URLs, and Celery
 tests/                         system-wide and cross-application tests
