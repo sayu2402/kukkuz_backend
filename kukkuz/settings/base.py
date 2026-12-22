@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "apps.catalog.apps.CatalogConfig",
     "apps.food_profiles.apps.FoodProfilesConfig",
     "apps.inventory",
+    "apps.recalls",
     "kukkuz",
 ]
 MIDDLEWARE = [
@@ -33,6 +34,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
 ]
 API_DOCS_ENABLED = False
+RECALL_INTERFACE_ENABLED = os.environ.get("RECALL_INTERFACE_ENABLED", "1") == "1"
 CATALOG_SYNTHETIC_PUBLICATION = False
 CATALOG_COMMERCIAL_PUBLICATION = False
 INVENTORY_COMMERCIAL_RELEASE = False
@@ -91,6 +93,13 @@ DATABASES = {
         "OPTIONS": {"connect_timeout": 2},
     }
 }
+
+if os.environ.get("RECALL_NOTICE_DATABASE_USER"):
+    DATABASES["recall_notices"] = {
+        **DATABASES["default"],
+        "USER": os.environ["RECALL_NOTICE_DATABASE_USER"],
+        "PASSWORD": os.environ["RECALL_NOTICE_DATABASE_PASSWORD"],
+    }
 
 if os.environ.get("INVENTORY_CLEANUP_DATABASE_USER"):
     DATABASES["inventory_cleanup"] = {

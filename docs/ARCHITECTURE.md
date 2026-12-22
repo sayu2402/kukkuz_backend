@@ -72,3 +72,5 @@ The API client package exposes shared response types from the generated contract
 | Stages 3–5 | Verified catalog and media sources, product classification and shelf-life, expiry cutoffs, tax rounding, promotion stacking, launch destination rules. |
 | Stages 8–10 | Reservation duration, gateway, carrier, fraud and COD limits, settlement reconciliation, refund and returns operations. |
 | Stages 13–14 | Hosting and data region, operational SLOs, privacy and retention, restore objectives, regulatory signoffs and launch cutover. Each international market requires separate approval. |
+
+[Stage 4C recall containment and traceability](RECALLS.md)

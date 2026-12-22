@@ -15,7 +15,9 @@ class StaffContractTests(StaffAPITestCase):
             (method, operation)
             for path, methods in paths.items()
             if path.startswith(BASE)
-            and not path.startswith((f"{BASE}catalog/", f"{BASE}inventory/"))
+            and not path.startswith(
+                (f"{BASE}catalog/", f"{BASE}inventory/", f"{BASE}recalls/")
+            )
             for method, operation in methods.items()
         ]
         self.assertEqual(len(staff_operations), 14)
