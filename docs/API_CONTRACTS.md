@@ -16,6 +16,12 @@ Stage 4A staff inventory uses `/api/v1/staff/inventory/`. Commands require
 CSRF, scoped MFA-backed authority, idempotency and applicable revisions.
 [Inventory API](INVENTORY.md)
 
+Stage 4B serves staff reservations under `/api/v1/staff/inventory/reservations/`.
+List and detail return persisted `state` and time-sensitive `effective_state`.
+Fresh reservations return 201. A matching retry and successful transitions
+return 200 with the original or new operation identifier. Conflicting keys,
+revisions, quantities and eligibility return 409. [Reservation contract](STOCK_RESERVATIONS.md)
+
 Stage 2A adds customer-only registration, verification, login, profile, password, and session APIs under `/api/v1/auth/`. Stage 2A.1 standardizes their JSON responses. The schema includes the session cookie scheme, the CSRF header on writes, and the generic verification and recovery responses. [Endpoint details and frontend contract synchronization](CUSTOMER_AUTH.md)
 
 Stage 2B adds separate staff authentication and authorization under

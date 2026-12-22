@@ -39,10 +39,11 @@ a separately recorded batch and traceable corrections.
 
 ## Stock and locking
 
-Physical counts include held stock. Held quantities are unavailable. Reserved
-quantities are zero under the Stage 4A database constraint and posting interface.
-Availability uses eligible physical stock minus held quantities. Receipt/location
+Physical counts include held and reserved stock. Stage 4B adds FEFO reservations
+and requires held plus reserved to stay within physical stock. Availability uses
+eligible physical stock minus held and reserved quantities. Receipt/location
 postings and transfer legs update the projection and ledger together.
+[Stock reservations and FEFO](STOCK_RESERVATIONS.md)
 
 Writes lock the live MFA staff identity, check the actor-scoped idempotency key,
 take the existing catalog advisory lock, then lock the catalog product where needed,
@@ -97,5 +98,6 @@ owner status nor a document reference alone establishes qualification. Productio
 activation requires approval of lot numbering, manufacturing and storage evidence,
 expiry interpretation, reviewer qualification and authority, and training on
 quarantine, disposal and reconciliation. Stage 3C contract synchronization remains
-a separate checkpoint. Stage 4B owns reservations and FEFO. Recall incident
+a separate checkpoint. Stage 4B adds synthetic reservations and FEFO under
+separate fail-closed controls. Recall incident
 management and shipment tracing remain later work.

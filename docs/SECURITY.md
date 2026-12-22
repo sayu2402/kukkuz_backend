@@ -15,6 +15,10 @@
   migration custodian. Use the posting routine for balances and movements and
   restrict evidence and inventory reads by staff role and location.
   [Inventory runtime privileges](INVENTORY.md#database-privileges-and-commercial-gates)
+- Stage 4B limits reservation mutations to MFA-backed scoped staff commands.
+  The cleanup login can only finalize eligible expiry and invalidation in
+  PostgreSQL. Customer and guest bindings and quality evidence stay private.
+  [Reservation permissions](STOCK_RESERVATIONS.md)
 
 - Use a provider-hosted payment flow where possible. Keep card details outside Kukkuz systems. Verify provider signatures over the required payload, enforce replay protections and reconcile provider and COD settlements. Treat browser redirects as untrusted status signals.
 - Keep secrets in an approved secret manager and use scoped credentials per environment and process. Track placeholder names only. Apply least-privilege CI permissions and prefer short-lived deployment credentials. Redact secrets and customer data from output and rotate credentials through a documented procedure. [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use)

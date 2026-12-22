@@ -2,7 +2,7 @@ name: kukkuz-foundation
 
 x-backend: &backend
   image: kukkuz-foundation-backend:local
-  environment:
+  environment: &backend-environment
     DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Run the local environment setup first}
     POSTGRES_DB: ${POSTGRES_DB:-kukkuz}
     POSTGRES_USER: ${POSTGRES_USER:-kukkuz}
@@ -11,6 +11,9 @@ x-backend: &backend
     CUSTOMER_RATE_REDIS_URL: ${CUSTOMER_RATE_REDIS_URL:-redis://redis:6379/2}
     STAFF_MFA_KEY: ${STAFF_MFA_KEY:-}
     CATALOG_SYNTHETIC_PUBLICATION: ${CATALOG_SYNTHETIC_PUBLICATION:-0}
+    INVENTORY_RESERVATIONS_ENABLED: ${INVENTORY_RESERVATIONS_ENABLED:-0}
+    INVENTORY_CONSUMPTION_ENABLED: ${INVENTORY_CONSUMPTION_ENABLED:-0}
+    INVENTORY_LOCK_WAIT_MS: ${INVENTORY_LOCK_WAIT_MS:-1500}
   networks: [data]
 
 services:
@@ -63,6 +66,13 @@ services:
 
   worker:
     <<: *backend
+    environment:
+      <<: *backend-environment
+      POSTGRES_USER: ${INVENTORY_CLEANUP_DATABASE_USER:-local_worker_without_database}
+      POSTGRES_PASSWORD: ${INVENTORY_CLEANUP_DATABASE_PASSWORD:-unused-local-worker}
+      INVENTORY_CLEANUP_DATABASE_USER: ${INVENTORY_CLEANUP_DATABASE_USER:-}
+      INVENTORY_CLEANUP_DATABASE_PASSWORD: ${INVENTORY_CLEANUP_DATABASE_PASSWORD:-}
+      INVENTORY_CLEANUP_BATCH_SIZE: ${INVENTORY_CLEANUP_BATCH_SIZE:-25}
     command: ["celery", "-A", "kukkuz.celery_app:app", "worker", "--loglevel=INFO", "--concurrency=1"]
     depends_on:
       postgres: { condition: service_healthy }

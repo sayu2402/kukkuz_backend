@@ -18,6 +18,10 @@ details and protected delivery of catalog images. [Stage 3B workflow](FOOD_PROFI
   have zero availability. [Inventory workflow](INVENTORY.md)
 
 - Allocate first-expiry, first-out (FEFO) among released lots at eligible locations. Require enough remaining shelf life for the delivery estimate under the applicable policy. Break expiry ties by receipt time, then stable lot identifier. Exclude expired, quarantined, recalled and otherwise unsellable lots.
+- Stage 4B selects one location per reservation and allocates every requested SKU
+  or rolls back. Effective expiry and invalidation block consumption immediately.
+  Development uses an initial 15-minute TTL and at most one bounded extension.
+  Production values and authorization require separate approval. [Stock reservations](STOCK_RESERVATIONS.md)
 - Recheck lot disposition and expiry before dispatch. Affected reservations go to a controlled reallocation or cancellation workflow. Block dispatch and retain evidence of earlier shipments. Recall handling must support a lot lookup, affected-order export under permission, and an auditable response.
 - Define reservation TTL and payment timeout together. A verified payment arriving after release triggers controlled reconciliation. Confirm only after stock is reserved again with the original promised terms or route the payment for refund resolution. Never silently oversell.
 - Returned food goes through quarantine and an authorized disposition. Restoration to sellable stock requires an approved food safety policy and an audited decision.

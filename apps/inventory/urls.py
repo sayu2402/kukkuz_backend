@@ -1,7 +1,7 @@
 from django.db.models import Exists, OuterRef
 from django.shortcuts import get_object_or_404
-from django.urls import path
-from drf_spectacular.utils import OpenApiParameter, extend_schema
+from django.urls import include, path
+from drf_spectacular.utils import extend_schema
 from rest_framework.exceptions import ValidationError
 
 from apps.catalog.views import (
@@ -19,9 +19,6 @@ from . import serializers as fields
 from . import services
 
 TAG = "staff-inventory"
-IDEMPOTENCY = OpenApiParameter(
-    "Idempotency-Key", str, OpenApiParameter.HEADER, required=True
-)
 
 
 def commands(kind, serializer, summary):
@@ -43,7 +40,7 @@ def commands(kind, serializer, summary):
             summary=summary,
             description="Supply the current revision fields where specified. Retry with the same key and payload to replay the original result. Conflicting revisions, quantities, or payloads return 409.",
             request=serializer,
-            parameters=[CSRF, IDEMPOTENCY],
+            parameters=[CSRF, fields.IDEMPOTENCY],
             responses={
                 200: envelope_schema(fields.OperationData, False),
                 201: envelope_schema(fields.OperationData, False),
@@ -51,19 +48,11 @@ def commands(kind, serializer, summary):
             },
         )
         def post(self, request):
-            key = request.headers.get("Idempotency-Key", "").strip()
-            if (
-                not key
-                or len(key) > 100
-                or any(ord(character) < 33 or ord(character) > 126 for character in key)
-            ):
-                raise ValidationError(
-                    {
-                        "Idempotency-Key": "Supply a visible ASCII key of 1 to 100 characters."
-                    }
-                )
             row, created = services.execute(
-                request.auth, kind, key, validated(serializer, request.data)
+                request.auth,
+                kind,
+                fields.idempotency_key(request),
+                validated(serializer, request.data),
             )
             return payload(fields.OperationData, row, code=201 if created else 200)
 
@@ -213,6 +202,7 @@ class Reconciliation(StaffView):
 
 
 urlpatterns = [
+    path("reservations/", include("apps.inventory.reservation_api")),
     *listings("locations", fields.LocationData, location_rows, {"location_id": "pk"}),
     *listings(
         "grants",

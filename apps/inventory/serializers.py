@@ -1,12 +1,29 @@
 from datetime import date
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from drf_spectacular.utils import OpenApiParameter
 from rest_framework import serializers as s
 
 from . import models as m
 from .services import eligible
 
 MAX_UNITS = 2**53 - 1
+IDEMPOTENCY = OpenApiParameter(
+    "Idempotency-Key", str, OpenApiParameter.HEADER, required=True
+)
+
+
+def idempotency_key(request):
+    key = request.headers.get("Idempotency-Key", "").strip()
+    if (
+        not key
+        or len(key) > 100
+        or any(not 33 <= ord(character) <= 126 for character in key)
+    ):
+        raise s.ValidationError(
+            {"Idempotency-Key": "Supply a visible ASCII key of 1 to 100 characters."}
+        )
+    return key
 
 
 class Input(s.Serializer):
@@ -175,6 +192,9 @@ class ReconciliationRow(s.Serializer):
     held = s.IntegerField()
     ledger_physical = s.IntegerField()
     ledger_held = s.IntegerField()
+    reserved = s.IntegerField()
+    ledger_reserved = s.IntegerField()
+    allocated_reserved = s.IntegerField()
     revision = s.IntegerField()
     entries = s.IntegerField()
     ledger_consistent = s.BooleanField()
@@ -246,7 +266,7 @@ class BalanceData(s.ModelSerializer):
         )
 
     def get_available(self, row: m.Balance) -> int:
-        return row.physical - row.held if eligible(row) else 0
+        return row.physical - row.held - row.reserved if eligible(row) else 0
 
 
 class OperationData(s.ModelSerializer):
@@ -279,12 +299,15 @@ class MovementData(s.ModelSerializer):
         fields = (
             "id",
             "operation_id",
+            "allocation_id",
             "location_id",
             "receipt_id",
             "sequence",
             "physical_delta",
             "held_delta",
+            "reserved_delta",
             "physical_after",
             "held_after",
+            "reserved_after",
             "created_at",
         )

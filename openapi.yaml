@@ -9187,6 +9187,579 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
           description: ''
+  /api/v1/staff/inventory/reservations/:
+    get:
+      operationId: inventory_reservations_list
+      description: State is persisted. Effective state accounts for expiry and invalidation
+        before cleanup.
+      summary: List scoped stock reservations
+      parameters:
+      - in: query
+        name: location_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: state
+        schema:
+          enum:
+          - active
+          - cancelled
+          - expired
+          - invalidated
+          - consumed
+          type: string
+          minLength: 1
+        description: |-
+          * `active` - Active
+          * `cancelled` - Cancelled
+          * `expired` - Expired
+          * `invalidated` - Invalidated
+          * `consumed` - Consumed
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    post:
+      operationId: inventory_reserve_stock
+      description: Allocates every line or rolls back the request. A matching retry
+        returns the original operation.
+      summary: Reserve eligible stock by FEFO
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateInput'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommandResultEnvelope'
+          description: ''
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommandResultEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/reservations/{reservation_id}/:
+    get:
+      operationId: inventory_reservation_detail
+      description: Base view for JSON business APIs.
+      summary: Read a scoped reservation and its allocations
+      parameters:
+      - in: path
+        name: reservation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationDetailEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/reservations/{reservation_id}/cancel/:
+    post:
+      operationId: inventory_reservation_cancel
+      description: Requires the current revision. A matching retry returns the original
+        operation. Stale or ineligible state returns 409.
+      summary: Cancel a stock reservation
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: reservation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransitionInput'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommandResultEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/reservations/{reservation_id}/consume/:
+    post:
+      operationId: inventory_reservation_consume
+      description: Requires the current revision. A matching retry returns the original
+        operation. Stale or ineligible state returns 409.
+      summary: Consume a stock reservation
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: reservation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransitionInput'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommandResultEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/reservations/{reservation_id}/extend/:
+    post:
+      operationId: inventory_reservation_extend
+      description: Requires the current revision. A matching retry returns the original
+        operation. Stale or ineligible state returns 409.
+      summary: Extend a stock reservation
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: reservation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransitionInput'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommandResultEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/reservations/diagnostics/:
+    get:
+      operationId: inventory_reservation_diagnostics
+      description: Base view for JSON business APIs.
+      summary: List reservations awaiting expiry or invalidation cleanup
+      parameters:
+      - in: query
+        name: location_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: state
+        schema:
+          enum:
+          - active
+          - cancelled
+          - expired
+          - invalidated
+          - consumed
+          type: string
+          minLength: 1
+        description: |-
+          * `active` - Active
+          * `cancelled` - Cancelled
+          * `expired` - Expired
+          * `invalidated` - Invalidated
+          * `consumed` - Consumed
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
   /api/v1/staff/inventory/transfers/:
     post:
       operationId: inventory_transfer
@@ -9971,6 +10544,31 @@ components:
         * `may_contain` - May Contain
         * `confirmed_absent` - Confirmed Absent
         * `not_applicable` - Not Applicable
+    AllocationData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        balance_id:
+          type: integer
+        version_id:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+        rank:
+          type: integer
+        expiry_cutoff:
+          type: string
+          format: date-time
+      required:
+      - balance_id
+      - expiry_cutoff
+      - id
+      - quantity
+      - rank
+      - version_id
     ApprovalInput:
       type: object
       properties:
@@ -10048,6 +10646,7 @@ components:
         actor_id:
           type: string
           format: uuid
+          nullable: true
           readOnly: true
         reason:
           type: string
@@ -10648,6 +11247,41 @@ components:
       required:
       - current_password
       - new_password
+    CommandResult:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        reservation_id:
+          type: string
+          format: uuid
+        kind:
+          type: string
+      required:
+      - id
+      - kind
+      - reservation_id
+    CommandResultEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/CommandResult'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     ConfirmEnrollment:
       type: object
       properties:
@@ -10728,6 +11362,23 @@ components:
       - reason
       - source_key
       - variant_id
+    CreateInput:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 250
+        location_id:
+          type: string
+          format: uuid
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/LineInput'
+      required:
+      - lines
+      - location_id
+      - reason
     CreateLocation:
       type: object
       properties:
@@ -11485,6 +12136,35 @@ components:
       description: |-
         * `en` - en
         * `hi` - hi
+    LineData:
+      type: object
+      properties:
+        variant_id:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+        allocations:
+          type: array
+          items:
+            $ref: '#/components/schemas/AllocationData'
+      required:
+      - allocations
+      - quantity
+      - variant_id
+    LineInput:
+      type: object
+      properties:
+        variant_id:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+          maximum: 1000000
+          minimum: 1
+      required:
+      - quantity
+      - variant_id
     Liveness:
       type: object
       properties:
@@ -11614,6 +12294,11 @@ components:
           type: string
           format: uuid
           readOnly: true
+        allocation_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
         location_id:
           type: string
           format: uuid
@@ -11635,6 +12320,11 @@ components:
           maximum: 9223372036854775807
           minimum: -9223372036854775808
           format: int64
+        reserved_delta:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
         physical_after:
           type: integer
           maximum: 9223372036854775807
@@ -11645,11 +12335,17 @@ components:
           maximum: 9223372036854775807
           minimum: -9223372036854775808
           format: int64
+        reserved_after:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
         created_at:
           type: string
           format: date-time
           readOnly: true
       required:
+      - allocation_id
       - created_at
       - held_after
       - held_delta
@@ -12969,6 +13665,12 @@ components:
           type: integer
         ledger_held:
           type: integer
+        reserved:
+          type: integer
+        ledger_reserved:
+          type: integer
+        allocated_reserved:
+          type: integer
         revision:
           type: integer
         entries:
@@ -12976,14 +13678,17 @@ components:
         ledger_consistent:
           type: boolean
       required:
+      - allocated_reserved
       - balance_id
       - entries
       - held
       - ledger_consistent
       - ledger_held
       - ledger_physical
+      - ledger_reserved
       - physical
       - receipt_id
+      - reserved
       - revision
     ReconciliationRowPageData:
       type: object
@@ -13107,6 +13812,198 @@ components:
       - quantity
       - reason
       - receipt_id
+    ReservationData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        location_id:
+          type: string
+          format: uuid
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/ReservationState'
+          description: |-
+            Persisted state. Use effective_state to determine current usability.
+
+            * `active` - Active
+            * `cancelled` - Cancelled
+            * `expired` - Expired
+            * `invalidated` - Invalidated
+            * `consumed` - Consumed
+        effective_state:
+          $ref: '#/components/schemas/ReservationState'
+        revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        expires_at:
+          type: string
+          format: date-time
+        hard_expires_at:
+          type: string
+          format: date-time
+        extension_count:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        terminal_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - created_at
+      - effective_state
+      - expires_at
+      - hard_expires_at
+      - id
+      - location_id
+      - state
+    ReservationDataPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReservationData'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    ReservationDataPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/ReservationDataPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    ReservationDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        location_id:
+          type: string
+          format: uuid
+          readOnly: true
+        state:
+          allOf:
+          - $ref: '#/components/schemas/ReservationState'
+          description: |-
+            Persisted state. Use effective_state to determine current usability.
+
+            * `active` - Active
+            * `cancelled` - Cancelled
+            * `expired` - Expired
+            * `invalidated` - Invalidated
+            * `consumed` - Consumed
+        effective_state:
+          $ref: '#/components/schemas/ReservationState'
+        revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        expires_at:
+          type: string
+          format: date-time
+        hard_expires_at:
+          type: string
+          format: date-time
+        extension_count:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        terminal_at:
+          type: string
+          format: date-time
+          nullable: true
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/LineData'
+      required:
+      - created_at
+      - effective_state
+      - expires_at
+      - hard_expires_at
+      - id
+      - lines
+      - location_id
+      - state
+    ReservationDetailEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/ReservationDetail'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    ReservationState:
+      enum:
+      - active
+      - cancelled
+      - expired
+      - invalidated
+      - consumed
+      type: string
+      description: |-
+        * `active` - Active
+        * `cancelled` - Cancelled
+        * `expired` - Expired
+        * `invalidated` - Invalidated
+        * `consumed` - Consumed
     Reset:
       type: object
       properties:
@@ -14061,6 +14958,18 @@ components:
       - quantity
       - reason
       - receipt_id
+    TransitionInput:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 250
+        expected_revision:
+          type: integer
+          minimum: 1
+      required:
+      - expected_revision
+      - reason
     Unavailable:
       type: object
       properties:

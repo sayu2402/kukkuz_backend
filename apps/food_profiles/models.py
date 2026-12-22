@@ -437,3 +437,6 @@ class FoodDecision(models.Model):
                 fields=["version", "action"], name="food_unique_lifecycle_action"
             )
         ]
+
+
+FOOD_VERSION_STATES = FoodProfileVersion.State.choices
