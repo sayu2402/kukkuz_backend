@@ -7320,6 +7320,2043 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
           description: ''
+  /api/v1/staff/inventory/adjustments/decrease/:
+    post:
+      operationId: inventory_adjust_out
+      description: Supply the current revision fields where specified. Retry with
+        the same key and payload to replay the original result. Conflicting revisions,
+        quantities, or payloads return 409.
+      summary: Post a negative adjustment
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RemovalCommand'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/adjustments/increase/:
+    post:
+      operationId: inventory_adjust_in
+      description: Supply the current revision fields where specified. Retry with
+        the same key and payload to replay the original result. Conflicting revisions,
+        quantities, or payloads return 409.
+      summary: Post a positive adjustment into a held receipt
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IncreaseCommand'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/audit/:
+    get:
+      operationId: inventory_list_audit
+      description: Page records within the signed-in staff member's location scope.
+      summary: List inventory audit
+      parameters:
+      - in: query
+        name: batch_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: location_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: variant_id
+        schema:
+          type: string
+          format: uuid
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/balances/:
+    get:
+      operationId: inventory_list_balances
+      description: Page records within the signed-in staff member's location scope.
+      summary: List inventory balances
+      parameters:
+      - in: query
+        name: batch_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: location_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: variant_id
+        schema:
+          type: string
+          format: uuid
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BalanceDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/balances/{record_id}/:
+    get:
+      operationId: inventory_get_balances
+      description: Base view for JSON business APIs.
+      summary: Get an inventory balances record
+      parameters:
+      - in: path
+        name: record_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BalanceDataEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/balances/hold/:
+    post:
+      operationId: inventory_hold
+      description: Supply the current revision fields where specified. Retry with
+        the same key and payload to replay the original result. Conflicting revisions,
+        quantities, or payloads return 409.
+      summary: Hold units of a specific receipt
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BalanceCommand'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/balances/release-hold/:
+    post:
+      operationId: inventory_release_hold
+      description: Supply the current revision fields where specified. Retry with
+        the same key and payload to replay the original result. Conflicting revisions,
+        quantities, or payloads return 409.
+      summary: Release held units of a specific receipt
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HoldReleaseCommand'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/batches/:
+    get:
+      operationId: inventory_list_batches
+      description: Page records within the signed-in staff member's location scope.
+      summary: List inventory batches
+      parameters:
+      - in: query
+        name: batch_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: location_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: variant_id
+        schema:
+          type: string
+          format: uuid
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/batches/{record_id}/:
+    get:
+      operationId: inventory_get_batches
+      description: Base view for JSON business APIs.
+      summary: Get an inventory batches record
+      parameters:
+      - in: path
+        name: record_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchDataEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/batches/create/:
+    post:
+      operationId: inventory_batch_create
+      description: Supply the current revision fields where specified. Retry with
+        the same key and payload to replay the original result. Conflicting revisions,
+        quantities, or payloads return 409.
+      summary: Register a quarantined batch
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBatch'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/batches/quarantine/:
+    post:
+      operationId: inventory_quarantine
+      description: Supply the current revision fields where specified. Retry with
+        the same key and payload to replay the original result. Conflicting revisions,
+        quantities, or payloads return 409.
+      summary: Quarantine an entire batch
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BatchCommand'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/batches/release/:
+    post:
+      operationId: inventory_release_batch
+      description: Supply the current revision fields where specified. Retry with
+        the same key and payload to replay the original result. Conflicting revisions,
+        quantities, or payloads return 409.
+      summary: Release batch-wide quarantine
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BatchReleaseCommand'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/batches/verify/:
+    post:
+      operationId: inventory_verify
+      description: Supply the current revision fields where specified. Retry with
+        the same key and payload to replay the original result. Conflicting revisions,
+        quantities, or payloads return 409.
+      summary: Record verified batch provenance
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyBatch'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/grants/:
+    get:
+      operationId: inventory_list_grants
+      description: Page records within the signed-in staff member's location scope.
+      summary: List inventory grants
+      parameters:
+      - in: query
+        name: batch_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: location_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: variant_id
+        schema:
+          type: string
+          format: uuid
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GrantDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/grants/change/:
+    post:
+      operationId: inventory_grant
+      description: Supply the current revision fields where specified. Retry with
+        the same key and payload to replay the original result. Conflicting revisions,
+        quantities, or payloads return 409.
+      summary: Change a staff location grant
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeGrant'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/locations/:
+    get:
+      operationId: inventory_list_locations
+      description: Page records within the signed-in staff member's location scope.
+      summary: List inventory locations
+      parameters:
+      - in: query
+        name: batch_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: location_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: variant_id
+        schema:
+          type: string
+          format: uuid
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocationDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/locations/{record_id}/:
+    get:
+      operationId: inventory_get_locations
+      description: Base view for JSON business APIs.
+      summary: Get an inventory locations record
+      parameters:
+      - in: path
+        name: record_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocationDataEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/locations/change/:
+    post:
+      operationId: inventory_location_update
+      description: Supply the current revision fields where specified. Retry with
+        the same key and payload to replay the original result. Conflicting revisions,
+        quantities, or payloads return 409.
+      summary: Change or deactivate a storage location
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeLocation'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/locations/create/:
+    post:
+      operationId: inventory_location_create
+      description: Supply the current revision fields where specified. Retry with
+        the same key and payload to replay the original result. Conflicting revisions,
+        quantities, or payloads return 409.
+      summary: Create a storage location
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateLocation'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/movements/:
+    get:
+      operationId: inventory_list_movements
+      description: Page records within the signed-in staff member's location scope.
+      summary: List inventory movements
+      parameters:
+      - in: query
+        name: batch_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: location_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: variant_id
+        schema:
+          type: string
+          format: uuid
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MovementDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/movements/{record_id}/:
+    get:
+      operationId: inventory_get_movements
+      description: Base view for JSON business APIs.
+      summary: Get an inventory movements record
+      parameters:
+      - in: path
+        name: record_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MovementDataEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/operations/:
+    get:
+      operationId: inventory_list_operations
+      description: Page records within the signed-in staff member's location scope.
+      summary: List inventory operations
+      parameters:
+      - in: query
+        name: batch_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: location_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: variant_id
+        schema:
+          type: string
+          format: uuid
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/operations/{record_id}/:
+    get:
+      operationId: inventory_get_operations
+      description: Base view for JSON business APIs.
+      summary: Get an inventory operations record
+      parameters:
+      - in: path
+        name: record_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/quality-events/:
+    get:
+      operationId: inventory_list_quality-events
+      description: Page records within the signed-in staff member's location scope.
+      summary: List inventory quality-events
+      parameters:
+      - in: query
+        name: batch_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: location_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: variant_id
+        schema:
+          type: string
+          format: uuid
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/receipts/:
+    get:
+      operationId: inventory_list_receipts
+      description: Page records within the signed-in staff member's location scope.
+      summary: List inventory receipts
+      parameters:
+      - in: query
+        name: batch_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: location_id
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: variant_id
+        schema:
+          type: string
+          format: uuid
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReceiptDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/receipts/{record_id}/:
+    get:
+      operationId: inventory_get_receipts
+      description: Base view for JSON business APIs.
+      summary: Get an inventory receipts record
+      parameters:
+      - in: path
+        name: record_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReceiptDataEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/receipts/post/:
+    post:
+      operationId: inventory_receive
+      description: Supply the current revision fields where specified. Retry with
+        the same key and payload to replay the original result. Conflicting revisions,
+        quantities, or payloads return 409.
+      summary: Receive a lot into a separate held receipt
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReceiptCommand'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/reconciliation/:
+    get:
+      operationId: inventory_reconciliation
+      description: Compare current balances to committed movement totals in one database
+        snapshot.
+      summary: List stock reconciliation discrepancies
+      parameters:
+      - in: query
+        name: location_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      tags:
+      - staff-inventory
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconciliationRowPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/transfers/:
+    post:
+      operationId: inventory_transfer
+      description: Supply the current revision fields where specified. Retry with
+        the same key and payload to replay the original result. Conflicting revisions,
+        quantities, or payloads return 409.
+      summary: Transfer units between two authorized locations
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferCommand'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/inventory/write-offs/:
+    post:
+      operationId: inventory_write_off
+      description: Supply the current revision fields where specified. Retry with
+        the same key and payload to replay the original result. Conflicting revisions,
+        quantities, or payloads return 409.
+      summary: Write off physical units
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RemovalCommand'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
   /api/v1/staff/login/:
     post:
       operationId: staff_login_create
@@ -7964,6 +10001,111 @@ components:
       - expected_revision
       - reason
       - valid_until
+    AuditData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        kind:
+          type: string
+          maxLength: 20
+        batch_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        location_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        destination_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        receipt_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        correction_of_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        actor_id:
+          type: string
+          format: uuid
+          readOnly: true
+        reason:
+          type: string
+          maxLength: 250
+      required:
+      - actor_id
+      - batch_id
+      - correction_of_id
+      - created_at
+      - destination_id
+      - id
+      - kind
+      - location_id
+      - reason
+      - receipt_id
+    AuditDataPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditData'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    AuditDataPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/AuditDataPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     AuditDetails:
       type: object
       properties:
@@ -8058,6 +10200,149 @@ components:
       - message
       - status
       - status_code
+    BalanceCommand:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 250
+        batch_id:
+          type: string
+          format: uuid
+        location_id:
+          type: string
+          format: uuid
+        expected_revision:
+          type: integer
+          minimum: 1
+        receipt_id:
+          type: string
+          format: uuid
+        expected_balance_revision:
+          type: integer
+          minimum: 1
+        quantity:
+          type: integer
+          maximum: 9007199254740991
+          minimum: 1
+          format: int64
+      required:
+      - batch_id
+      - expected_balance_revision
+      - expected_revision
+      - location_id
+      - quantity
+      - reason
+      - receipt_id
+    BalanceData:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        receipt_id:
+          type: string
+          format: uuid
+          readOnly: true
+        batch_id:
+          type: string
+          format: uuid
+        location_id:
+          type: string
+          format: uuid
+          readOnly: true
+        physical:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        held:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        reserved:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        available:
+          type: integer
+          readOnly: true
+        revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+      required:
+      - available
+      - batch_id
+      - id
+      - location_id
+      - receipt_id
+    BalanceDataEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/BalanceData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    BalanceDataPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/BalanceData'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    BalanceDataPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/BalanceDataPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     BasisEnum:
       enum:
       - per_100_g
@@ -8068,6 +10353,176 @@ components:
         * `per_100_g` - per_100_g
         * `per_100_ml` - per_100_ml
         * `per_pack` - per_pack
+    BatchCommand:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 250
+        batch_id:
+          type: string
+          format: uuid
+        location_id:
+          type: string
+          format: uuid
+        expected_revision:
+          type: integer
+          minimum: 1
+      required:
+      - batch_id
+      - expected_revision
+      - location_id
+      - reason
+    BatchData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        variant_id:
+          type: string
+          format: uuid
+          readOnly: true
+        label_id:
+          type: integer
+          nullable: true
+          readOnly: true
+        source_key:
+          type: string
+          maxLength: 100
+        original_lot_code:
+          type: string
+          maxLength: 100
+        manufactured_on:
+          type: string
+          format: date
+          nullable: true
+        packed_on:
+          type: string
+          format: date
+          nullable: true
+        marked_date:
+          type: string
+          maxLength: 10
+        date_kind:
+          type: string
+          maxLength: 12
+        expiry_at:
+          type: string
+          format: date-time
+          nullable: true
+        synthetic:
+          type: boolean
+        quarantined:
+          type: boolean
+        revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - label_id
+      - original_lot_code
+      - source_key
+      - variant_id
+    BatchDataEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/BatchData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    BatchDataPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/BatchData'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    BatchDataPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/BatchDataPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    BatchReleaseCommand:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 250
+        batch_id:
+          type: string
+          format: uuid
+        location_id:
+          type: string
+          format: uuid
+        expected_revision:
+          type: integer
+          minimum: 1
+        evidence_reference:
+          type: string
+          maxLength: 300
+        policy_reference:
+          type: string
+          maxLength: 180
+      required:
+      - batch_id
+      - evidence_reference
+      - expected_revision
+      - location_id
+      - policy_reference
+      - reason
     BlankEnum:
       enum:
       - ''
@@ -8129,6 +10584,56 @@ components:
       required:
       - name
       - slug
+    ChangeGrant:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 250
+        location_id:
+          type: string
+          format: uuid
+        expected_revision:
+          type: integer
+          minimum: 1
+        staff_id:
+          type: string
+          format: uuid
+        granted:
+          type: boolean
+      required:
+      - expected_revision
+      - granted
+      - location_id
+      - reason
+      - staff_id
+    ChangeLocation:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 250
+        name:
+          type: string
+          maxLength: 120
+        timezone:
+          type: string
+          maxLength: 64
+        storage_policy_reference:
+          type: string
+          maxLength: 180
+        location_id:
+          type: string
+          format: uuid
+        expected_revision:
+          type: integer
+          minimum: 1
+        active:
+          type: boolean
+      required:
+      - expected_revision
+      - location_id
+      - reason
     ChangePassword:
       type: object
       properties:
@@ -8172,6 +10677,81 @@ components:
         * `image/jpeg` - JPEG
         * `image/png` - PNG
         * `image/webp` - WebP
+    CreateBatch:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 250
+        location_id:
+          type: string
+          format: uuid
+        label_id:
+          type: string
+          format: uuid
+          nullable: true
+        manufactured_on:
+          type: string
+          format: date
+        packed_on:
+          type: string
+          format: date
+        marked_date:
+          type: string
+          pattern: ^\d{4}-\d{2}(?:-\d{2})?$
+        date_kind:
+          $ref: '#/components/schemas/DateKindEnum'
+        expiry_at:
+          type: string
+          format: date-time
+        date_policy_reference:
+          type: string
+          maxLength: 180
+        provenance_reference:
+          type: string
+          maxLength: 300
+        variant_id:
+          type: string
+          format: uuid
+        source_key:
+          type: string
+          maxLength: 100
+        original_lot_code:
+          type: string
+          maxLength: 100
+        synthetic:
+          type: boolean
+          default: false
+      required:
+      - location_id
+      - original_lot_code
+      - reason
+      - source_key
+      - variant_id
+    CreateLocation:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 250
+        name:
+          type: string
+          maxLength: 120
+        timezone:
+          type: string
+          maxLength: 64
+        storage_policy_reference:
+          type: string
+          maxLength: 180
+        code:
+          type: string
+          maxLength: 40
+          pattern: ^[-a-zA-Z0-9_]+$
+      required:
+      - code
+      - name
+      - reason
+      - timezone
     Csrf:
       type: object
       properties:
@@ -8274,6 +10854,16 @@ components:
       - message
       - status
       - status_code
+    DateKindEnum:
+      enum:
+      - expiry
+      - use_by
+      - best_before
+      type: string
+      description: |-
+        * `expiry` - expiry
+        * `use_by` - use_by
+        * `best_before` - best_before
     DateMarkEnum:
       enum:
       - use_by
@@ -8611,6 +11201,109 @@ components:
       required:
       - expected_catalog_revision
       - expected_revision
+    GrantData:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        location_id:
+          type: string
+          format: uuid
+          readOnly: true
+        staff_id:
+          type: string
+          format: uuid
+          readOnly: true
+      required:
+      - id
+      - location_id
+      - staff_id
+    GrantDataPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/GrantData'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    GrantDataPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/GrantDataPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    HoldReleaseCommand:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 250
+        batch_id:
+          type: string
+          format: uuid
+        location_id:
+          type: string
+          format: uuid
+        expected_revision:
+          type: integer
+          minimum: 1
+        evidence_reference:
+          type: string
+          maxLength: 300
+        policy_reference:
+          type: string
+          maxLength: 180
+        receipt_id:
+          type: string
+          format: uuid
+        expected_balance_revision:
+          type: integer
+          minimum: 1
+        quantity:
+          type: integer
+          maximum: 9007199254740991
+          minimum: 1
+          format: int64
+      required:
+      - batch_id
+      - evidence_reference
+      - expected_balance_revision
+      - expected_revision
+      - location_id
+      - policy_reference
+      - quantity
+      - reason
+      - receipt_id
     ImageUpload:
       type: object
       properties:
@@ -8636,6 +11329,43 @@ components:
       - alt_text
       - expected_revision
       - file
+    IncreaseCommand:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 250
+        batch_id:
+          type: string
+          format: uuid
+        location_id:
+          type: string
+          format: uuid
+        expected_revision:
+          type: integer
+          minimum: 1
+        source_document:
+          type: string
+          maxLength: 150
+        source_line:
+          type: string
+          maxLength: 60
+        quantity:
+          type: integer
+          maximum: 9007199254740991
+          minimum: 1
+          format: int64
+        correction_of_id:
+          type: string
+          format: uuid
+      required:
+      - batch_id
+      - expected_revision
+      - location_id
+      - quantity
+      - reason
+      - source_document
+      - source_line
     Ingredient:
       type: object
       properties:
@@ -8767,6 +11497,98 @@ components:
       - live
       type: string
       description: '* `live` - live'
+    LocationData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 40
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 120
+        timezone:
+          type: string
+          maxLength: 64
+        active:
+          type: boolean
+        revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+      required:
+      - code
+      - id
+      - name
+      - timezone
+    LocationDataEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/LocationData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    LocationDataPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocationData'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    LocationDataPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/LocationDataPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     Login:
       type: object
       properties:
@@ -8781,6 +11603,126 @@ components:
       required:
       - email
       - password
+    MovementData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        operation_id:
+          type: string
+          format: uuid
+          readOnly: true
+        location_id:
+          type: string
+          format: uuid
+        receipt_id:
+          type: string
+          format: uuid
+        sequence:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        physical_delta:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        held_delta:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        physical_after:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        held_after:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - held_after
+      - held_delta
+      - id
+      - location_id
+      - operation_id
+      - physical_after
+      - physical_delta
+      - receipt_id
+      - sequence
+    MovementDataEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/MovementData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    MovementDataPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/MovementData'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    MovementDataPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/MovementDataPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     NetWeight:
       type: object
       properties:
@@ -8875,6 +11817,122 @@ components:
       - nutrients
       - serving_quantity
       - serving_unit
+    OperationData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        kind:
+          type: string
+          maxLength: 20
+        batch_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        location_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        destination_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        receipt_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        correction_of_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - batch_id
+      - correction_of_id
+      - created_at
+      - destination_id
+      - id
+      - kind
+      - location_id
+      - receipt_id
+    OperationDataEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/OperationData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    OperationDataPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/OperationData'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    OperationDataPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/OperationDataPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     PackagingTypeEnum:
       enum:
       - jar
@@ -9760,6 +12818,216 @@ components:
       - ready
       type: string
       description: '* `ready` - ready'
+    ReceiptCommand:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 250
+        batch_id:
+          type: string
+          format: uuid
+        location_id:
+          type: string
+          format: uuid
+        expected_revision:
+          type: integer
+          minimum: 1
+        source_document:
+          type: string
+          maxLength: 150
+        source_line:
+          type: string
+          maxLength: 60
+        quantity:
+          type: integer
+          maximum: 9007199254740991
+          minimum: 1
+          format: int64
+      required:
+      - batch_id
+      - expected_revision
+      - location_id
+      - quantity
+      - reason
+      - source_document
+      - source_line
+    ReceiptData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        location_id:
+          type: string
+          format: uuid
+          readOnly: true
+        batch_id:
+          type: string
+          format: uuid
+          readOnly: true
+        source_document:
+          type: string
+          maxLength: 150
+        source_line:
+          type: string
+          maxLength: 60
+        quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - batch_id
+      - created_at
+      - id
+      - location_id
+      - quantity
+      - source_document
+      - source_line
+    ReceiptDataEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/ReceiptData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    ReceiptDataPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReceiptData'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    ReceiptDataPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/ReceiptDataPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    ReconciliationRow:
+      type: object
+      properties:
+        balance_id:
+          type: integer
+        receipt_id:
+          type: string
+          format: uuid
+        physical:
+          type: integer
+        held:
+          type: integer
+        ledger_physical:
+          type: integer
+        ledger_held:
+          type: integer
+        revision:
+          type: integer
+        entries:
+          type: integer
+        ledger_consistent:
+          type: boolean
+      required:
+      - balance_id
+      - entries
+      - held
+      - ledger_consistent
+      - ledger_held
+      - ledger_physical
+      - physical
+      - receipt_id
+      - revision
+    ReconciliationRowPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReconciliationRow'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    ReconciliationRowPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/ReconciliationRowPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     Recovery:
       type: object
       properties:
@@ -9799,6 +13067,46 @@ components:
       required:
       - email
       - password
+    RemovalCommand:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 250
+        batch_id:
+          type: string
+          format: uuid
+        location_id:
+          type: string
+          format: uuid
+        expected_revision:
+          type: integer
+          minimum: 1
+        receipt_id:
+          type: string
+          format: uuid
+        expected_balance_revision:
+          type: integer
+          minimum: 1
+        quantity:
+          type: integer
+          maximum: 9007199254740991
+          minimum: 1
+          format: int64
+        from_hold:
+          type: boolean
+          default: false
+        correction_of_id:
+          type: string
+          format: uuid
+      required:
+      - batch_id
+      - expected_balance_revision
+      - expected_revision
+      - location_id
+      - quantity
+      - reason
+      - receipt_id
     Reset:
       type: object
       properties:
@@ -10715,6 +14023,44 @@ components:
       - instructions
       - scope
       - starts_at
+    TransferCommand:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 250
+        batch_id:
+          type: string
+          format: uuid
+        location_id:
+          type: string
+          format: uuid
+        expected_revision:
+          type: integer
+          minimum: 1
+        receipt_id:
+          type: string
+          format: uuid
+        expected_balance_revision:
+          type: integer
+          minimum: 1
+        quantity:
+          type: integer
+          maximum: 9007199254740991
+          minimum: 1
+          format: int64
+        destination_id:
+          type: string
+          format: uuid
+      required:
+      - batch_id
+      - destination_id
+      - expected_balance_revision
+      - expected_revision
+      - location_id
+      - quantity
+      - reason
+      - receipt_id
     Unavailable:
       type: object
       properties:
@@ -10766,6 +14112,50 @@ components:
       required:
       - password
       - token
+    VerifyBatch:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 250
+        location_id:
+          type: string
+          format: uuid
+        label_id:
+          type: string
+          format: uuid
+          nullable: true
+        manufactured_on:
+          type: string
+          format: date
+        packed_on:
+          type: string
+          format: date
+        marked_date:
+          type: string
+          pattern: ^\d{4}-\d{2}(?:-\d{2})?$
+        date_kind:
+          $ref: '#/components/schemas/DateKindEnum'
+        expiry_at:
+          type: string
+          format: date-time
+        date_policy_reference:
+          type: string
+          maxLength: 180
+        provenance_reference:
+          type: string
+          maxLength: 300
+        batch_id:
+          type: string
+          format: uuid
+        expected_revision:
+          type: integer
+          minimum: 1
+      required:
+      - batch_id
+      - expected_revision
+      - location_id
+      - reason
     VersionSummary:
       type: object
       properties:

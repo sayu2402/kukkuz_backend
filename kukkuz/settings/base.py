@@ -21,6 +21,7 @@ INSTALLED_APPS = [
     "apps.staff.apps.StaffConfig",
     "apps.catalog.apps.CatalogConfig",
     "apps.food_profiles.apps.FoodProfilesConfig",
+    "apps.inventory",
     "kukkuz",
 ]
 MIDDLEWARE = [
@@ -34,6 +35,7 @@ MIDDLEWARE = [
 API_DOCS_ENABLED = False
 CATALOG_SYNTHETIC_PUBLICATION = False
 CATALOG_COMMERCIAL_PUBLICATION = False
+INVENTORY_COMMERCIAL_RELEASE = False
 CATALOG_MEDIA_ROOT = os.environ.get("CATALOG_MEDIA_ROOT", "/home/kukkuz/catalog-media")
 STATIC_URL = "/api-docs-assets/"
 TEMPLATES = [

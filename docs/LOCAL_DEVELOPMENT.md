@@ -62,13 +62,22 @@ docker compose @backendCompose exec -T api python manage.py check
 docker compose @backendCompose exec -T api python manage.py showmigrations accounts
 docker compose @backendCompose exec -T api python manage.py makemigrations --dry-run --check
 docker compose @backendCompose exec -T api python manage.py migrate --check
-docker compose @backendCompose exec -T api python manage.py test
+docker compose @backendCompose exec -T api python manage.py test --parallel 1
 docker compose @backendCompose exec -T api python manage.py foundation_smoke
 docker compose @backendCompose exec -T api python manage.py spectacular --validate --fail-on-warn --file /tmp/kukkuz-openapi.yaml
 docker compose @backendCompose exec -T api cmp /app/openapi.yaml /tmp/kukkuz-openapi.yaml
 ```
 
 Use the configured database name and role if they differ. Confirm HTTP 200 on the liveness, readiness, and schema endpoints. Django tests create their own test database. Tests for `accounts` sit under `apps/accounts/tests/` and verify the original label, table and initial migration on that disposable database.
+
+Python 3.14 defaults to `forkserver` on Linux. In the pinned backend image,
+Django's multiprocess runner can unpickle test classes before the app registry
+is initialized, raising `AppRegistryNotReady` in its workers. Hosted CI and the
+local verification command explicitly use a single test runner process.
+PostgreSQL concurrency tests still run simultaneous transactions on separate
+connections. Django added forkserver runner support in 6.0 and declined a 5.2
+backport. See the [Python multiprocessing start methods](https://docs.python.org/3.14/library/multiprocessing.html#contexts-and-start-methods)
+and [Django ticket 36531](https://code.djangoproject.com/ticket/36531).
 
 ## Python quality gates
 
