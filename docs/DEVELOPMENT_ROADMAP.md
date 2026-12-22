@@ -36,3 +36,5 @@ Approve each stage before implementation. A dependency denotes the stage whose u
 Stage 1 acceptance includes both frontend builds, successful Compose startup with both frontend endpoints and API readiness, a PostgreSQL `SELECT 1`, a Redis `PING`, proof a queued job executed in the worker, and a reproducible OpenAPI and client generation check. The README must cover startup, troubleshooting and teardown with persistent data preserved by default.
 
 [Stage 4C recall containment and traceability](RECALLS.md)
+
+Stage 5 implementation checkpoint 5A covers markets, sellability prerequisites and serviceability. Pricing and quote integration follow within Stage 5. [Stage 5A markets and serviceability](MARKETS.md)

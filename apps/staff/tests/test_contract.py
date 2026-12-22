@@ -16,7 +16,12 @@ class StaffContractTests(StaffAPITestCase):
             for path, methods in paths.items()
             if path.startswith(BASE)
             and not path.startswith(
-                (f"{BASE}catalog/", f"{BASE}inventory/", f"{BASE}recalls/")
+                (
+                    f"{BASE}catalog/",
+                    f"{BASE}inventory/",
+                    f"{BASE}recalls/",
+                    f"{BASE}commerce/",
+                )
             )
             for method, operation in methods.items()
         ]

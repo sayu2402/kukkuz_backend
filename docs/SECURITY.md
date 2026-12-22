@@ -27,3 +27,5 @@
 - Rate-limit sensitive endpoints, scope upload privileges, validate approved media types and redact structured logs. CI checks dependency locks, image provenance, secrets, test coverage for permissions and concurrent business rules. Production readiness includes incident drills for account compromise, payment disputes and batch recall.
 
 [Stage 4C recall containment and traceability](RECALLS.md)
+
+Commerce writes require a separate owner-only approval policy and synthetic publication settings. Genuine commercial approvals remain gated. [Stage 5A markets and serviceability](MARKETS.md)

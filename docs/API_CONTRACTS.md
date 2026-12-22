@@ -84,3 +84,5 @@ the approved schema can select the response by HTTP code and read `data` or
 Synchronize the frontend contract after the backend handoff is approved.
 
 [Stage 4C recall containment and traceability](RECALLS.md)
+
+Stage 5A exposes private staff commerce configuration under /api/v1/staff/commerce/. [Stage 5A markets and serviceability](MARKETS.md)

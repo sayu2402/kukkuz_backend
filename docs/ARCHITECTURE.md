@@ -74,3 +74,5 @@ The API client package exposes shared response types from the generated contract
 | Stages 13–14 | Hosting and data region, operational SLOs, privacy and retention, restore objectives, regulatory signoffs and launch cutover. Each international market requires separate approval. |
 
 [Stage 4C recall containment and traceability](RECALLS.md)
+
+Commerce configuration is owned by apps/commerce; its eligibility reader uses the catalog publication predicate. [Stage 5A markets and serviceability](MARKETS.md)
