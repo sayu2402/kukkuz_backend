@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from . import food_views, views
 
 public_patterns = [
     path("categories/", views.PublicCategoriesView.as_view(), name="categories"),
@@ -24,7 +24,7 @@ public_patterns = [
         views.PublicMediaContentView.as_view(),
         name="media-content",
     ),
-]
+] + food_views.public_patterns
 
 staff_patterns = [
     path("categories/", views.StaffCategoriesView.as_view(), name="categories"),
@@ -108,4 +108,4 @@ staff_patterns = [
         name="media-content",
     ),
     path("audit/", views.AuditView.as_view(), name="audit"),
-]
+] + food_views.staff_patterns

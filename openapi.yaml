@@ -1862,6 +1862,60 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
           description: ''
+  /api/v1/catalog/products/{slug}/food-information/:
+    get:
+      operationId: catalog_products_food_information_retrieve
+      description: Returns the food declarations bound to the visible product.
+      summary: Get published food information
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - food-information
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicFoodEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
   /api/v1/catalog/products/{slug}/media/{media_id}/content/:
     get:
       operationId: catalog_products_media_content_retrieve
@@ -2032,6 +2086,66 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PublicVariantEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/catalog/products/{slug}/variants/{variant_id}/food-information/:
+    get:
+      operationId: catalog_products_variants_food_information_retrieve
+      description: Returns the same approved food version with the selected SKU label.
+      summary: Get published variant food information
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: variant_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - food-information
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicVariantFoodEnvelope'
           description: ''
         '404':
           headers:
@@ -2747,6 +2861,165 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
           description: ''
+  /api/v1/staff/catalog/food-profiles/allergens/:
+    get:
+      operationId: catalog_AllergenCode_list
+      description: Returns the effective reference codes and official citations used
+        during review.
+      summary: List current allergen references
+      parameters:
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      tags:
+      - staff-food-profiles
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllergenCodePageEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/food-profiles/audit/:
+    get:
+      operationId: catalog_DecisionHistory_list
+      description: Returns audit metadata without evidence locators or internal review
+        notes.
+      summary: List food-profile review decisions
+      parameters:
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+      tags:
+      - staff-food-profiles
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DecisionHistoryPageEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
   /api/v1/staff/catalog/products/:
     get:
       operationId: catalog_StaffProduct_list
@@ -3158,6 +3431,1154 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/StaffProductEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/food-profiles/versions/:
+    get:
+      operationId: catalog_VersionSummary_list
+      description: Lists active working versions and decision history by version number.
+      summary: List food-profile versions
+      parameters:
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-food-profiles
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionSummaryPageEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    post:
+      operationId: staff_catalog_products_food_profiles_versions_create
+      description: Creates an empty draft or forks an earlier version. Evidence must
+        be attached again.
+      summary: Create a food-profile draft
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-food-profiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewVersion'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '201':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffVersionEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/food-profiles/versions/{version_id}/:
+    get:
+      operationId: staff_catalog_products_food_profiles_versions_retrieve
+      description: Returns food declarations and label data for catalog staff.
+      summary: Read a food-profile version
+      parameters:
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-food-profiles
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffVersionEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    patch:
+      operationId: staff_catalog_products_food_profiles_versions_partial_update
+      description: Replaces each supplied section. Both the product and draft revisions
+        must be current.
+      summary: Edit a food-profile draft
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-food-profiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDraftInput'
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffVersionEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    delete:
+      operationId: staff_catalog_products_food_profiles_versions_destroy
+      description: Discards an unsubmitted draft and retains its audit history. The
+        revisions are query parameters.
+      summary: Discard a food-profile draft
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: query
+        name: expected_catalog_revision
+        schema:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        required: true
+      - in: query
+        name: expected_revision
+        schema:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-food-profiles
+      security:
+      - staffSession: []
+      responses:
+        '204':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          description: No response body
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/food-profiles/versions/{version_id}/approve/:
+    post:
+      operationId: staff_catalog_products_food_profiles_versions_approve_create
+      description: Records owner approval and supersedes the prior version. Commercial
+        decisions require qualified evidence and independent verification.
+      summary: Approve a submitted food profile
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-food-profiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApprovalInput'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffVersionEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/food-profiles/versions/{version_id}/evidence/:
+    get:
+      operationId: staff_catalog_products_food_profiles_versions_evidence_retrieve
+      description: Returns evidence locators and authoring notes to owners and operators.
+        The service does not retrieve evidence.
+      summary: Read private food evidence references
+      parameters:
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-food-profiles
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvidenceListEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    put:
+      operationId: staff_catalog_products_food_profiles_versions_evidence_update
+      description: Stores supplied references without retrieving external documents.
+      summary: Replace draft evidence references
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-food-profiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvidenceInput'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvidenceListEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/food-profiles/versions/{version_id}/reject/:
+    post:
+      operationId: staff_catalog_products_food_profiles_versions_reject_create
+      description: Preserves the sealed submission and records the owner's decision.
+      summary: Reject a submitted food profile
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-food-profiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecisionInput'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffVersionEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/food-profiles/versions/{version_id}/revoke/:
+    post:
+      operationId: staff_catalog_products_food_profiles_versions_revoke_create
+      description: Revokes the existing approval and atomically clears any catalog
+        publication binding.
+      summary: Revoke a food approval
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-food-profiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecisionInput'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffVersionEnvelope'
+          description: ''
+        '400':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/catalog/products/{product_id}/food-profiles/versions/{version_id}/submit/:
+    post:
+      operationId: staff_catalog_products_food_profiles_versions_submit_create
+      description: Validates the declarations and freezes the exact reviewed catalog
+        scope for approval.
+      summary: Submit a food-profile draft
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-food-profiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FoodRevision'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffVersionEnvelope'
           description: ''
         '400':
           headers:
@@ -3944,8 +5365,8 @@ paths:
   /api/v1/staff/catalog/products/{product_id}/publish/:
     post:
       operationId: staff_catalog_products_publish_create
-      description: Records owner approval. Synthetic publication requires explicitly
-        enabled development settings.
+      description: Publishes the reviewed food-profile binding. Commercial release
+        remains disabled pending explicit release approval.
       summary: Approve and publish a catalog product
       parameters:
       - in: header
@@ -3967,7 +5388,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Revision'
+              $ref: '#/components/schemas/PublicationRevision'
         required: true
       security:
       - staffSession: []
@@ -4165,7 +5586,8 @@ paths:
   /api/v1/staff/catalog/products/{product_id}/submit/:
     post:
       operationId: staff_catalog_products_submit_create
-      description: Validates the current draft and freezes the reviewed revision.
+      description: Validates the current draft and freezes the explicit approved food-profile
+        version.
       summary: Submit a draft for review
       parameters:
       - in: header
@@ -4187,7 +5609,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Revision'
+              $ref: '#/components/schemas/PublicationRevision'
         required: true
       security:
       - staffSession: []
@@ -6411,6 +7833,137 @@ paths:
           description: ''
 components:
   schemas:
+    Allergen:
+      type: object
+      properties:
+        reference_id:
+          type: string
+          maxLength: 32
+          pattern: ^[-a-zA-Z0-9_]+$
+        status:
+          $ref: '#/components/schemas/AllergenStatusEnum'
+        label:
+          type: string
+          maxLength: 80
+        rationale:
+          type: string
+          maxLength: 250
+      required:
+      - reference_id
+      - status
+    AllergenCode:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 32
+          pattern: ^[-a-zA-Z0-9_]+$
+        label:
+          type: string
+          maxLength: 80
+        citation:
+          type: string
+          format: uri
+          maxLength: 400
+        effective_from:
+          type: string
+          format: date
+        effective_until:
+          type: string
+          format: date
+          nullable: true
+      required:
+      - citation
+      - code
+      - effective_from
+      - label
+    AllergenCodePageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AllergenCode'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    AllergenCodePageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/AllergenCodePageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    AllergenStatusEnum:
+      enum:
+      - unknown
+      - contains
+      - may_contain
+      - confirmed_absent
+      - not_applicable
+      type: string
+      description: |-
+        * `unknown` - Unknown
+        * `contains` - Contains
+        * `may_contain` - May Contain
+        * `confirmed_absent` - Confirmed Absent
+        * `not_applicable` - Not Applicable
+    ApprovalInput:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        expected_catalog_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        reason:
+          type: string
+          maxLength: 250
+        valid_until:
+          type: string
+          format: date-time
+        qualified_evidence_id:
+          type: string
+          format: uuid
+        verification_reference:
+          type: string
+          maxLength: 500
+      required:
+      - expected_catalog_revision
+      - expected_revision
+      - reason
+      - valid_until
     AuditDetails:
       type: object
       properties:
@@ -6505,6 +8058,19 @@ components:
       - message
       - status
       - status_code
+    BasisEnum:
+      enum:
+      - per_100_g
+      - per_100_ml
+      - per_pack
+      type: string
+      description: |-
+        * `per_100_g` - per_100_g
+        * `per_100_ml` - per_100_ml
+        * `per_pack` - per_pack
+    BlankEnum:
+      enum:
+      - ''
     CatalogAuditDetails:
       type: object
       properties:
@@ -6526,6 +8092,11 @@ components:
           type: string
         self_approved:
           type: boolean
+        food_version_id:
+          type: string
+          format: uuid
+        food_state:
+          type: string
     CatalogProductState:
       enum:
       - draft
@@ -6703,6 +8274,16 @@ components:
       - message
       - status
       - status_code
+    DateMarkEnum:
+      enum:
+      - use_by
+      - expiry
+      - none
+      type: string
+      description: |-
+        * `use_by` - use_by
+        * `expiry` - expiry
+        * `none` - none
     Decision:
       type: object
       properties:
@@ -6717,6 +8298,119 @@ components:
       required:
       - expected_revision
       - reason
+    DecisionHistory:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        version_id:
+          type: string
+          format: uuid
+          readOnly: true
+        actor_id:
+          type: string
+          format: uuid
+          readOnly: true
+        action:
+          type: string
+          maxLength: 12
+        correlation_id:
+          type: string
+          format: uuid
+        occurred_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - action
+      - actor_id
+      - id
+      - occurred_at
+      - version_id
+    DecisionHistoryPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/DecisionHistory'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    DecisionHistoryPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/DecisionHistoryPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    DecisionInput:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        expected_catalog_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        reason:
+          type: string
+          maxLength: 250
+      required:
+      - expected_catalog_revision
+      - expected_revision
+      - reason
+    DietEnum:
+      enum:
+      - unknown
+      - vegetarian
+      - non_vegetarian
+      type: string
+      description: |-
+        * `unknown` - Unknown
+        * `vegetarian` - Vegetarian
+        * `non_vegetarian` - Non Vegetarian
+    DurationUnitEnum:
+      enum:
+      - hours
+      - days
+      - months
+      type: string
+      description: |-
+        * `hours` - hours
+        * `days` - days
+        * `months` - months
     Email:
       type: object
       properties:
@@ -6785,6 +8479,138 @@ components:
         * `revoked` - Staff sessions revoked
         * `access_changed` - Staff role or access changed
         * `invite_reissued` - Staff invitation reissued
+    Evidence:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        variant_id:
+          type: string
+          format: uuid
+          nullable: true
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        locator:
+          type: string
+          maxLength: 500
+        document_revision:
+          type: string
+          maxLength: 100
+        issuer:
+          type: string
+          maxLength: 160
+        reviewer_name:
+          type: string
+          maxLength: 160
+        reviewer_qualification:
+          type: string
+          maxLength: 250
+        issued_on:
+          type: string
+          format: date
+        review_by:
+          type: string
+          format: date
+          nullable: true
+        scope_notes:
+          type: string
+          maxLength: 1000
+      required:
+      - document_revision
+      - id
+      - issued_on
+      - issuer
+      - kind
+      - locator
+    EvidenceInput:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        expected_catalog_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        evidence:
+          type: array
+          items:
+            $ref: '#/components/schemas/Evidence'
+      required:
+      - evidence
+      - expected_catalog_revision
+      - expected_revision
+    EvidenceList:
+      type: object
+      properties:
+        revision:
+          type: integer
+        evidence:
+          type: array
+          items:
+            $ref: '#/components/schemas/Evidence'
+        internal_notes:
+          type: string
+        applicability_notes:
+          type: object
+          additionalProperties:
+            type: string
+      required:
+      - applicability_notes
+      - evidence
+      - internal_notes
+      - revision
+    EvidenceListEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/EvidenceList'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    FoodCompleteness:
+      enum:
+      - unknown
+      - verified
+      - not_applicable
+      type: string
+      description: |-
+        * `unknown` - Unknown
+        * `verified` - Verified
+        * `not_applicable` - Not Applicable
+    FoodRevision:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        expected_catalog_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+      required:
+      - expected_catalog_revision
+      - expected_revision
     ImageUpload:
       type: object
       properties:
@@ -6810,6 +8636,125 @@ components:
       - alt_text
       - expected_revision
       - file
+    Ingredient:
+      type: object
+      properties:
+        position:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        parent_position:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        name:
+          type: string
+          maxLength: 160
+        additive_class:
+          type: string
+          maxLength: 80
+        additive_ins:
+          type: string
+          maxLength: 20
+        declared_percentage:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,5})?$
+          nullable: true
+        percentage_basis:
+          oneOf:
+          - $ref: '#/components/schemas/PercentageBasisEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+      required:
+      - name
+      - position
+    KindEnum:
+      enum:
+      - formulation
+      - allergen
+      - nutrition
+      - shelf_life
+      - packaging
+      - artwork
+      - licensing
+      - classification
+      - qualified_review
+      type: string
+      description: |-
+        * `formulation` - Formulation
+        * `allergen` - Allergen
+        * `nutrition` - Nutrition
+        * `shelf_life` - Shelf Life
+        * `packaging` - Packaging
+        * `artwork` - Artwork
+        * `licensing` - Licensing
+        * `classification` - Classification
+        * `qualified_review` - Qualified Review
+    Label:
+      type: object
+      properties:
+        variant_id:
+          type: string
+          format: uuid
+        panel_id:
+          type: string
+          format: uuid
+          nullable: true
+        artwork_revision:
+          type: string
+          maxLength: 100
+        principal_panel_cm2:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        package_surface_cm2:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        drained_weight_g:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,3})?$
+          nullable: true
+        servings_per_pack:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,3})?$
+          nullable: true
+        imported:
+          type: boolean
+          nullable: true
+        country_of_origin:
+          type: string
+          maxLength: 100
+        consumer_care:
+          type: string
+          maxLength: 500
+        label_statements:
+          type: array
+          items:
+            type: string
+            maxLength: 300
+          maxItems: 20
+        parties:
+          type: array
+          items:
+            $ref: '#/components/schemas/Party'
+      required:
+      - artwork_revision
+      - parties
+      - variant_id
+    LanguageEnum:
+      enum:
+      - en
+      - hi
+      type: string
+      description: |-
+        * `en` - en
+        * `hi` - hi
     Liveness:
       type: object
       properties:
@@ -6843,10 +8788,93 @@ components:
           type: string
           pattern: ^(?:0|[1-9][0-9]{0,4})(?:\.[0-9]{1,3})?$
         unit:
-          $ref: '#/components/schemas/UnitEnum'
+          $ref: '#/components/schemas/NetWeightUnitEnum'
       required:
       - unit
       - value
+    NetWeightUnitEnum:
+      enum:
+      - g
+      - kg
+      type: string
+      description: |-
+        * `g` - Grams
+        * `kg` - Kilograms
+    NewVersion:
+      type: object
+      properties:
+        expected_catalog_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        predecessor_id:
+          type: string
+          format: uuid
+        synthetic:
+          type: boolean
+          default: false
+      required:
+      - expected_catalog_revision
+    Nutrient:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 32
+          pattern: ^[-a-zA-Z0-9_]+$
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,5})?$
+        unit:
+          $ref: '#/components/schemas/NutrientUnitEnum'
+        qualifier:
+          $ref: '#/components/schemas/QualifierEnum'
+        rda_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,4})?$
+          nullable: true
+      required:
+      - amount
+      - code
+      - unit
+    NutrientUnitEnum:
+      enum:
+      - g
+      - mg
+      - ug
+      - kcal
+      type: string
+      description: |-
+        * `g` - g
+        * `mg` - mg
+        * `ug` - ug
+        * `kcal` - kcal
+    Nutrition:
+      type: object
+      properties:
+        basis:
+          $ref: '#/components/schemas/BasisEnum'
+        serving_quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,3})?$
+        serving_unit:
+          $ref: '#/components/schemas/ServingUnitEnum'
+        preparation:
+          type: string
+          maxLength: 180
+        nutrients:
+          type: array
+          items:
+            $ref: '#/components/schemas/Nutrient'
+      required:
+      - basis
+      - nutrients
+      - serving_quantity
+      - serving_unit
     PackagingTypeEnum:
       enum:
       - jar
@@ -6937,6 +8965,42 @@ components:
         errors:
           type: object
           additionalProperties: false
+    Party:
+      type: object
+      properties:
+        role:
+          $ref: '#/components/schemas/PartyRoleEnum'
+        legal_name:
+          type: string
+          maxLength: 160
+        address:
+          type: string
+          maxLength: 500
+        registration_number:
+          type: string
+          maxLength: 32
+      required:
+      - address
+      - legal_name
+      - role
+    PartyRoleEnum:
+      enum:
+      - brand_owner
+      - manufacturer
+      - packer
+      - marketer
+      - importer
+      - seller
+      - bottler
+      type: string
+      description: |-
+        * `brand_owner` - brand_owner
+        * `manufacturer` - manufacturer
+        * `packer` - packer
+        * `marketer` - marketer
+        * `importer` - importer
+        * `seller` - seller
+        * `bottler` - bottler
     PatchedAccess:
       type: object
       properties:
@@ -6962,6 +9026,66 @@ components:
           type: integer
           maximum: 2147483647
           minimum: 0
+    PatchedDraftInput:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        expected_catalog_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        legal_name:
+          type: string
+          maxLength: 160
+        regulatory_classification:
+          type: string
+          maxLength: 160
+        language:
+          $ref: '#/components/schemas/LanguageEnum'
+        diet:
+          $ref: '#/components/schemas/DietEnum'
+        ingredients_status:
+          $ref: '#/components/schemas/FoodCompleteness'
+        nutrition_status:
+          $ref: '#/components/schemas/FoodCompleteness'
+        handling_status:
+          $ref: '#/components/schemas/FoodCompleteness'
+        handling_instructions:
+          type: string
+          maxLength: 2000
+        applicability_notes:
+          type: object
+          additionalProperties:
+            type: string
+            maxLength: 500
+        internal_notes:
+          type: string
+          maxLength: 2000
+        ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ingredient'
+        allergens:
+          type: array
+          items:
+            $ref: '#/components/schemas/Allergen'
+        nutrition:
+          allOf:
+          - $ref: '#/components/schemas/Nutrition'
+          nullable: true
+        storage_rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/Storage'
+        labels:
+          type: array
+          items:
+            $ref: '#/components/schemas/Label'
     PatchedImageEdit:
       type: object
       properties:
@@ -7028,6 +9152,14 @@ components:
           $ref: '#/components/schemas/NetWeight'
         packaging_type:
           $ref: '#/components/schemas/PackagingTypeEnum'
+    PercentageBasisEnum:
+      enum:
+      - weight
+      - volume
+      type: string
+      description: |-
+        * `weight` - weight
+        * `volume` - volume
     ProductCreate:
       type: object
       properties:
@@ -7065,6 +9197,28 @@ components:
       required:
       - email
       - role
+    PublicAllergen:
+      type: object
+      properties:
+        reference_id:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        status:
+          $ref: '#/components/schemas/PublicAllergenStatusEnum'
+        label:
+          type: string
+      required:
+      - label
+      - reference_id
+      - status
+    PublicAllergenStatusEnum:
+      enum:
+      - contains
+      - may_contain
+      type: string
+      description: |-
+        * `contains` - contains
+        * `may_contain` - may_contain
     PublicCategory:
       type: object
       properties:
@@ -7151,6 +9305,121 @@ components:
       - message
       - status
       - status_code
+    PublicFood:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        legal_name:
+          type: string
+        language:
+          type: string
+        diet:
+          $ref: '#/components/schemas/DietEnum'
+        ingredients_status:
+          $ref: '#/components/schemas/FoodCompleteness'
+        nutrition_status:
+          $ref: '#/components/schemas/FoodCompleteness'
+        handling_status:
+          $ref: '#/components/schemas/FoodCompleteness'
+        ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ingredient'
+        allergens:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicAllergen'
+          readOnly: true
+        nutrition:
+          allOf:
+          - $ref: '#/components/schemas/Nutrition'
+          nullable: true
+        storage_rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/Storage'
+        handling_instructions:
+          type: string
+      required:
+      - allergens
+      - diet
+      - handling_instructions
+      - handling_status
+      - id
+      - ingredients
+      - ingredients_status
+      - language
+      - legal_name
+      - nutrition
+      - nutrition_status
+      - storage_rules
+    PublicFoodEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PublicFood'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    PublicLabel:
+      type: object
+      properties:
+        variant_id:
+          type: string
+          format: uuid
+        net_weight_g:
+          type: string
+          readOnly: true
+        servings_per_pack:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,3})?$
+          nullable: true
+        drained_weight_g:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,3})?$
+          nullable: true
+        country_of_origin:
+          type: string
+        consumer_care:
+          type: string
+        label_statements:
+          type: array
+          items:
+            type: string
+        parties:
+          type: array
+          items:
+            $ref: '#/components/schemas/Party'
+        panel_url:
+          type: string
+          nullable: true
+          readOnly: true
+      required:
+      - consumer_care
+      - country_of_origin
+      - drained_weight_g
+      - label_statements
+      - net_weight_g
+      - panel_url
+      - parties
+      - servings_per_pack
+      - variant_id
     PublicMedia:
       type: object
       properties:
@@ -7251,8 +9520,13 @@ components:
           items:
             $ref: '#/components/schemas/PublicMedia'
           readOnly: true
+        food_information:
+          allOf:
+          - $ref: '#/components/schemas/PublicFood'
+          readOnly: true
       required:
       - categories
+      - food_information
       - id
       - images
       - name
@@ -7378,6 +9652,36 @@ components:
       - message
       - status
       - status_code
+    PublicVariantFood:
+      type: object
+      properties:
+        food_information:
+          $ref: '#/components/schemas/PublicFood'
+        label:
+          $ref: '#/components/schemas/PublicLabel'
+      required:
+      - food_information
+      - label
+    PublicVariantFoodEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PublicVariantFood'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     PublicVariantPageData:
       type: object
       properties:
@@ -7421,6 +9725,29 @@ components:
       - message
       - status
       - status_code
+    PublicationRevision:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        food_profile_version_id:
+          type: string
+          format: uuid
+          description: Required for a successful catalog submission or publication.
+            Supply the same approved version on both requests.
+      required:
+      - expected_revision
+    QualifierEnum:
+      enum:
+      - exact
+      - at_most
+      type: string
+      description: |-
+        * `exact` - exact
+        * `at_most` - at_most
     Readiness:
       type: object
       properties:
@@ -7496,6 +9823,22 @@ components:
           format: int64
       required:
       - expected_revision
+    ScopeEnum:
+      enum:
+      - unopened
+      - opened
+      type: string
+      description: |-
+        * `unopened` - unopened
+        * `opened` - opened
+    ServingUnitEnum:
+      enum:
+      - g
+      - ml
+      type: string
+      description: |-
+        * `g` - g
+        * `ml` - ml
     StaffAudit:
       type: object
       properties:
@@ -7873,6 +10216,14 @@ components:
         revision:
           type: integer
           readOnly: true
+        food_scope_revision:
+          type: integer
+          readOnly: true
+        food_profile_version_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
         categories:
           type: array
           items:
@@ -7914,6 +10265,8 @@ components:
       - categories
       - created_at
       - first_published_at
+      - food_profile_version_id
+      - food_scope_revision
       - id
       - name
       - published_at
@@ -8190,6 +10543,178 @@ components:
       - message
       - status
       - status_code
+    StaffVersion:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        number:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        state:
+          $ref: '#/components/schemas/StateEnum'
+        synthetic:
+          type: boolean
+        legal_name:
+          type: string
+          maxLength: 160
+        predecessor_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        reviewed_scope_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+        valid_until:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        regulatory_classification:
+          type: string
+          maxLength: 160
+        language:
+          type: string
+          maxLength: 2
+        diet:
+          $ref: '#/components/schemas/DietEnum'
+        ingredients_status:
+          $ref: '#/components/schemas/FoodCompleteness'
+        nutrition_status:
+          $ref: '#/components/schemas/FoodCompleteness'
+        handling_status:
+          $ref: '#/components/schemas/FoodCompleteness'
+        handling_instructions:
+          type: string
+        ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ingredient'
+        allergens:
+          type: array
+          items:
+            $ref: '#/components/schemas/Allergen'
+        nutrition:
+          allOf:
+          - $ref: '#/components/schemas/Nutrition'
+          nullable: true
+        storage_rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/Storage'
+        labels:
+          type: array
+          items:
+            $ref: '#/components/schemas/Label'
+        checklist:
+          type: string
+          maxLength: 48
+      required:
+      - allergens
+      - created_at
+      - id
+      - ingredients
+      - labels
+      - number
+      - nutrition
+      - predecessor_id
+      - storage_rules
+    StaffVersionEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/StaffVersion'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    StartsAtEnum:
+      enum:
+      - manufacture
+      - packing
+      - opening
+      type: string
+      description: |-
+        * `manufacture` - manufacture
+        * `packing` - packing
+        * `opening` - opening
+    StateEnum:
+      enum:
+      - draft
+      - submitted
+      - approved
+      - rejected
+      - superseded
+      - revoked
+      type: string
+      description: |-
+        * `draft` - Draft
+        * `submitted` - Submitted
+        * `approved` - Approved
+        * `rejected` - Rejected
+        * `superseded` - Superseded
+        * `revoked` - Revoked
+    Storage:
+      type: object
+      properties:
+        scope:
+          $ref: '#/components/schemas/ScopeEnum'
+        duration:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        duration_unit:
+          $ref: '#/components/schemas/DurationUnitEnum'
+        starts_at:
+          $ref: '#/components/schemas/StartsAtEnum'
+        date_mark:
+          $ref: '#/components/schemas/DateMarkEnum'
+        min_celsius:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        max_celsius:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        instructions:
+          type: string
+          maxLength: 500
+      required:
+      - date_mark
+      - duration
+      - duration_unit
+      - instructions
+      - scope
+      - starts_at
     Unavailable:
       type: object
       properties:
@@ -8202,14 +10727,6 @@ components:
       - unavailable
       type: string
       description: '* `unavailable` - unavailable'
-    UnitEnum:
-      enum:
-      - g
-      - kg
-      type: string
-      description: |-
-        * `g` - Grams
-        * `kg` - Kilograms
     VariantCreate:
       type: object
       properties:
@@ -8249,6 +10766,96 @@ components:
       required:
       - password
       - token
+    VersionSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        number:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        state:
+          $ref: '#/components/schemas/StateEnum'
+        synthetic:
+          type: boolean
+        legal_name:
+          type: string
+          maxLength: 160
+        predecessor_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        reviewed_scope_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+        valid_until:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - number
+      - predecessor_id
+    VersionSummaryPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/VersionSummary'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    VersionSummaryPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/VersionSummaryPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
   securitySchemes:
     customerSession:
       type: apiKey
@@ -8269,3 +10876,7 @@ tags:
   description: Anonymous catalog browsing and media.
 - name: staff-catalog
   description: MFA-protected catalog management.
+- name: food-information
+  description: Approved public food declarations.
+- name: staff-food-profiles
+  description: MFA-protected food-profile review.

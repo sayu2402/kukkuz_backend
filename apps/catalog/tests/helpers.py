@@ -6,6 +6,7 @@ from django.test import TestCase, override_settings
 from PIL import Image
 from rest_framework.test import APIClient
 
+from apps.food_profiles.tests.helpers import approve_fixture
 from apps.staff.tests.helpers import create_staff, session_for
 
 from ..models import Product
@@ -118,7 +119,14 @@ class CatalogTestCase(TestCase):
         return product, variant, image
 
     def publish(self, product):
+        binding = self.approve_food(product)
         for action in ("submit", "publish"):
             self.write(
-                f"products/{product['id']}/{action}/", self.revision(product), 200
+                f"products/{product['id']}/{action}/",
+                {**self.revision(product), **binding},
+                200,
             )
+
+    def approve_food(self, product):
+        version = approve_fixture(Product.objects.get(pk=product["id"]), self.session)
+        return {"food_profile_version_id": str(version.pk)}

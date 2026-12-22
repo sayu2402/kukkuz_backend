@@ -1,6 +1,10 @@
 from django.conf import settings
 from django.contrib.postgres.search import SearchQuery, SearchRank
-from django.db.models import Exists, OuterRef, Q, QuerySet
+from django.db.models import Exists, F, OuterRef, Q, QuerySet
+from django.db.models.functions import Now
+
+from apps.food_profiles.models import FoodProfileVersion, VariantLabel
+from apps.food_profiles.services import CHECKLIST
 
 from .models import SEARCH_VECTOR, Category, Product, ProductMedia, ProductVariant
 
@@ -16,11 +20,29 @@ def active_variants() -> QuerySet[ProductVariant]:
 
 
 def public_products() -> QuerySet[Product]:
-    # Stage 3B supplies the production approval predicate.
-    if not settings.CATALOG_SYNTHETIC_PUBLICATION:
+    modes = []
+    if settings.CATALOG_SYNTHETIC_PUBLICATION:
+        modes.append(True)
+    if settings.CATALOG_COMMERCIAL_PUBLICATION:
+        modes.append(False)
+    if not modes:
         return Product.objects.none()
+    covered = VariantLabel.objects.filter(
+        variant_id=OuterRef("pk"),
+        version_id=OuterRef(OuterRef("food_profile_version_id")),
+    ).filter(
+        Q(panel__isnull=True, version__synthetic=True)
+        | Q(
+            panel__isnull=False,
+            panel__archived_at__isnull=True,
+            panel__variant_id=F("variant_id"),
+        )
+    )
     return Product.objects.filter(
         Exists(active_variants().filter(product_id=OuterRef("pk"))),
+        ~Exists(
+            active_variants().filter(product_id=OuterRef("pk")).filter(~Exists(covered))
+        ),
         Exists(
             Category.objects.filter(products=OuterRef("pk"), archived_at__isnull=True)
         ),
@@ -30,6 +52,12 @@ def public_products() -> QuerySet[Product]:
             )
         ),
         status=Product.State.PUBLISHED,
+        food_profile_version__profile_id=F("pk"),
+        food_profile_version__synthetic__in=modes,
+        food_profile_version__state=FoodProfileVersion.State.APPROVED,
+        food_profile_version__valid_until__gt=Now(),
+        food_profile_version__checklist=CHECKLIST,
+        food_profile_version__reviewed_scope_revision=F("food_scope_revision"),
     )
 
 
@@ -47,10 +75,14 @@ def public_media() -> QuerySet[ProductMedia]:
     ).order_by("display_order", "id")
 
 
+def eligible_media() -> QuerySet[ProductMedia]:
+    return public_media().filter(product__in=public_products())
+
+
 def general_gallery(product: Product) -> list[ProductMedia]:
     if hasattr(product, "general_images"):
         return product.general_images
-    return list(public_media().filter(product=product, variant__isnull=True))
+    return list(eligible_media().filter(product=product, variant__isnull=True))
 
 
 def variant_gallery(variant: ProductVariant) -> list[ProductMedia]:
@@ -58,7 +90,7 @@ def variant_gallery(variant: ProductVariant) -> list[ProductMedia]:
         variant.product, "general_images"
     ):
         return [*variant.variant_images, *variant.product.general_images]
-    specific = public_media().filter(product=variant.product, variant=variant)
+    specific = eligible_media().filter(product=variant.product, variant=variant)
     return [*specific, *general_gallery(variant.product)]
 
 

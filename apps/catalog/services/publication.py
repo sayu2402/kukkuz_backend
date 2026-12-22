@@ -1,7 +1,6 @@
 from enum import StrEnum
-from uuid import UUID
+from uuid import UUID, uuid4
 
-from django.conf import settings
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -18,6 +17,7 @@ from .catalog import (
     require_revision,
     update_revision,
 )
+from .food_workflow import publication_version
 
 State = Product.State
 
@@ -64,6 +64,7 @@ def transition(
     action: Action,
     expected_revision: int,
     reason: str = "",
+    food_profile_version_id: UUID | None = None,
 ) -> Product:
     actor = locked_actor(session, EDIT if action == Action.SUBMIT else OWNER)
     product = get_object_or_404(Product.objects.select_for_update(), pk=product_id)
@@ -73,8 +74,12 @@ def transition(
         raise CatalogConflict
     if action in {Action.SUBMIT, Action.PUBLISH}:
         validate_ready(product)
-    if action == Action.PUBLISH and not settings.CATALOG_SYNTHETIC_PUBLICATION:
-        raise CatalogConflict
+        binding = publication_version(product, food_profile_version_id)
+        if action == Action.PUBLISH and product.food_profile_version_id != binding.pk:
+            raise CatalogConflict
+        product.food_profile_version = binding
+    else:
+        product.food_profile_version = None
     previous = product.status
     product.status = state
     if action == Action.PUBLISH:
@@ -97,6 +102,7 @@ def transition(
         "published_at",
         "published_by",
         "archived_at",
+        "food_profile_version",
     )
     details = {"previous": previous, "status": state, "reason": reason}
     if action == Action.PUBLISH:
@@ -109,5 +115,16 @@ def transition(
             .first()
         )
         details["self_approved"] = submitted_by == actor.pk
-    audit(actor, f"product_{action.value}", product, **details)
+    correlation = uuid4()
+    audit(
+        actor, f"product_{action.value}", product, correlation_id=correlation, **details
+    )
+    if action == Action.PUBLISH:
+        audit(
+            actor,
+            "product_food_bound",
+            product,
+            correlation_id=correlation,
+            food_version_id=str(binding.pk),
+        )
     return product
