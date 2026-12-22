@@ -11,6 +11,11 @@
 
 ## Payment, data and infrastructure
 
+- Provision a restricted inventory runtime role separately from the database
+  migration custodian. Use the posting routine for balances and movements and
+  restrict evidence and inventory reads by staff role and location.
+  [Inventory runtime privileges](INVENTORY.md#database-privileges-and-commercial-gates)
+
 - Use a provider-hosted payment flow where possible. Keep card details outside Kukkuz systems. Verify provider signatures over the required payload, enforce replay protections and reconcile provider and COD settlements. Treat browser redirects as untrusted status signals.
 - Keep secrets in an approved secret manager and use scoped credentials per environment and process. Track placeholder names only. Apply least-privilege CI permissions and prefer short-lived deployment credentials. Redact secrets and customer data from output and rotate credentials through a documented procedure. [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use)
 - Put PostgreSQL and Redis on private networks. Use distinct development volumes and service identities, scoped production access, and separate broker and cache resources where eviction or resource contention can affect delivery. Store durable commerce state in PostgreSQL. Define backup and restore objectives and rehearse restoration.

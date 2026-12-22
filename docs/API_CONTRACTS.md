@@ -12,6 +12,10 @@ Django REST Framework owns `/api/v1/`, the published OpenAPI schema and authoriz
 
 ## Contract conventions
 
+Stage 4A staff inventory uses `/api/v1/staff/inventory/`. Commands require
+CSRF, scoped MFA-backed authority, idempotency and applicable revisions.
+[Inventory API](INVENTORY.md)
+
 Stage 2A adds customer-only registration, verification, login, profile, password, and session APIs under `/api/v1/auth/`. Stage 2A.1 standardizes their JSON responses. The schema includes the session cookie scheme, the CSRF header on writes, and the generic verification and recovery responses. [Endpoint details and frontend contract synchronization](CUSTOMER_AUTH.md)
 
 Stage 2B adds separate staff authentication and authorization under

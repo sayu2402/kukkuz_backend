@@ -44,7 +44,9 @@ jobs:
           docker compose exec -T api python manage.py check
           docker compose exec -T api python manage.py makemigrations --check --dry-run
           docker compose exec -T api python manage.py migrate --check
-          docker compose exec -T api python manage.py test
+          # Python 3.14's Linux forkserver fails when Django workers import models
+          # before the app registry is initialized. Race tests use their own DB connections.
+          docker compose exec -T api python manage.py test --parallel 1
           docker compose exec -T api python manage.py foundation_smoke
           docker compose exec -T api python manage.py spectacular --validate --fail-on-warn --file /tmp/kukkuz-openapi.yaml
           docker compose exec -T api cmp /app/openapi.yaml /tmp/kukkuz-openapi.yaml

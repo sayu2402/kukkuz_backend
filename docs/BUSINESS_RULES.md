@@ -13,6 +13,10 @@ details and protected delivery of catalog images. [Stage 3B workflow](FOOD_PROFI
 
 ## Inventory and food restrictions
 
+- Stage 4A records physical receipts even when unavailable for sale. Batch quarantine
+  and receipt holds both require authorized release. Expired or unverified lots
+  have zero availability. [Inventory workflow](INVENTORY.md)
+
 - Allocate first-expiry, first-out (FEFO) among released lots at eligible locations. Require enough remaining shelf life for the delivery estimate under the applicable policy. Break expiry ties by receipt time, then stable lot identifier. Exclude expired, quarantined, recalled and otherwise unsellable lots.
 - Recheck lot disposition and expiry before dispatch. Affected reservations go to a controlled reallocation or cancellation workflow. Block dispatch and retain evidence of earlier shipments. Recall handling must support a lot lookup, affected-order export under permission, and an auditable response.
 - Define reservation TTL and payment timeout together. A verified payment arriving after release triggers controlled reconciliation. Confirm only after stock is reserved again with the original promised terms or route the payment for refund resolution. Never silently oversell.
