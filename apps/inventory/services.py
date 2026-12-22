@@ -104,7 +104,7 @@ def eligible(balance: m.Balance) -> bool:
         if batch.synthetic
         else settings.INVENTORY_COMMERCIAL_RELEASE
     )
-    return (
+    available = (
         mode
         and balance.location.active
         and not batch.quarantined
@@ -121,6 +121,14 @@ def eligible(balance: m.Balance) -> bool:
         .exists()
         and batch.variant.archived_at is None
     )
+    if not available:
+        return False
+    with connection.cursor() as cursor:
+        cursor.execute(
+            "SELECT NOT public.recall_blocked(%s,%s,%s)",
+            [batch.pk, balance.receipt_id, balance.location_id],
+        )
+        return cursor.fetchone()[0]
 
 
 def check_revision(record, expected):

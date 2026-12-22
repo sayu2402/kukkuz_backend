@@ -22,3 +22,5 @@ This is a logical design for one PostgreSQL database. Each Django domain owns it
 - Store expiry and timestamps using explicit semantics. Store event timestamps in UTC and define date-only expiry cutoffs using the stock location’s business time zone and approved policy. Index by SKU/location, disposition and expiry for allocation, and index lot links for recalls.
 - Commit domain changes and their outbox records together. Dispatch after commit. Consumers deduplicate replays and reconcile cases where external delivery succeeded before its acknowledgement was recorded.
 - Test unique, check and foreign-key constraints, race conditions, release versus dispatch, refund caps, outbox recovery and restore on PostgreSQL. Size retention and deletion policies with the business and legal owners.
+
+[Stage 4C recall containment and traceability](RECALLS.md)

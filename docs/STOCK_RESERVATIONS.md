@@ -139,5 +139,8 @@ Production approval still requires Stage 3B publication and Stage 4A commercial
 release, facility and storage qualification, SKU-specific remaining-life
 requirements, consumption authority and evidence, expiry and escalation policy,
 runtime credentials, capacity limits and monitoring. Guest checkout,
-cross-location fulfillment, orders, payments, shipping and recall incident
-management remain separately approved stages.
+cross-location fulfillment, orders, payments and shipping remain separately
+approved stages. Stage 4C recalls use the existing reservation stop watermark
+and whole-reservation release path.
+
+[Stage 4C recall containment and traceability](RECALLS.md)

@@ -34,3 +34,5 @@ Approve each stage before implementation. A dependency denotes the stage whose u
 4. Add lint, type check, builds, Django checks, schema validation and smoke jobs to GitHub Actions with least-privilege permissions. Run equivalent checks locally. Record hosted CI verification as pending until the business-owned remote is available and use is approved.
 
 Stage 1 acceptance includes both frontend builds, successful Compose startup with both frontend endpoints and API readiness, a PostgreSQL `SELECT 1`, a Redis `PING`, proof a queued job executed in the worker, and a reproducible OpenAPI and client generation check. The README must cover startup, troubleshooting and teardown with persistent data preserved by default.
+
+[Stage 4C recall containment and traceability](RECALLS.md)

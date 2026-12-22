@@ -25,3 +25,5 @@
 - Put PostgreSQL and Redis on private networks. Use distinct development volumes and service identities, scoped production access, and separate broker and cache resources where eviction or resource contention can affect delivery. Store durable commerce state in PostgreSQL. Define backup and restore objectives and rehearse restoration.
 - Record privileged changes to roles, lot disposition, recall, stock adjustments, refunds, pricing approvals and exports. Include actor, action, resource, timestamp, reason and correlation ID. Restrict and monitor access to audit records. Set retention and access rules with the privacy owner.
 - Rate-limit sensitive endpoints, scope upload privileges, validate approved media types and redact structured logs. CI checks dependency locks, image provenance, secrets, test coverage for permissions and concurrent business rules. Production readiness includes incident drills for account compromise, payment disputes and batch recall.
+
+[Stage 4C recall containment and traceability](RECALLS.md)

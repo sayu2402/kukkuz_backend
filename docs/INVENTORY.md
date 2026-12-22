@@ -99,5 +99,7 @@ activation requires approval of lot numbering, manufacturing and storage evidenc
 expiry interpretation, reviewer qualification and authority, and training on
 quarantine, disposal and reconciliation. Stage 3C contract synchronization remains
 a separate checkpoint. Stage 4B adds synthetic reservations and FEFO under
-separate fail-closed controls. Recall incident
-management and shipment tracing remain later work.
+separate fail-closed controls. Stage 4C recall restrictions gate stock availability,
+ordinary transfers and quality release. Shipment tracing remains a later integration.
+
+[Stage 4C recall containment and traceability](RECALLS.md)

@@ -82,3 +82,5 @@ array map for `errors`. A 204 has no response content. TypeScript generated from
 the approved schema can select the response by HTTP code and read `data` or
 `errors` from its concrete type. Check the HTTP status before parsing a body.
 Synchronize the frontend contract after the backend handoff is approved.
+
+[Stage 4C recall containment and traceability](RECALLS.md)

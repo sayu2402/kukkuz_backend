@@ -36,3 +36,5 @@ details and protected delivery of catalog images. [Stage 3B workflow](FOOD_PROFI
 | Shipment | `pending → packed → dispatched → delivered` with controlled `failed`, `returned` and `cancelled` paths. Orders may contain several shipments. Stock issues and lot assignment reflect actual dispatch. |
 
 Gateway attempts and webhooks can be duplicated, delayed or out of order. Validate authenticity, deduplicate by provider account and event ID, and check amount, currency and provider transaction against local data. Apply monotonic, allowed transitions and reconcile contradictory or late outcomes. Logs and order histories record actions without storing payment credentials.
+
+[Stage 4C recall containment and traceability](RECALLS.md)
