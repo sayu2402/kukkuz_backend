@@ -154,3 +154,7 @@ class Event(models.Model):
             ),
         ]
         indexes = [models.Index(fields=("subject", "created_at"))]
+
+
+# Register commerce pricing models with Django's app registry.
+from . import pricing_models  # noqa: E402, F401

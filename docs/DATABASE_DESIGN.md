@@ -26,3 +26,5 @@ This is a logical design for one PostgreSQL database. Each Django domain owns it
 [Stage 4C recall containment and traceability](RECALLS.md)
 
 Stage 5A adds market and SKU listing roots, synthetic approval versions, normalized destination rules and append-only command history. [Stage 5A markets and serviceability](MARKETS.md)
+
+Commerce stores versioned terms and approvals and protects live half-open schedule ranges with a PostgreSQL exclusion constraint. [Stage 5B pricing and promotions](PRICING_AND_PROMOTIONS.md)

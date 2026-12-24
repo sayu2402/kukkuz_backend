@@ -71,3 +71,5 @@ on commerce tables at this checkpoint. Keep migration ownership separate.
 Migrations add commerce tables and database guards without backfilling existing
 rows. Operational rollback closes synthetic commerce, rolls back to a compatible
 application image and retains commerce and existing domain history.
+
+Stage 5B consumes current market and listing approval bindings for synthetic prices and preview. [Stage 5B pricing and promotions](PRICING_AND_PROMOTIONS.md)

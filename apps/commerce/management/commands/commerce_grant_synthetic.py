@@ -21,6 +21,7 @@ class Command(BaseCommand):
                 SELECT NOT (r.rolsuper OR r.rolcreaterole OR r.rolcreatedb
                             OR r.rolbypassrls OR r.rolreplication)
                     AND NOT has_schema_privilege(r.oid,'public','CREATE')
+                    AND NOT has_database_privilege(r.oid,current_database(),'CREATE')
                     AND NOT EXISTS (SELECT 1 FROM pg_auth_members m WHERE m.member=r.oid)
                     AND NOT EXISTS (
                         SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
@@ -43,6 +44,6 @@ class Command(BaseCommand):
             cursor.execute(
                 sql.SQL(
                     "GRANT EXECUTE ON FUNCTION public.commerce_synthetic_command("
-                    "text,text,text,uuid,text,jsonb) TO {}"
+                    "text,text,text,uuid,text,jsonb), public.commerce_offer_command(text,text,text,uuid,text,jsonb) TO {}"
                 ).format(sql.Identifier(role))
             )

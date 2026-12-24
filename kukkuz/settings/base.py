@@ -168,6 +168,8 @@ SPECTACULAR_SETTINGS = {
     "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
     "SWAGGER_UI_SETTINGS": {"persistAuthorization": False, "validatorUrl": None},
     "ENUM_NAME_OVERRIDES": {
+        "KindEnum": "apps.food_profiles.models.EvidenceKind",
+        "PromotionScopeKind": "apps.commerce.pricing_api.SCOPE_KINDS",
         "CommerceState": "apps.commerce.models.State",
         "StaffRole": "apps.staff.models.STAFF_ROLE_CHOICES",
         "CatalogProductState": "apps.catalog.models.CATALOG_PRODUCT_STATES",
