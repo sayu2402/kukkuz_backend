@@ -40,3 +40,5 @@ Gateway attempts and webhooks can be duplicated, delayed or out of order. Valida
 [Stage 4C recall containment and traceability](RECALLS.md)
 
 Market and listing eligibility require current approval and a matching destination rule. Final sale also requires the later pricing and stock checks. [Stage 5A markets and serviceability](MARKETS.md)
+
+Synthetic merchandise preview selects a single eligible promotion and reconciles integer minor-unit allocations. [Stage 5B pricing and promotions](PRICING_AND_PROMOTIONS.md)

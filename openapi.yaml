@@ -7608,6 +7608,1948 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
           description: ''
+  /api/v1/staff/commerce/prices/:
+    get:
+      operationId: staff_commerce_price_offers
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Price offers
+      tags:
+      - staff-commerce
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    post:
+      operationId: staff_commerce_price_offer_create
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Price offer create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePrice'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferCommandDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/prices/{target}/:
+    get:
+      operationId: staff_commerce_price_offer_detail
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Price offer detail
+      parameters:
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/prices/{target}/archive/:
+    post:
+      operationId: staff_commerce_price_offer_archive
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Price offer archive
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommandInput'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferCommandDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/prices/{target}/history/:
+    get:
+      operationId: staff_commerce_price_offer_history
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Price offer history
+      parameters:
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferHistoryDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/prices/{target}/schedule/:
+    get:
+      operationId: staff_commerce_price_offer_schedule
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Price offer schedule
+      parameters:
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferScheduleDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/prices/{target}/supersede/:
+    post:
+      operationId: staff_commerce_price_offer_supersede
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Price offer supersede
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Supersede'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferCommandDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/prices/{target}/suspend/:
+    post:
+      operationId: staff_commerce_price_offer_suspend
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Price offer suspend
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Suspend'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferCommandDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/prices/{target}/versions/:
+    post:
+      operationId: staff_commerce_price_offer_version
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Price offer version
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PriceTerms'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferCommandDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/prices/{target}/versions/{version_id}/approve/:
+    post:
+      operationId: staff_commerce_price_offer_approve
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Price offer approve
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Approval'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferCommandDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/prices/{target}/versions/{version_id}/publish/:
+    post:
+      operationId: staff_commerce_price_offer_publish
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Price offer publish
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommandInput'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferCommandDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/prices/{target}/versions/{version_id}/submit/:
+    post:
+      operationId: staff_commerce_price_offer_submit
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Price offer submit
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommandInput'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferCommandDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/promotions/:
+    get:
+      operationId: staff_commerce_promotion_offers
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Promotion offers
+      tags:
+      - staff-commerce
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+    post:
+      operationId: staff_commerce_promotion_offer_create
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Promotion offer create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePromotion'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferCommandDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/promotions/{target}/:
+    get:
+      operationId: staff_commerce_promotion_offer_detail
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Promotion offer detail
+      parameters:
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/promotions/{target}/archive/:
+    post:
+      operationId: staff_commerce_promotion_offer_archive
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Promotion offer archive
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommandInput'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferCommandDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/promotions/{target}/history/:
+    get:
+      operationId: staff_commerce_promotion_offer_history
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Promotion offer history
+      parameters:
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferHistoryDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/promotions/{target}/schedule/:
+    get:
+      operationId: staff_commerce_promotion_offer_schedule
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Promotion offer schedule
+      parameters:
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferScheduleDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/promotions/{target}/supersede/:
+    post:
+      operationId: staff_commerce_promotion_offer_supersede
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Promotion offer supersede
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Supersede'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferCommandDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/promotions/{target}/suspend/:
+    post:
+      operationId: staff_commerce_promotion_offer_suspend
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Promotion offer suspend
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Suspend'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferCommandDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/promotions/{target}/versions/:
+    post:
+      operationId: staff_commerce_promotion_offer_version
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Promotion offer version
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PromotionTerms'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferCommandDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/promotions/{target}/versions/{version_id}/approve/:
+    post:
+      operationId: staff_commerce_promotion_offer_approve
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Promotion offer approve
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Approval'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferCommandDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/promotions/{target}/versions/{version_id}/publish/:
+    post:
+      operationId: staff_commerce_promotion_offer_publish
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Promotion offer publish
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommandInput'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferCommandDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/promotions/{target}/versions/{version_id}/submit/:
+    post:
+      operationId: staff_commerce_promotion_offer_submit
+      description: Private commerce configuration. Requires an MFA-backed staff session.
+        Approvals in this checkpoint are synthetic and do not authorize sales.
+      summary: Promotion offer submit
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      - in: path
+        name: target
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommandInput'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferCommandDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '406':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/staff/commerce/promotions/preview/:
+    post:
+      operationId: staff_commerce_promotion_preview
+      description: Returns integer minor-unit totals using half-up percentage rounding
+        and largest-remainder allocation. Category rules follow current catalog membership.
+        A future timestamp evaluates the current approved configuration.
+      summary: Preview synthetic merchandise pricing
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from the staff CSRF endpoint with the staff
+          session cookie.
+        required: true
+      tags:
+      - staff-commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PreviewInput'
+        required: true
+      security:
+      - staffSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PreviewDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
   /api/v1/staff/csrf/:
     get:
       operationId: staff_csrf_retrieve
@@ -13242,6 +15184,24 @@ components:
       - quantity
       - rank
       - version_id
+    Approval:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        reason:
+          type: string
+          maxLength: 250
+        evidence_reference:
+          type: string
+          maxLength: 200
+      required:
+      - evidence_reference
+      - expected_revision
+      - reason
     ApprovalInput:
       type: object
       properties:
@@ -14237,6 +16197,93 @@ components:
       - name
       - reason
       - timezone
+    CreatePrice:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        reason:
+          type: string
+          maxLength: 250
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+        amount_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,13})$
+        listing_id:
+          type: string
+          format: uuid
+        currency:
+          $ref: '#/components/schemas/CurrencyEnum'
+      required:
+      - amount_minor
+      - currency
+      - ends_at
+      - expected_revision
+      - listing_id
+      - reason
+      - starts_at
+    CreatePromotion:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        reason:
+          type: string
+          maxLength: 250
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+        amount_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,13})$
+        basis_points:
+          type: integer
+          maximum: 10000
+          minimum: 1
+        cap_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,13})$
+        minimum_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,13})$
+        priority:
+          type: integer
+          maximum: 10000
+          minimum: -10000
+          default: 0
+        whole_market:
+          type: boolean
+          default: false
+        scopes:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScopeInput'
+        market_id:
+          type: string
+          format: uuid
+        currency:
+          $ref: '#/components/schemas/CurrencyEnum'
+      required:
+      - currency
+      - ends_at
+      - expected_revision
+      - market_id
+      - reason
+      - starts_at
     Csrf:
       type: object
       properties:
@@ -14244,6 +16291,11 @@ components:
           type: string
       required:
       - csrf_token
+    CurrencyEnum:
+      enum:
+      - INR
+      type: string
+      description: '* `INR` - INR'
     CustomerCsrfResponse:
       type: object
       properties:
@@ -15720,6 +17772,21 @@ components:
       - reason
       - rules
       - valid_until
+    MatchData:
+      type: object
+      properties:
+        kind:
+          type: string
+        id:
+          type: string
+          format: uuid
+        product_id:
+          type: string
+          format: uuid
+      required:
+      - id
+      - kind
+      - product_id
     MovementData:
       type: object
       properties:
@@ -15970,6 +18037,325 @@ components:
       - nutrients
       - serving_quantity
       - serving_unit
+    OfferCommandData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        market_id:
+          type: string
+          format: uuid
+        listing_id:
+          type: string
+          format: uuid
+          nullable: true
+        currency:
+          type: string
+        revision:
+          type: integer
+        archived:
+          type: boolean
+        kind:
+          type: string
+        version_id:
+          type: string
+          format: uuid
+          nullable: true
+        previous_schedule_id:
+          type: integer
+          nullable: true
+        effective_start:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - archived
+      - currency
+      - effective_start
+      - id
+      - kind
+      - listing_id
+      - market_id
+      - previous_schedule_id
+      - revision
+      - version_id
+    OfferCommandDataEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/OfferCommandData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    OfferData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        market_id:
+          type: string
+          format: uuid
+        listing_id:
+          type: string
+          format: uuid
+          nullable: true
+        currency:
+          type: string
+        revision:
+          type: integer
+        archived:
+          type: boolean
+        kind:
+          type: string
+      required:
+      - archived
+      - currency
+      - id
+      - kind
+      - listing_id
+      - market_id
+      - revision
+    OfferDataEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/OfferData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    OfferDataPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/OfferData'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    OfferDataPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/OfferDataPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    OfferHistoryData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        number:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+        amount_minor:
+          type: string
+          nullable: true
+        basis_points:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        cap_minor:
+          type: string
+          nullable: true
+        minimum_minor:
+          type: string
+          nullable: true
+        priority:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        whole_market:
+          type: boolean
+        scopes:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScopeInput'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - amount_minor
+      - cap_minor
+      - created_at
+      - ends_at
+      - id
+      - minimum_minor
+      - number
+      - scopes
+      - starts_at
+    OfferHistoryDataPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/OfferHistoryData'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    OfferHistoryDataPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/OfferHistoryDataPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    OfferScheduleData:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        version_id:
+          type: string
+          format: uuid
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+        cancelled:
+          type: boolean
+      required:
+      - ends_at
+      - id
+      - starts_at
+      - version_id
+    OfferScheduleDataPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/OfferScheduleData'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    OfferScheduleDataPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/OfferScheduleDataPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     OperationData:
       type: object
       properties:
@@ -16371,6 +18757,141 @@ components:
       description: |-
         * `weight` - weight
         * `volume` - volume
+    PreviewData:
+      type: object
+      properties:
+        calculation_policy:
+          type: string
+        evaluated_at:
+          type: string
+          format: date-time
+        currency:
+          type: string
+        subtotal_minor:
+          type: string
+        discount_minor:
+          type: string
+        net_minor:
+          type: string
+        promotion:
+          allOf:
+          - $ref: '#/components/schemas/SelectedPromotionData'
+          nullable: true
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/PreviewLineData'
+      required:
+      - calculation_policy
+      - currency
+      - discount_minor
+      - evaluated_at
+      - lines
+      - net_minor
+      - promotion
+      - subtotal_minor
+    PreviewDataEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PreviewData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    PreviewInput:
+      type: object
+      properties:
+        market_id:
+          type: string
+          format: uuid
+        evaluate_at:
+          type: string
+          format: date-time
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/PreviewLine'
+      required:
+      - lines
+      - market_id
+    PreviewLine:
+      type: object
+      properties:
+        sku_id:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+          maximum: 1000
+          minimum: 1
+      required:
+      - quantity
+      - sku_id
+    PreviewLineData:
+      type: object
+      properties:
+        sku_id:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+        price_version_id:
+          type: string
+          format: uuid
+        unit_price_minor:
+          type: string
+        subtotal_minor:
+          type: string
+        discount_minor:
+          type: string
+        net_minor:
+          type: string
+      required:
+      - discount_minor
+      - net_minor
+      - price_version_id
+      - quantity
+      - sku_id
+      - subtotal_minor
+      - unit_price_minor
+    PriceTerms:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        reason:
+          type: string
+          maxLength: 250
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+        amount_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,13})$
+      required:
+      - amount_minor
+      - ends_at
+      - expected_revision
+      - reason
+      - starts_at
     ProductCreate:
       type: object
       properties:
@@ -16396,6 +18917,63 @@ components:
       required:
       - name
       - slug
+    PromotionScopeKind:
+      enum:
+      - sku
+      - product
+      - category
+      type: string
+      description: |-
+        * `sku` - sku
+        * `product` - product
+        * `category` - category
+    PromotionTerms:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        reason:
+          type: string
+          maxLength: 250
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+        amount_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,13})$
+        basis_points:
+          type: integer
+          maximum: 10000
+          minimum: 1
+        cap_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,13})$
+        minimum_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,13})$
+        priority:
+          type: integer
+          maximum: 10000
+          minimum: -10000
+          default: 0
+        whole_market:
+          type: boolean
+          default: false
+        scopes:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScopeInput'
+      required:
+      - ends_at
+      - expected_revision
+      - reason
+      - starts_at
     Provision:
       type: object
       properties:
@@ -17673,6 +20251,36 @@ components:
       description: |-
         * `unopened` - unopened
         * `opened` - opened
+    ScopeInput:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/PromotionScopeKind'
+        id:
+          type: string
+          format: uuid
+      required:
+      - id
+      - kind
+    SelectedPromotionData:
+      type: object
+      properties:
+        promotion_id:
+          type: string
+          format: uuid
+        version_id:
+          type: string
+          format: uuid
+        matches:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              $ref: '#/components/schemas/MatchData'
+      required:
+      - matches
+      - promotion_id
+      - version_id
     ServingUnitEnum:
       enum:
       - g
@@ -18557,6 +21165,48 @@ components:
       - instructions
       - scope
       - starts_at
+    Supersede:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        reason:
+          type: string
+          maxLength: 250
+        version_id:
+          type: string
+          format: uuid
+        cutover:
+          type: string
+          format: date-time
+      required:
+      - cutover
+      - expected_revision
+      - reason
+      - version_id
+    Suspend:
+      type: object
+      properties:
+        expected_revision:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        reason:
+          type: string
+          maxLength: 250
+        schedule_id:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+      required:
+      - expected_revision
+      - reason
+      - schedule_id
     TransferCommand:
       type: object
       properties:

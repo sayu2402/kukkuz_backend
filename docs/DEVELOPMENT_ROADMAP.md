@@ -38,3 +38,5 @@ Stage 1 acceptance includes both frontend builds, successful Compose startup wit
 [Stage 4C recall containment and traceability](RECALLS.md)
 
 Stage 5 implementation checkpoint 5A covers markets, sellability prerequisites and serviceability. Pricing and quote integration follow within Stage 5. [Stage 5A markets and serviceability](MARKETS.md)
+
+Stage 5B covers private pricing and promotions. Stage 5C owns public quotes and final eligibility integration. [Stage 5B pricing and promotions](PRICING_AND_PROMOTIONS.md)

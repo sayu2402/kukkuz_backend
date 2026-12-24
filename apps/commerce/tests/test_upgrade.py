@@ -14,7 +14,7 @@ class StageFourUpgradeTests(ReservationFixture, TransactionTestCase):
     def test_upgrade_preserves_reservations_restrictions_and_ledger(self):
         # Django gives this test its own disposable PostgreSQL database.
         executor = MigrationExecutor(connection)
-        head = ("commerce", "0003_restricted_commands")
+        head = executor.loader.graph.leaf_nodes("commerce")[0]
         executor.migrate([("commerce", None)])
         try:
             sku, version = self.product()
