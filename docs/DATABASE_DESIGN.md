@@ -24,3 +24,5 @@ This is a logical design for one PostgreSQL database. Each Django domain owns it
 - Test unique, check and foreign-key constraints, race conditions, release versus dispatch, refund caps, outbox recovery and restore on PostgreSQL. Size retention and deletion policies with the business and legal owners.
 
 [Stage 4C recall containment and traceability](RECALLS.md)
+
+Stage 5A adds market and SKU listing roots, synthetic approval versions, normalized destination rules and append-only command history. [Stage 5A markets and serviceability](MARKETS.md)

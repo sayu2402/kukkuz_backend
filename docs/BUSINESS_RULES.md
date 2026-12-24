@@ -38,3 +38,5 @@ details and protected delivery of catalog images. [Stage 3B workflow](FOOD_PROFI
 Gateway attempts and webhooks can be duplicated, delayed or out of order. Validate authenticity, deduplicate by provider account and event ID, and check amount, currency and provider transaction against local data. Apply monotonic, allowed transitions and reconcile contradictory or late outcomes. Logs and order histories record actions without storing payment credentials.
 
 [Stage 4C recall containment and traceability](RECALLS.md)
+
+Market and listing eligibility require current approval and a matching destination rule. Final sale also requires the later pricing and stock checks. [Stage 5A markets and serviceability](MARKETS.md)

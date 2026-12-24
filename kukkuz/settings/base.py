@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     "apps.food_profiles.apps.FoodProfilesConfig",
     "apps.inventory",
     "apps.recalls",
+    "apps.commerce",
     "kukkuz",
 ]
 MIDDLEWARE = [
@@ -167,6 +168,7 @@ SPECTACULAR_SETTINGS = {
     "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
     "SWAGGER_UI_SETTINGS": {"persistAuthorization": False, "validatorUrl": None},
     "ENUM_NAME_OVERRIDES": {
+        "CommerceState": "apps.commerce.models.State",
         "StaffRole": "apps.staff.models.STAFF_ROLE_CHOICES",
         "CatalogProductState": "apps.catalog.models.CATALOG_PRODUCT_STATES",
         "FoodCompleteness": "apps.food_profiles.models.FOOD_COMPLETENESS_CHOICES",
