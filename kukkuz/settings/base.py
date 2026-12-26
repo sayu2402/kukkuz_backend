@@ -109,6 +109,25 @@ if os.environ.get("INVENTORY_CLEANUP_DATABASE_USER"):
         "PASSWORD": os.environ["INVENTORY_CLEANUP_DATABASE_PASSWORD"],
     }
 
+if os.environ.get("COMMERCE_CLEANUP_DATABASE_USER"):
+    DATABASES["commerce_cleanup"] = {
+        **DATABASES["default"],
+        "USER": os.environ["COMMERCE_CLEANUP_DATABASE_USER"],
+        "PASSWORD": os.environ["COMMERCE_CLEANUP_DATABASE_PASSWORD"],
+    }
+
+COMMERCE_QUOTES_ENABLED = False
+COMMERCE_QUOTE_SECONDS = min(
+    900, max(1, int(os.environ.get("COMMERCE_QUOTE_SECONDS", "300")))
+)
+COMMERCE_RETENTION_SECONDS = max(
+    COMMERCE_QUOTE_SECONDS,
+    min(604800, int(os.environ.get("COMMERCE_RETENTION_SECONDS", "86400"))),
+)
+COMMERCE_IP_PER_MINUTE = max(1, int(os.environ.get("COMMERCE_IP_PER_MINUTE", "90")))
+COMMERCE_IP_BURST = max(1, int(os.environ.get("COMMERCE_IP_BURST", "20")))
+COMMERCE_RATE_PREFIX = "kukkuz:commerce-quotes"
+
 REDIS_URL = os.environ.get("REDIS_URL", "redis://redis:6379/0")
 CUSTOMER_RATE_REDIS_URL = os.environ.get(
     "CUSTOMER_RATE_REDIS_URL", "redis://redis:6379/2"
@@ -127,6 +146,14 @@ if "inventory_cleanup" in DATABASES:
             "schedule": 30.0,
             "options": {"expires": 30},
         },
+    }
+
+if "commerce_cleanup" in DATABASES:
+    CELERY_BEAT_SCHEDULE = globals().get("CELERY_BEAT_SCHEDULE", {})
+    CELERY_BEAT_SCHEDULE["commerce-quote-cleanup"] = {
+        "task": "commerce.cleanup_quotes",
+        "schedule": 60.0,
+        "options": {"expires": 60},
     }
 
 REST_FRAMEWORK = {

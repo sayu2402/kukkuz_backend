@@ -24,3 +24,5 @@ The prototype is illustrative. Populate production from verified product prices,
 - A qualified owner verifies applicable food licensing, e-commerce disclosure, labelling, category-specific storage and fulfilment requirements for the launch catalog, including meat and seafood. Record the applicable rules, evidence, reviewer and date before sales. International expansion requires a separate destination-by-destination assessment. [FSSAI regulations](https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php)
 - Validate end-to-end India scenarios for online payment and eligible COD, cancellations, refunds, shipment tracking, expiry and recall. Confirm customer support and escalation ownership.
 - Business owners approve tax and invoice treatment, serviceable areas, COD limits, return and refund policy, accessibility targets and operational support commitments.
+
+India launch uses a single explicitly configured operational warehouse. [Stage 5C merchandise quotes](MERCHANDISE_QUOTES.md)

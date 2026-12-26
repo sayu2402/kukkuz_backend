@@ -2177,6 +2177,68 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
           description: ''
+  /api/v1/commerce/session/:
+    post:
+      operationId: commerce_public_session
+      description: Synthetic launch commerce. Monetary values are INR minor-unit strings.
+        Merchandise quotes exclude unresolved charges and do not reserve stock.
+      summary: Bootstrap a merchandise quote session
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from GET /api/v1/auth/csrf/ with its browser
+          cookie.
+        required: true
+      tags:
+      - commerce
+      security:
+      - customerSession: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GuestSessionDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
   /api/v1/health/live/:
     get:
       operationId: getLiveness
@@ -2215,6 +2277,416 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Unavailable'
+          description: ''
+  /api/v1/markets/:
+    get:
+      operationId: commerce_public_markets
+      description: Synthetic launch commerce. Monetary values are INR minor-unit strings.
+        Merchandise quotes exclude unresolved charges and do not reserve stock.
+      summary: List available merchandise markets
+      tags:
+      - commerce
+      security:
+      - customerSession: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicMarketListDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/markets/{market}/eligibility/:
+    post:
+      operationId: commerce_public_eligibility
+      description: Synthetic launch commerce. Monetary values are INR minor-unit strings.
+        Merchandise quotes exclude unresolved charges and do not reserve stock.
+      summary: Check destination and merchandise eligibility
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from GET /api/v1/auth/csrf/ with its browser
+          cookie.
+        required: true
+      - in: path
+        name: market
+        schema:
+          type: string
+        required: true
+      tags:
+      - commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteRequest'
+        required: true
+      security:
+      - customerSession: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EligibilityDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/markets/{market}/listings/:
+    get:
+      operationId: commerce_public_listings
+      description: Synthetic launch commerce. Monetary values are INR minor-unit strings.
+        Merchandise quotes exclude unresolved charges and do not reserve stock.
+      summary: List current market merchandise prices
+      parameters:
+      - in: path
+        name: market
+        schema:
+          type: string
+        required: true
+      tags:
+      - commerce
+      security:
+      - customerSession: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicPriceDataPageEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/markets/{market}/listings/{sku_id}/:
+    get:
+      operationId: commerce_public_listing
+      description: Synthetic launch commerce. Monetary values are INR minor-unit strings.
+        Merchandise quotes exclude unresolved charges and do not reserve stock.
+      summary: Read a current market merchandise price
+      parameters:
+      - in: path
+        name: market
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: sku_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - commerce
+      security:
+      - customerSession: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicPriceDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/markets/{market}/quotes/:
+    post:
+      operationId: commerce_public_issue_quote
+      description: Synthetic launch commerce. Monetary values are INR minor-unit strings.
+        Merchandise quotes exclude unresolved charges and do not reserve stock.
+      summary: Issue or replay a merchandise quote
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from GET /api/v1/auth/csrf/ with its browser
+          cookie.
+        required: true
+      - in: path
+        name: market
+        schema:
+          type: string
+        required: true
+      tags:
+      - commerce
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteRequest'
+        required: true
+      security:
+      - customerSession: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteDataEnvelope'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+  /api/v1/markets/{market}/quotes/{quote_id}/revalidate/:
+    post:
+      operationId: commerce_public_revalidate_quote
+      description: Synthetic launch commerce. Monetary values are INR minor-unit strings.
+        Merchandise quotes exclude unresolved charges and do not reserve stock.
+      summary: Revalidate a merchandise quote
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Use data.csrf_token from GET /api/v1/auth/csrf/ with its browser
+          cookie.
+        required: true
+      - in: path
+        name: market
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: quote_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - commerce
+      security:
+      - customerSession: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteDataEnvelope'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
           description: ''
   /api/v1/staff/audit/:
     get:
@@ -16568,6 +17040,37 @@ components:
         * `hours` - hours
         * `days` - days
         * `months` - months
+    EligibilityData:
+      type: object
+      properties:
+        eligible:
+          type: boolean
+        reason:
+          type: string
+          nullable: true
+      required:
+      - eligible
+      - reason
+    EligibilityDataEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/EligibilityData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     Email:
       type: object
       properties:
@@ -16918,6 +17421,33 @@ components:
       properties:
         data:
           $ref: '#/components/schemas/GrantDataPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    GuestSessionData:
+      type: object
+      properties:
+        csrf_token:
+          type: string
+      required:
+      - csrf_token
+    GuestSessionDataEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/GuestSessionData'
         status:
           type: boolean
         status_code:
@@ -19209,6 +19739,45 @@ components:
       - parties
       - servings_per_pack
       - variant_id
+    PublicMarketData:
+      type: object
+      properties:
+        code:
+          type: string
+        currency:
+          type: string
+      required:
+      - code
+      - currency
+    PublicMarketListData:
+      type: object
+      properties:
+        markets:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicMarketData'
+      required:
+      - markets
+    PublicMarketListDataEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PublicMarketListData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     PublicMedia:
       type: object
       properties:
@@ -19250,6 +19819,96 @@ components:
       - url
       - variant_id
       - width
+    PublicPriceData:
+      type: object
+      properties:
+        sku_id:
+          type: string
+          format: uuid
+        sku:
+          type: string
+        product:
+          type: string
+        label:
+          type: string
+        currency:
+          type: string
+        price_version_id:
+          type: string
+          format: uuid
+        unit_price_minor:
+          type: string
+      required:
+      - currency
+      - label
+      - price_version_id
+      - product
+      - sku
+      - sku_id
+      - unit_price_minor
+    PublicPriceDataEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PublicPriceData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    PublicPriceDataPageData:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicPriceData'
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    PublicPriceDataPageEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PublicPriceDataPageData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
     PublicProduct:
       type: object
       properties:
@@ -19537,6 +20196,86 @@ components:
       description: |-
         * `exact` - exact
         * `at_most` - at_most
+    QuoteData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        currency:
+          type: string
+        issued_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+        calculation_policy:
+          type: string
+        subtotal_minor:
+          type: string
+        discount_minor:
+          type: string
+        net_minor:
+          type: string
+        promotion:
+          allOf:
+          - $ref: '#/components/schemas/SelectedPromotionData'
+          nullable: true
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/PreviewLineData'
+        additional_charges_resolved:
+          type: boolean
+        stock_reserved:
+          type: boolean
+      required:
+      - additional_charges_resolved
+      - calculation_policy
+      - currency
+      - discount_minor
+      - expires_at
+      - id
+      - issued_at
+      - lines
+      - net_minor
+      - promotion
+      - stock_reserved
+      - subtotal_minor
+    QuoteDataEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/QuoteData'
+        status:
+          type: boolean
+        status_code:
+          type: integer
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties: false
+      required:
+      - data
+      - errors
+      - message
+      - status
+      - status_code
+    QuoteRequest:
+      type: object
+      properties:
+        pin:
+          type: string
+          maxLength: 12
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/PreviewLine'
+      required:
+      - lines
+      - pin
     Readiness:
       type: object
       properties:

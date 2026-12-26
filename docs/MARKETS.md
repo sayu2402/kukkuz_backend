@@ -73,3 +73,5 @@ rows. Operational rollback closes synthetic commerce, rolls back to a compatible
 application image and retains commerce and existing domain history.
 
 Stage 5B consumes current market and listing approval bindings for synthetic prices and preview. [Stage 5B pricing and promotions](PRICING_AND_PROMOTIONS.md)
+
+The configured launch warehouse uses the current approved market policy for exact PIN coverage. [Stage 5C merchandise quotes](MERCHANDISE_QUOTES.md)

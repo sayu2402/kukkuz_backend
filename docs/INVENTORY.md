@@ -103,3 +103,5 @@ separate fail-closed controls. Stage 4C recall restrictions gate stock availabil
 ordinary transfers and quality release. Shipment tracing remains a later integration.
 
 [Stage 4C recall containment and traceability](RECALLS.md)
+
+Stage 5C evaluates only the configured launch warehouse and leaves inventory posting and cleanup unchanged. [Stage 5C merchandise quotes](MERCHANDISE_QUOTES.md)

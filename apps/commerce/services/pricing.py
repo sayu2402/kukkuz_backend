@@ -129,6 +129,34 @@ def matching_candidates(schedules, products: dict[UUID, UUID]) -> list[Candidate
     return candidates
 
 
+def market_schedules(market):
+    return OfferSchedule.objects.filter(
+        offer__market=market,
+        offer__currency=market.currency,
+        offer__archived=False,
+        cancelled=False,
+        approval__market_policy_id=market.policy_id,
+    ).select_related("offer__listing", "approval__version")
+
+
+def resolve_prices(schedules, listings):
+    resolved = {}
+    for schedule in schedules.filter(
+        offer__kind=OfferKind.PRICE,
+        offer__listing_id__in=[row.id for row in listings.values()],
+    ):
+        sku = schedule.offer.listing.variant_id
+        if (
+            sku in resolved
+            or schedule.approval.listing_approval_id != listings[sku].approval_id
+        ):
+            raise CommerceConflict
+        resolved[sku] = schedule
+    if len(resolved) != len(listings):
+        raise CommerceConflict
+    return resolved
+
+
 @transaction.atomic
 def preview(
     session: StaffSession,
@@ -176,32 +204,17 @@ def preview(
     }
     if len(listings) != len(quantities):
         raise CommerceConflict
-    schedules = OfferSchedule.objects.filter(
-        offer__market=market,
-        offer__currency=market.currency,
-        offer__archived=False,
-        cancelled=False,
-        period__contains=at,
-        approval__market_policy_id=market.policy_id,
-    ).select_related("offer__listing", "approval__version")
-    resolved = {}
-    for schedule in schedules.filter(
-        offer__kind=OfferKind.PRICE,
-        offer__listing_id__in=[row.id for row in listings.values()],
-    ):
-        sku = schedule.offer.listing.variant_id
-        if (
-            sku in resolved
-            or schedule.approval.listing_approval_id != listings[sku].approval_id
-        ):
-            raise CommerceConflict
-        resolved[sku] = schedule.approval.version
-    if len(resolved) != len(quantities):
-        raise CommerceConflict
+    schedules = market_schedules(market).filter(period__contains=at)
+    resolved = resolve_prices(schedules, listings)
     result = calculate(
         [
-            MerchandiseLine(sku, quantities[sku], version.id, version.amount_minor)
-            for sku, version in resolved.items()
+            MerchandiseLine(
+                sku,
+                quantities[sku],
+                schedule.approval.version_id,
+                schedule.approval.version.amount_minor,
+            )
+            for sku, schedule in resolved.items()
         ],
         matching_candidates(
             list(schedules.filter(offer__kind=OfferKind.PROMOTION)),

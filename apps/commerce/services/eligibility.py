@@ -17,7 +17,7 @@ def normalize_pin(value: str) -> str:
     return pin
 
 
-def current_markets():
+def current_markets(at=None):
     if not settings.CATALOG_SYNTHETIC_PUBLICATION:
         return Market.objects.none()
     return Market.objects.filter(
@@ -26,22 +26,22 @@ def current_markets():
         state=State.ACTIVE,
         policy__market_id=F("pk"),
         policy__synthetic=True,
-        policy__valid_until__gt=Now(),
+        policy__valid_until__gt=at if at is not None else Now(),
     )
 
 
-def current_listings():
+def current_listings(at=None):
     return Listing.objects.filter(
-        market__in=current_markets(),
+        market__in=current_markets(at),
         state=State.ACTIVE,
         approval__listing_id=F("pk"),
         approval__policy_id=F("market__policy_id"),
         approval__synthetic=True,
-        approval__valid_until__gt=Now(),
+        approval__valid_until__gt=at if at is not None else Now(),
         approval__label__variant_id=F("variant_id"),
         approval__label__version_id=F("approval__food_version_id"),
         approval__food_version_id=F("variant__product__food_profile_version_id"),
-        variant__in=active_variants().filter(product__in=public_products()),
+        variant__in=active_variants().filter(product__in=public_products(at)),
     )
 
 
