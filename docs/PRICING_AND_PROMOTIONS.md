@@ -94,3 +94,5 @@ history. Retain the shared extension. Existing volume identities are preserved.
 Genuine commercial release requires verified INR terms, independent approvals
 and a separately provisioned production command boundary. Existing food,
 inventory, recall and account enumeration release gates remain applicable.
+
+Public merchandise quotes reuse Stage 5B rounding, scope matching and promotion selection. [Stage 5C merchandise quotes](MERCHANDISE_QUOTES.md)

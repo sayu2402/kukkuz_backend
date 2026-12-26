@@ -19,7 +19,7 @@ def active_variants() -> QuerySet[ProductVariant]:
     return ProductVariant.objects.filter(archived_at__isnull=True)
 
 
-def public_products() -> QuerySet[Product]:
+def public_products(at=None) -> QuerySet[Product]:
     modes = []
     if settings.CATALOG_SYNTHETIC_PUBLICATION:
         modes.append(True)
@@ -55,7 +55,7 @@ def public_products() -> QuerySet[Product]:
         food_profile_version__profile_id=F("pk"),
         food_profile_version__synthetic__in=modes,
         food_profile_version__state=FoodProfileVersion.State.APPROVED,
-        food_profile_version__valid_until__gt=Now(),
+        food_profile_version__valid_until__gt=at if at is not None else Now(),
         food_profile_version__checklist=CHECKLIST,
         food_profile_version__reviewed_scope_revision=F("food_scope_revision"),
     )

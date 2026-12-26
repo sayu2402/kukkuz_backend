@@ -78,3 +78,5 @@ The API client package exposes shared response types from the generated contract
 Commerce configuration is owned by apps/commerce; its eligibility reader uses the catalog publication predicate. [Stage 5A markets and serviceability](MARKETS.md)
 
 Pricing and promotion calculation live in apps/commerce, with PostgreSQL owning the restricted command and schedule invariants. [Stage 5B pricing and promotions](PRICING_AND_PROMOTIONS.md)
+
+Stage 5C orchestrates public merchandise quotes in commerce and uses inventory-owned read-only feasibility. [Stage 5C merchandise quotes](MERCHANDISE_QUOTES.md)

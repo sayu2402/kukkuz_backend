@@ -88,3 +88,5 @@ Synchronize the frontend contract after the backend handoff is approved.
 Stage 5A exposes private staff commerce configuration under /api/v1/staff/commerce/. [Stage 5A markets and serviceability](MARKETS.md)
 
 Stage 5B adds private price and promotion configuration and a synthetic calculation preview under the staff commerce prefix. [Stage 5B pricing and promotions](PRICING_AND_PROMOTIONS.md)
+
+Public Stage 5C routes serve market prices, eligibility and owner-scoped merchandise quotes. [Stage 5C merchandise quotes](MERCHANDISE_QUOTES.md)

@@ -158,3 +158,4 @@ class Event(models.Model):
 
 # Register commerce pricing models with Django's app registry.
 from . import pricing_models  # noqa: E402, F401
+from . import quote_models  # noqa: E402, F401

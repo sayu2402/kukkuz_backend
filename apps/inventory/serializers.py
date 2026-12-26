@@ -29,7 +29,9 @@ def idempotency_key(request):
 class Input(s.Serializer):
     def to_internal_value(self, data):
         if isinstance(data, dict) and data.keys() - self.fields.keys():
-            raise s.ValidationError("Unexpected request fields.")
+            raise s.ValidationError(
+                {"non_field_errors": ["Unexpected request fields."]}
+            )
         return super().to_internal_value(data)
 
 

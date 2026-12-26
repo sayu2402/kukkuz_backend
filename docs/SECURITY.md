@@ -31,3 +31,5 @@
 Commerce writes require a separate owner-only approval policy and synthetic publication settings. Genuine commercial approvals remain gated. [Stage 5A markets and serviceability](MARKETS.md)
 
 Synthetic pricing mutations use a dedicated restricted database command and preserve the existing commercial release gates. [Stage 5B pricing and promotions](PRICING_AND_PROMOTIONS.md)
+
+Quote creation uses CSRF, server-side buyer binding, restricted privileges and bounded retention. [Stage 5C merchandise quotes](MERCHANDISE_QUOTES.md)
